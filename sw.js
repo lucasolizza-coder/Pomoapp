@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para abrir rápido e funcionar sem internet.
-const CACHE = 'pomoapp-v1';
-const SHELL = ['./', './index.html', './firebase-config.js', './manifest.webmanifest', './capas/westworld.jpg', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'pomoapp-v2';
+const SHELL = ['./', './index.html', './firebase-config.js', './manifest.webmanifest', './capas/westworld.jpg', './capas/natal.jpg', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {

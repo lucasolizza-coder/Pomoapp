@@ -5,7 +5,7 @@
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@400;600;700&family=Lora:ital,wght@0,700;1,400&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@400;600;700&family=Cinzel:wght@600;700&family=Lora:ital,wght@0,700;1,400&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: caderno pessoal, organizado por abas como divisórias
    IDEA: o caderno de hábitos; cada mês ganha capa e tema próprios
@@ -56,7 +56,7 @@ button{cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:
   <div style="display:grid;justify-items:end;gap:8px"><button class="wkbtn" id="login" hidden>Entrar com Google</button><div class="save" id="save">Carregando…</div></div>
 </div></header>
 <nav class="tabs" aria-label="Seções"><div class="wrap" id="tabs">
-  <button class="tab" data-tab="capa">Capa</button><button class="tab" data-tab="pomodoro">Pomodoro</button><button class="tab" data-tab="semana">Semana</button><button class="tab" data-tab="atividades">Atividades</button><button class="tab" data-tab="horas">Horas</button><button class="tab" data-tab="pendencias">Pendências</button>
+  <button class="tab" data-tab="capa">Capa</button><button class="tab" data-tab="pomodoro">Pomodoro</button><button class="tab" data-tab="semana">Semana</button><button class="tab" data-tab="atividades">Atividades</button><button class="tab" data-tab="habitos">Hábitos</button><button class="tab" data-tab="hidratacao">Hidratação</button><button class="tab" data-tab="horas">Horas</button><button class="tab" data-tab="pendencias" id="tabpend">Pendências</button>
   <button class="pill" id="pill" data-tab="pomodoro" hidden></button>
 </div></nav>
 
@@ -159,9 +159,66 @@ tfoot td{background:var(--soft);font-weight:700}
 .life{font-size:14px;margin-top:14px}
 </style>
 <section class="panel" id="p-horas"></section>
+<style>
+.habs{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:960px){.habs{grid-template-columns:minmax(0,1fr)}}
+.hh2{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.hh2 .add{width:auto}
+.tb{width:100%;border-collapse:collapse;background:var(--paper);font-size:14px}
+.tb th,.tb th:first-child{background:var(--soft);color:var(--ink);font-weight:600;padding:6px 4px;text-align:center;font-size:13px;border:1px solid var(--line)}
+.tb th small{display:block;font-weight:400;color:var(--mute);font-size:11.5px}
+.tb th.td{background:var(--main);color:var(--onmain)}.tb th.td small{color:var(--onmain)}
+.tb td,.tb td:first-child{border:1px solid var(--line);padding:0;text-align:center;white-space:normal}
+.tb td.ht{padding:6px 8px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute);font-size:13px}
+.tb td.hn{text-align:left;padding:6px 10px;min-width:150px}
+.tb.res td{padding:8px 6px;font-variant-numeric:tabular-nums}
+.ck{width:100%;min-width:34px;min-height:40px;border:0;border-radius:0;background:none;padding:0;font-weight:700;color:var(--acc);font-size:17px}
+.ck.on{background:var(--soft)}
+.tb input{border:0;background:transparent;font-size:16px;padding:6px;width:100%}.tb input.det{font-size:13px;color:var(--mute);padding-top:0}
+.agua th:first-child{background:light-dark(#d6e2f5,#22324a)}
+.agua th.td,.agua th.td:first-child{background:var(--main);color:var(--onmain)}
+@media(max-width:600px){.tb td.hn{min-width:120px}}
+.wc{width:100%;min-width:30px;min-height:38px;border:0;border-radius:0;background:none;padding:0;border-bottom:1px dotted var(--line)}
+.wc.on{background:light-dark(#8db3e8,#3d6aa8)}
+.wl{padding:0 8px!important;white-space:nowrap!important;font-variant-numeric:tabular-nums;font-size:13px}
+.agm{width:64px;min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 6px;font-size:16px}
+.pg{font:700 15px var(--fT);margin:24px 0 10px;letter-spacing:.02em}
+.cads{display:flex;flex-wrap:wrap;gap:8px}
+.cad{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap;text-align:left}.cad .sub{font-size:12px}.cad.on{border-color:var(--acc);border-width:2px}
+.sw{display:inline-flex;border-radius:4px;overflow:hidden;border:1px solid var(--line)}.sw i{width:12px;height:20px}
+.cprev{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}.cprev img,.cprev .ph{width:76px;height:114px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--soft)}
+.cols{display:flex;gap:14px;flex-wrap:wrap}.cols label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.cols input{width:60px;height:42px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none}
+.pv{border-radius:8px;overflow:hidden;border:1px solid var(--line)}.pv div{padding:9px 12px;font-weight:700;font-size:14px}
+.mbox{max-height:92vh;overflow-y:auto}.mbox .lab{display:grid;gap:6px}
+.fld,.mbox select{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px;width:100%}
+.li small{display:block;color:var(--mute);font-size:12px}
+</style>
+<style>
+:root{--agua:light-dark(#4f9de8,#3d86d6);--agua2:light-dark(#9cc9f3,#2b5f9a)}
+/* a hidratação é sempre azul, qualquer que seja o tema do mês */
+#p-hidratacao{--soft:light-dark(#e3effb,#17283d);--main:light-dark(#1f5fa8,#5fa3e6);--onmain:#ffffff;--acc:light-dark(#2a74c9,#7ab8f5);--line:light-dark(#9dbde3,#3b5878);--paper:light-dark(#f7fbff,#122033);--mute:light-dark(#5b7390,#9bb3cf)}
+#p-hidratacao h2,#p-hidratacao .pg,#p-hidratacao .hstat b{color:light-dark(#173f6e,#cfe4fa)}
+.hid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.hid{grid-template-columns:minmax(0,1fr)}}
+.gota svg{width:min(340px,62vw);display:block;margin:0 auto}
+.gml{font:700 26px var(--fB);fill:light-dark(#173f6e,#e6f1fc)}.gpc{font:700 40px var(--fT);fill:light-dark(#173f6e,#e6f1fc)}.gml,.gpc{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.onda{animation:onda 6s linear infinite}.onda.o2{animation-duration:9s;animation-direction:reverse}
+@keyframes onda{from{transform:translateX(0)}to{transform:translateX(300px)}}
+.hstat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}.hstat b{display:block;font:700 clamp(26px,4vw,34px) var(--fT)}
+.gbtn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gbtn button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;font-weight:700;background:var(--paper);color:var(--ink)}
+.gbtn svg{width:30px;height:30px;color:var(--agua)}.gbtn span{display:grid;text-align:left;line-height:1.2}.gbtn small{font-weight:400;color:var(--mute);font-size:12px}
+.goles{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;min-height:44px;align-items:center}
+.gi{min-height:44px;min-width:40px;padding:4px;border:0;background:none;color:var(--agua)}.gi svg{width:28px;height:28px}
+.adias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ad{display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:120px;font-size:12px;line-height:1.2}
+.ad b{font:700 16px var(--fT)}.ad i{width:14px;height:44px;border:1px solid var(--line);border-radius:7px;display:flex;align-items:flex-end;overflow:hidden;margin:4px 0}.ad em{display:block;width:100%;background:var(--agua)}
+.ad small{color:var(--mute);font-size:11px}.ad.on{border-color:var(--main);border-width:2px;background:var(--soft)}.ad.td b{color:var(--acc)}
+</style>
+<section class="panel" id="p-habitos"></section>
+<section class="panel" id="p-hidratacao"></section>
 <section class="panel" id="p-pendencias"></section>
 </main>
-<div id="modal"></div><div id="bkm"></div><div id="toast"></div><div id="dls"></div>
+<div id="modal"></div><div id="bkm"></div><div id="cadm"></div><div id="toast"></div><div id="dls"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -177,11 +234,30 @@ const TEMAS={
   westworld:{nome:'Westworld — Janeiro',capa:'capas/westworld.jpg',fT:"'Syncopate',sans-serif",fB:"'Inter',system-ui,sans-serif",
     c:{bg:['#e4e0d8','#121110'],paper:['#f4f1eb','#1b1a18'],ink:['#171513','#ece7dd'],mute:['#6d665e','#a39b90'],line:['#2b2724','#4f4943'],soft:['#d5cec2','#2c2824'],main:['#1b1917','#0b0a09'],onmain:['#f1ece3','#ece7dd'],acc:['#9a3b26','#d9694a']},
     serie:['#9a3b26','#4a4541','#8a6d4e','#4f6b70','#b38b55','#6e3b4a','#7d7569','#3f5a45']},
-  caderno:{nome:'Caderno verde',capa:'',fT:"'Lora',Georgia,serif",fB:"'Comfortaa',system-ui,sans-serif",
+  natal:{nome:'Natal — Dezembro',capa:'capas/natal.jpg',fT:"'Lora',Georgia,serif",fB:"'Comfortaa',system-ui,sans-serif",
     c:{bg:['#f3f3f1','#0f160e'],paper:['#ffffff','#162115'],ink:['#151515','#e7eee4'],mute:['#686d65','#9aa895'],line:['#1c1c1c','#53664e'],soft:['#d9ead3','#22401d'],main:['#27501a','#2f6a22'],onmain:['#f4f8f1','#f4f8f1'],acc:['#c8402a','#ff7a5c']},
-    serie:['#3c7a22','#c8402a','#2b6f8e','#b07a12','#7a3e8f','#2f8a73','#a0365c','#5b6b7a']}};
-const INICIO=new Date(2027,0,3),DEF_TEMAS={'2027-01':'westworld'};
-const TABS=['capa','pomodoro','semana','atividades','horas','pendencias'];
+    serie:['#3c7a22','#c8402a','#2b6f8e','#b07a12','#7a3e8f','#2f8a73','#a0365c','#5b6b7a']},
+  neutro:{nome:'Sem tema',capa:'',fT:"'Lora',Georgia,serif",fB:"'Inter',system-ui,sans-serif",
+    c:{bg:['#f2f1ee','#131313'],paper:['#ffffff','#1c1c1c'],ink:['#161616','#ececec'],mute:['#6b6b6b','#a3a3a3'],line:['#222222','#555555'],soft:['#e4e2dd','#2a2a2a'],main:['#2b2b2b','#0d0d0d'],onmain:['#f4f4f2','#ececec'],acc:['#b4532a','#e07a4f']},
+    serie:['#b4532a','#4a4a4a','#2b6f8e','#b07a12','#7a3e8f','#2f8a73','#a0365c','#5b6b7a']}};
+const FONTES={caderno:['Caderno (Lora + Comfortaa)',"'Lora',Georgia,serif","'Comfortaa',system-ui,sans-serif"],westworld:['Westworld (Syncopate + Inter)',"'Syncopate',sans-serif","'Inter',system-ui,sans-serif"],classico:['Clássico (Cinzel + Inter)',"'Cinzel',Georgia,serif","'Inter',system-ui,sans-serif"],moderno:['Moderno (Inter)',"'Inter',system-ui,sans-serif","'Inter',system-ui,sans-serif"]};
+const DEF_HAB=[['06:00','Acordar + Banho',''],['06:20','Higiene bucal','Raspar a língua'],['06:30','Skincare diurno','Lavar + Protetor solar'],['07:00','Ir para o estágio',''],['15:00','Academia',''],['20:00','Leitura',''],['20:30','Higiene bucal','Fio dental'],['20:40','Skincare noturno','Lavar + Cicaplast + Vitacid'],['21:00','Deitar + Atualizar diário',''],['22:00','Dormir','']];
+/* cores: tiradas da capa e derivadas para o app inteiro */
+const h2r=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const r2h=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>{const x=h2r(a),y=h2r(b);return r2h(x.map((v,i)=>v+(y[i]-v)*t))};
+const lum=h=>{const[r,g,b]=h2r(h);return(.2126*r+.7152*g+.0722*b)/255};
+function derive(b){let main=b.main,acc=b.acc,bg=b.bg;
+  if(lum(main)>.3)main=mix(main,'#000000',.55);if(lum(bg)<.8)bg=mix(bg,'#ffffff',.65);const accL=lum(acc)>.55?mix(acc,'#000000',.35):acc;
+  return{bg:[bg,mix(main,'#000000',.6)],paper:[mix(bg,'#ffffff',.6),mix(main,'#000000',.4)],ink:['#161514','#ece8e2'],mute:[mix('#6b6762',main,.15),'#a29d96'],line:[mix(main,'#222222',.4),mix(main,'#ffffff',.28)],soft:[mix(acc,bg,.8),mix(acc,'#000000',.72)],main:[main,mix(main,'#000000',.35)],onmain:['#f4f1ea','#ece8e2'],acc:[accL,mix(acc,'#ffffff',.3)]}}
+const serieOf=b=>[b.acc,mix(b.main,'#ffffff',.3),mix(b.acc,b.main,.5),'#4f6b70','#b38b55','#6e3b4a','#7d7569','#3f5a45'];
+function paleta(img){const c=document.createElement('canvas');c.width=40;c.height=60;const x=c.getContext('2d');x.drawImage(img,0,0,40,60);const d=x.getImageData(0,0,40,60).data,px=[];
+  for(let i=0;i<d.length;i+=4)px.push([d[i],d[i+1],d[i+2]]);
+  const L=p=>(.2126*p[0]+.7152*p[1]+.0722*p[2])/255,S=p=>{const a=Math.max(...p),b=Math.min(...p);return a?(a-b)/a:0},avg=a=>a.reduce((s,p)=>s.map((v,i)=>v+p[i]),[0,0,0]).map(v=>v/Math.max(1,a.length));
+  px.sort((a,b)=>L(a)-L(b));const n=px.length,q=Math.max(1,n*.12|0),mid=px.filter(p=>L(p)>.22&&L(p)<.85).sort((a,b)=>S(b)-S(a));
+  return{main:r2h(avg(px.slice(0,q))),bg:r2h(avg(px.slice(n-q))),acc:mid.length?r2h(avg(mid.slice(0,Math.max(3,mid.length*.06|0)))):'#9a3b26'}}
+const INICIO=new Date(2026,10,29),DEF_TEMAS={'2026-12':'natal','2027-01':'westworld'};
+const TABS=['capa','pomodoro','semana','atividades','habitos','hidratacao','horas','pendencias'];
 const FOCO=25*60000,PAUSA=5*60000,LS='pomoapp-v1',LT='pomoapp-timer';
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
@@ -189,6 +265,7 @@ const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const mk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
 const addD=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x};
 const sunday=d=>addD(d,-d.getDay());
+const mesW=s=>addD(s,3); /* a semana pertence ao mês da sua quarta-feira */
 const fromKey=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -196,29 +273,38 @@ const defCfg=()=>({projects:[['nut','Nutrição','Geral, consultório, e-book, a
 const emptyWeek=()=>({q:'',days:Array.from({length:7},()=>({obs:'',m:[],t:[],n:[]}))});
 const blank=()=>({id:uid(),p:'',t:'',done:false});
 const hoje0=()=>{const s=sunday(new Date());return s<INICIO?INICIO:s};
-let cfg=defCfg(),weeks={},view=hoje0(),tm=null,col=null,armed=null,actx=null,calOpen=false,calM=null,ag=null,tab='semana',selDay=key(sunday(new Date()))===key(view)?new Date().getDay():0,drag=null;
-try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.cfg){cfg=s.cfg;weeks=s.weeks||{}}}catch(e){}
+let capas={},cad=null,habEdit=false,aDay=new Date().getDay(),cfg=defCfg(),weeks={},view=hoje0(),tm=null,col=null,armed=null,actx=null,calOpen=false,calM=null,ag=null,tab='semana',selDay=key(sunday(new Date()))===key(view)?new Date().getDay():0,drag=null;
+try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.cfg){cfg=s.cfg;weeks=s.weeks||{};capas=s.capas||{}}}catch(e){}
 try{tm=JSON.parse(localStorage.getItem(LT)||'null')}catch(e){}
-const fix=()=>{cfg.temas=cfg.temas||{};cfg.pend=cfg.pend||[];cfg.tasks=cfg.tasks||[]};fix();
+const mesHoje=()=>mk(mesW(sunday(new Date())));
+const fix=()=>{cfg.temas=cfg.temas||{};cfg.pend=cfg.pend||[];cfg.tasks=cfg.tasks||[];cfg.temasC=cfg.temasC||{};cfg.fechados=cfg.fechados||[];cfg.aguaMeta=+cfg.aguaMeta||3;
+  if(!Array.isArray(cfg.habitos))cfg.habitos=DEF_HAB.map(([hora,nome,det])=>({id:uid(),hora,nome,det}));cfg.tasks.forEach(t=>{if(!t.mes)t.mes=mesHoje()});
+  for(const k in cfg.temas)if(cfg.temas[k]==='caderno')cfg.temas[k]='natal'};fix();
+const cfgFrom=v=>{const c=JSON.parse(JSON.stringify(v));delete c.kind;return c};
+const fechado=m=>m<mesHoje()||cfg.fechados.includes(m);
 const wk=k=>weeks[k]||(weeks[k]=emptyWeek());
 const proj=id=>cfg.projects.find(p=>p.id===id);
 const act=()=>cfg.projects.filter(p=>!p.arch);
 const hm=n=>{const m=Math.round(n*25);return Math.floor(m/60)+'h'+pad(m%60)};
 const say=t=>{$('save').textContent=t};
-const temaId=()=>cfg.temas[mk(view)]||DEF_TEMAS[mk(view)]||'caderno';
-const tema=()=>TEMAS[temaId()]||TEMAS.caderno;
+const temaDoMes=m=>cfg.temas[m]||DEF_TEMAS[m]||'neutro';
+const temaId=()=>temaDoMes(mk(mesW(view)));
+function mkTema(id){const t=cfg.temasC[id];if(!t)return TEMAS[id]||TEMAS.neutro;const f=FONTES[t.fonte]||FONTES.caderno;return{nome:t.nome||'Caderno',capa:capas[id]||'',fT:f[1],fB:f[2],c:derive(t.base),serie:serieOf(t.base)}}
+const tema=()=>mkTema(temaId());
+const todosTemas=()=>[...['natal','westworld','neutro'].map(id=>[id,TEMAS[id].nome]),...Object.entries(cfg.temasC).map(([id,t])=>[id,t.nome||'Caderno'])];
 const cor=id=>{const s=tema().serie,i=cfg.projects.findIndex(p=>p.id===id);return i<0?'transparent':s[i%s.length]};
 let tt;const toast=t=>{$('toast').innerHTML=`<div class="toast" role="status">${esc(t)}</div>`;clearTimeout(tt);tt=setTimeout(()=>{$('toast').innerHTML=''},2600)};
 
 /* ---------- salvar: conta (db) + cópia neste aparelho ---------- */
 const dirty=new Set(),busy={};let st;
-function save(name){try{localStorage.setItem(LS,JSON.stringify({cfg,weeks}))}catch(e){}dirty.add(name);clearTimeout(st);st=setTimeout(flush,700);if(col)say('Salvando…')}
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({cfg,weeks,capas}))}catch(e){}};
+function save(name){lsSave();dirty.add(name);clearTimeout(st);st=setTimeout(flush,700);if(col)say('Salvando…')}
 const saveW=k=>save('semana-'+k);
 async function flush(){
   if(!col){say('Salvo neste aparelho');return}
   for(const n of [...dirty]){
     if(busy[n])continue;dirty.delete(n);busy[n]=1;
-    const body=n==='config'?{kind:'config',...cfg}:{kind:'semana',key:n.slice(7),...weeks[n.slice(7)]};
+    const body=n==='config'?{kind:'config',...cfg}:n.startsWith('capa-')?{kind:'capa',id:n.slice(5),data:capas[n.slice(5)]||''}:{kind:'semana',key:n.slice(7),...weeks[n.slice(7)]};
     try{await col.doc(n).set(JSON.parse(JSON.stringify(body)))}
     catch(e){dirty.add(n);busy[n]=0;if(!e||e.code!=='unavailable'){say('Sem sincronizar · salvo neste aparelho');return}}
     busy[n]=0}
@@ -229,34 +315,59 @@ const saveTm=()=>{try{localStorage.setItem(LT,JSON.stringify(tm))}catch(e){}};
 function applyTema(){const t=tema(),r=document.documentElement.style;for(const[k,[l,d]]of Object.entries(t.c))r.setProperty('--'+k,`light-dark(${l},${d})`);r.setProperty('--fT',t.fT);r.setProperty('--fB',t.fB)}
 
 /* ---------- cabeçalho e calendário ---------- */
-function wkLabel(s){const w=s,e=addD(s,6),ab=d=>MESES[d.getMonth()].slice(0,3).toLowerCase();return `Semana ${Math.floor((w.getDate()-1)/7)+1} · ${s.getDate()} ${ab(s)} – ${e.getDate()} ${ab(e)}`}
+function wkLabel(s){const w=mesW(s),e=addD(s,6),ab=d=>MESES[d.getMonth()].slice(0,3).toLowerCase();return `Semana ${Math.floor((w.getDate()-1)/7)+1} · ${s.getDate()} ${ab(s)} – ${e.getDate()} ${ab(e)}`}
 function renderHead(){
-  $('mes').textContent=MESES[view.getMonth()];$('wkbtn').textContent=wkLabel(view)+' ▾';$('wkbtn').setAttribute('aria-expanded',calOpen);
+  $('mes').textContent=MESES[mesW(view).getMonth()];$('wkbtn').textContent=wkLabel(view)+' ▾';$('wkbtn').setAttribute('aria-expanded',calOpen);
   if(!calOpen){$('cal').innerHTML='';return}
   const first=new Date(calM.getFullYear(),calM.getMonth(),1),last=new Date(calM.getFullYear(),calM.getMonth()+1,0),vk=key(view),today=key(new Date());let rows='';
   for(let s=sunday(first);s<=last;s=addD(s,7)){
     rows+=`<button class="cw${key(s)===vk?' on':''}" data-act="pickwk" data-k="${key(s)}"${s<INICIO?' disabled':''}><span class="cg">${[0,1,2,3,4,5,6].map(i=>{const d=addD(s,i);return `<span class="${d.getMonth()!==calM.getMonth()?'out':''} ${key(d)===today?'td':''}">${d.getDate()}</span>`}).join('')}</span></button>`}
-  $('cal').innerHTML=`<div class="cal"><header><button data-act="calp" aria-label="Mês anterior"${calM<=new Date(2027,0,1)?' disabled':''}>‹</button><span>${MESES[calM.getMonth()]} ${calM.getFullYear()}</span><button data-act="caln" aria-label="Próximo mês">›</button></header><div class="cg h">${'DSTQQSS'.split('').map(x=>`<span>${x}</span>`).join('')}</div>${rows}<button class="add" data-act="hoje" style="text-align:center">Ir para esta semana</button></div>`}
+  $('cal').innerHTML=`<div class="cal"><header><button data-act="calp" aria-label="Mês anterior"${calM<=new Date(2026,11,1)?' disabled':''}>‹</button><span>${MESES[calM.getMonth()]} ${calM.getFullYear()}</span><button data-act="caln" aria-label="Próximo mês">›</button></header><div class="cg h">${'DSTQQSS'.split('').map(x=>`<span>${x}</span>`).join('')}</div>${rows}<button class="add" data-act="hoje" style="text-align:center">Ir para esta semana</button></div>`}
 function renderTabs(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+tab))}
 
 /* ---------- capa ---------- */
 function counts(){
-  const a={},b={},k=key(view),vm=view;
-  for(const[kk,w]of Object.entries(weeks)){const s=fromKey(kk);
-    const inM=s.getMonth()===vm.getMonth()&&s.getFullYear()===vm.getFullYear();
+  const a={},b={},k=key(view),vm=mk(mesW(view));
+  for(const[kk,w]of Object.entries(weeks)){
+    const inM=mk(mesW(fromKey(kk)))===vm;
     w.days.forEach(day=>{
       PER.forEach(([p])=>day[p].forEach(x=>{if(!x.p||!x.done)return;if(kk===k)a[x.p]=(a[x.p]||0)+1;if(inM)b[x.p]=(b[x.p]||0)+1}))})}
   return[a,b]}
+function semanasDoMes(m){const[y,mo]=m.split('-').map(Number);let s=sunday(new Date(y,mo-1,1));if(mk(mesW(s))!==m)s=addD(s,7);const r=[];while(mk(mesW(s))===m){r.push(s);s=addD(s,7)}return r}
+function pctSemana(k){const w=weeks[k];if(!w)return{};let hf=0,pf=0,pt=0;const H=w.hab||{};cfg.habitos.forEach(h=>(H[h.id]||[]).forEach(v=>{if(v)hf++}));
+  w.days.forEach(dd=>PER.forEach(([p])=>dd[p].forEach(x=>{if(x.p&&!x.moved&&!x.desc){pt++;if(x.done)pf++}})));const ag=(w.agua||[]).reduce((a,b)=>a+(+b||0),0);
+  return{agua:ag?Math.round(ag/(cfg.aguaMeta*7)*100):null,hab:hf?Math.round(hf/(cfg.habitos.length*7)*100):null,pomo:pt?Math.round(pf/pt*100):null}}
 function renderCapa(){
-  const t=tema(),m=view,[,b]=counts(),tot=Object.values(b).reduce((x,y)=>x+y,0);
+  const t=tema(),m=mesW(view),[,b]=counts(),tot=Object.values(b).reduce((x,y)=>x+y,0);
   const top=Object.entries(b).sort((x,y)=>y[1]-x[1])[0],tp=top&&proj(top[0]);
   $('p-capa').innerHTML=`<div class="capa">${t.capa?`<img src="${t.capa}" alt="Capa de ${MESES[m.getMonth()]}, tema ${esc(t.nome)}">`:`<div class="noimg">${MESES[m.getMonth()]}</div>`}
     <div><h1 class="big">${MESES[m.getMonth()]}</h1><div class="yr">${m.getFullYear()} · ${esc(t.nome)}</div>
-    <label class="lab" for="temasel">Tema do mês</label><select class="sel" id="temasel">${Object.entries(TEMAS).map(([id,x])=>`<option value="${id}"${id===temaId()?' selected':''}>${esc(x.nome)}</option>`).join('')}</select>
+    <label class="lab" for="temasel">Tema do mês</label><select class="sel" id="temasel">${todosTemas().map(([id,nome])=>`<option value="${esc(id)}"${id===temaId()?' selected':''}>${esc(nome)}</option>`).join('')}</select>
     <div class="stats"><div class="stat"><b>${tot}</b><span class="sub">pomodoros no mês</span></div><div class="stat"><b>${hm(tot)}</b><span class="sub">de foco</span></div><div class="stat"><b>${tp?esc(tp.name):'—'}</b><span class="sub">atividade com mais foco</span></div></div>
-    <button class="add" data-act="bkopen" style="margin-top:26px;padding:0">Backup dos dados (exportar ou importar)</button></div></div>`}
+    ${resumo()}${cadernos()}
+    <div class="row" style="justify-content:flex-start;margin-top:22px">${fechado(mk(m))?(cfg.fechados.includes(mk(m))?'<button data-act="reabrir">Reabrir o mês</button>':'<span class="sub">Mês fechado: o que não foi riscado está em Pendências.</span>'):'<button data-act="fechar">Fechar o mês agora</button>'}</div>
+    <button class="add" data-act="bkopen" style="margin-top:18px;padding:0">Backup dos dados (exportar ou importar)</button></div></div>`}
+function resumo(){const m=mk(mesW(view)),ss=semanasDoMes(m),ps=ss.map(s=>pctSemana(key(s))),f=v=>v==null?'—':v+'%';
+  return `<h3 class="pg">Resumo de ${MESES[mesW(view).getMonth()].toLowerCase()}</h3><div class="scroll"><table class="tb res"><thead><tr><th></th>${ss.map((_,i)=>`<th>S${i+1}</th>`).join('')}</tr></thead><tbody>
+    <tr><td class="hn">Hidratação</td>${ps.map(p=>`<td>${f(p.agua)}</td>`).join('')}</tr><tr><td class="hn">Hábitos</td>${ps.map(p=>`<td>${f(p.hab)}</td>`).join('')}</tr><tr><td class="hn">Pomodoros feitos</td>${ps.map(p=>`<td>${f(p.pomo)}</td>`).join('')}</tr></tbody></table></div>`}
+function cadernos(){const ms=[...new Set([...Object.keys(DEF_TEMAS),...Object.keys(cfg.temas)])].sort(),cur=mk(mesW(view));
+  return `<h3 class="pg">Cadernos</h3><div class="cads">${ms.map(m=>{const t=mkTema(temaDoMes(m)),[y,mo]=m.split('-');return `<button class="cad${m===cur?' on':''}" data-act="irmes" data-m="${m}"><span class="sw"><i style="background:${t.c.main[0]}"></i><i style="background:${t.c.acc[0]}"></i><i style="background:${t.c.bg[0]}"></i></span>${MESES[+mo-1]} ${y}<span class="sub">${esc(t.nome)}</span></button>`}).join('')}
+    <button class="cad" data-act="cadnovo">+ Novo caderno</button>${cfg.temasC[temaId()]?'<button class="cad" data-act="cadedit">Editar este caderno</button>':''}</div>`}
+function renderCad(){
+  if(!cad){$('cadm').innerHTML='';return}const b=cad.base,c=derive(b);
+  $('cadm').innerHTML=`<div class="modal" data-act="cadclose"><div class="mbox" role="dialog" aria-modal="true" aria-label="Caderno do mês"><h3>${cad.edit?'Editar caderno':'Novo caderno'}</h3>
+    <label class="lab">Mês<input class="fld" type="month" id="cmes" value="${cad.mes}" min="2026-12"></label>
+    <label class="lab">Nome do tema<input class="fld" id="cnome" value="${esc(cad.nome)}" placeholder="Ex.: Fevereiro — Carnaval"></label>
+    <div class="cprev">${cad.capa?`<img src="${cad.capa}" alt="Capa escolhida">`:'<div class="ph"></div>'}<label class="lab">Capa do mês<input type="file" accept="image/*" id="cfile"><span class="sub">As cores são tiradas da capa. Depois dá para ajustar.</span></label></div>
+    <div class="cols"><label>Principal<input type="color" data-cb="main" value="${b.main}"></label><label>Destaque<input type="color" data-cb="acc" value="${b.acc}"></label><label>Fundo<input type="color" data-cb="bg" value="${b.bg}"></label></div>
+    <div class="pv" id="cpv">${prevCad(c)}</div>
+    <label class="lab">Fontes<select id="cfont">${Object.entries(FONTES).map(([k,f])=>`<option value="${k}"${k===cad.fonte?' selected':''}>${f[0]}</option>`).join('')}</select></label>
+    <div class="row" style="justify-content:flex-end"><button data-act="cadclose">Cancelar</button><button class="go" data-act="cadok">Salvar caderno</button></div></div></div>`}
+const prevCad=c=>`<div style="background:${c.main[0]};color:${c.onmain[0]}">Semana 1 · prévia</div><div style="background:${c.bg[0]};color:${c.ink[0]};font-weight:400">Bloco de estudo <span style="color:${c.acc[0]};font-weight:700">▶ 25:00</span></div><div style="background:${c.soft[0]};color:${c.ink[0]};font-weight:400">Bloco feito ✓</div>`;
+function lerCapa(file){const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const W=Math.min(600,img.width),H=Math.round(img.height*W/img.width),cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').drawImage(img,0,0,W,H);
+  cad.capa=cv.toDataURL('image/jpeg',.8);cad.base=paleta(img);renderCad()};img.onerror=()=>toast('Não consegui abrir essa imagem');img.src=r.result};r.readAsDataURL(file)}
 function renderBk(){$('bkm').innerHTML=bk?`<div class="modal" data-act="bkclose"><div class="mbox" role="dialog" aria-modal="true" aria-label="Backup dos dados"><h3>Backup dos dados</h3><span class="sub">Copie este texto para guardar ou levar para outra versão do PomoApp. Para restaurar, cole um backup no lugar e toque em Importar.</span>
-  <textarea id="bktx" rows="8" aria-label="Texto do backup" style="width:100%;font:13px/1.4 ui-monospace,monospace;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px">${esc(JSON.stringify({app:'pomoapp',v:1,cfg,weeks}))}</textarea>
+  <textarea id="bktx" rows="8" aria-label="Texto do backup" style="width:100%;font:13px/1.4 ui-monospace,monospace;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px">${esc(JSON.stringify({app:'pomoapp',v:2,cfg,weeks,capas}))}</textarea>
   <div class="row" style="justify-content:flex-end"><button data-act="bkclose">Fechar</button>${window.BK_DOWNLOAD?'<button data-act="bkdl">Baixar arquivo</button>':''}<button data-act="bkcopy">Copiar</button><button class="go" data-act="bkimp">${armed==='bk'?'Substituir tudo?':'Importar'}</button></div></div></div>`:''}
 
 /* ---------- pomodoro ---------- */
@@ -311,7 +422,7 @@ function taskInfo(){const m={};for(const[k,w]of Object.entries(weeks))w.days.for
 function renderAtiv(){
   const info=taskInfo(),vk=key(view);
   const card=p=>`<section class="tc"><header style="border-top-color:${cor(p.id)}"><input value="${esc(p.name)}" data-ren="${esc(p.id)}" aria-label="Nome da atividade"><button data-act="arch" data-id="${esc(p.id)}">Arquivar</button></header>
-    ${cfg.tasks.filter(t=>t.p===p.id).map(t=>{const s=info[t.id]||[],here=s.filter(x=>x.k===vk),f=s.filter(x=>x.done).length;
+    ${cfg.tasks.filter(t=>t.p===p.id&&!t.desc).map(t=>{const s=info[t.id]||[],here=s.filter(x=>x.k===vk),f=s.filter(x=>x.done).length;
       const st=here.length?`<small class="ag">Nesta semana: ${here.map(x=>DA[x.d]+' '+x.lab.toLowerCase()).join(', ')}</small>`:'';
       return `<div class="ti${t.done?' ok':''}"><input type="checkbox" data-tk="${t.id}"${t.done?' checked':''} aria-label="Concluída"><div class="tx"><span>${esc(t.txt)}</span>${st}${f?`<small>${f} pomodoro${f>1?'s':''} feito${f>1?'s':''}</small>`:''}<button class="mini ag-b" data-act="agendar" data-id="${t.id}">→ Agendar na semana</button></div><button class="mini" data-act="delt" data-id="${t.id}" aria-label="Apagar tarefa">×</button></div>`}).join('')}
     <input class="newt" data-newt="${esc(p.id)}" placeholder="+ ideia ou tarefa" aria-label="Nova tarefa em ${esc(p.name)}"></section>`;
@@ -319,13 +430,50 @@ function renderAtiv(){
   $('p-atividades').innerHTML=`<h2>Atividades</h2><p class="sub" style="margin:-6px 0 16px">Jogue as ideias aqui e depois agende na semana.</p><div class="board">${act().map(card).join('')}<button class="addp" data-act="addp">+ Nova atividade</button></div>
     ${ar.length?`<div class="arch"><h2>Arquivadas</h2><div class="list">${ar.map(p=>`<div class="li"><div>${esc(p.name)}</div><button class="mini" data-act="unarch" data-id="${esc(p.id)}">Restaurar</button><button class="mini" data-act="delp" data-id="${esc(p.id)}">${armed===p.id?'Apagar de vez?':'Apagar'}</button></div>`).join('')}</div></div>`:''}`;
   renderModal()}
+const slotRef=r=>{const w=weeks[r.k];return w?(w.days[r.d][r.p]||[]).find(y=>y.id===r.id):null};
 function renderModal(){
-  if(!ag){$('modal').innerHTML='';return}const t=cfg.tasks.find(x=>x.id===ag.id);if(!t){ag=null;$('modal').innerHTML='';return}
-  $('modal').innerHTML=`<div class="modal" data-act="agclose"><div class="mbox" role="dialog" aria-modal="true" aria-label="Agendar tarefa"><h3>Agendar: ${esc(t.txt)}</h3><span class="sub">${wkLabel(view)}</span>
+  if(!ag){$('modal').innerHTML='';return}const t=ag.slot?null:cfg.tasks.find(x=>x.id===ag.id),sx=ag.slot&&slotRef(ag.slot);if(!t&&!sx){ag=null;$('modal').innerHTML='';return}
+  const nome=t?t.txt:((proj(sx.p)||{}).name||'')+(sx.t?' · '+sx.t:'');
+  $('modal').innerHTML=`<div class="modal" data-act="agclose"><div class="mbox" role="dialog" aria-modal="true" aria-label="Agendar"><h3>${ag.slot?'Reagendar':'Agendar'}: ${esc(nome)}</h3><span class="sub">${wkLabel(view)}</span>
     <div class="chips">${DA.map((x,d)=>`<button class="${ag.d===d?'on':''}" data-act="agd" data-d="${d}">${x} ${addD(view,d).getDate()}</button>`).join('')}</div>
     <div class="chips">${PER.map(([p,lab])=>`<button class="${ag.p===p?'on':''}" data-act="agp" data-p="${p}">${lab}</button>`).join('')}</div>
     <div class="row" style="justify-content:flex-end"><button data-act="agclose">Cancelar</button><button class="go" data-act="agok">Agendar</button></div></div></div>`}
 
+/* ---------- hábitos e hidratação ---------- */
+const lt=v=>String(Math.round(v*10)/10).replace('.',',');
+function renderHab(){
+  const k=key(view),w=weeks[k]||emptyWeek(),H=w.hab||{},A=w.agua||[],today=key(new Date()),meta=cfg.aguaMeta,cols=Math.round(meta/.5);let feitos=0;const tot=cfg.habitos.length*7;
+  const dh=d=>`${DA[d][0]}<small>${addD(view,d).getDate()}</small>`,tdc=d=>key(addD(view,d))===today?' td':'';
+  const rows=cfg.habitos.map(h=>{const v=H[h.id]||[];
+    const cells=DA.map((_,d)=>{const on=!!v[d];if(on)feitos++;return `<td><button class="ck${on?' on':''}" data-act="hab" data-h="${h.id}" data-d="${d}" aria-pressed="${on}" aria-label="${esc(h.nome)}, ${DIAS[d]}">${on?'✓':''}</button></td>`}).join('');
+    const lab=habEdit?`<td><input type="time" value="${esc(h.hora)}" data-hf="hora" data-h="${h.id}" aria-label="Horário"></td><td class="hn"><input value="${esc(h.nome)}" data-hf="nome" data-h="${h.id}" aria-label="Hábito"><input class="det" value="${esc(h.det)}" data-hf="det" data-h="${h.id}" placeholder="detalhe (opcional)" aria-label="Detalhe"></td>`
+      :`<td class="ht">${esc(h.hora)}</td><td class="hn">${esc(h.nome)}${h.det?` <span class="sub">(${esc(h.det)})</span>`:''}</td>`;
+    return `<tr>${lab}${cells}${habEdit?`<td><button class="mini" data-act="habdel" data-h="${h.id}">${armed==='h'+h.id?'Apagar?':'×'}</button></td>`:''}</tr>`}).join('');
+  $('p-habitos').innerHTML=`<div class="hh2"><h2>Hábitos</h2><button class="add" data-act="habedit">${habEdit?'Concluir edição':'Editar hábitos'}</button></div>
+    <div class="scroll"><table class="tb"><thead><tr><th>Horário</th><th>Rotina</th>${DA.map((_,d)=>`<th class="${tdc(d)}">${dh(d)}</th>`).join('')}${habEdit?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${habEdit?'<button class="add" data-act="habadd">+ Novo hábito</button>':''}<p class="sub">${feitos} de ${tot} marcados nesta semana · ${tot?Math.round(feitos/tot*100):0}%</p>`}
+
+/* ---------- hidratação: a gota ---------- */
+const COPO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-2 16H7z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const GARRAFA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v3l2 3v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-3z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+function renderAgua(){
+  const k=key(view),w=weeks[k]||emptyWeek(),A=w.agua||[],G=(w.goles||[])[aDay]||[],meta=cfg.aguaMeta*1000,today=key(new Date());
+  const ml=Math.round((+A[aDay]||0)*1000),pc=Math.round(ml/meta*100),lvl=Math.min(1,ml/meta),wy=372-lvl*300;
+  const fmtL=v=>v>=1000?lt(v/1000)+' L':v+' mL';
+  const dias=DA.map((d,i)=>{const v=Math.round((+A[i]||0)*1000),p=Math.min(100,Math.round(v/meta*100)),dt=addD(view,i);
+    return `<button class="ad${i===aDay?' on':''}${key(dt)===today?' td':''}" data-act="aday" data-d="${i}" aria-pressed="${i===aDay}"><span>${d}</span><b>${dt.getDate()}</b><i><em style="height:${p}%"></em></i><small>${v?fmtL(v):'·'}</small></button>`}).join('');
+  const tot=A.reduce((a,b)=>a+(+b||0),0);
+  $('p-hidratacao').innerHTML=`<div class="hid"><div class="gota">
+      <svg viewBox="0 0 300 400" role="img" aria-label="${fmtL(ml)} de ${fmtL(meta)}, ${pc}% da meta"><defs><clipPath id="gclip"><path d="M150 18C150 18 40 160 40 260a110 110 0 0 0 220 0C260 160 150 18 150 18z"/></clipPath></defs>
+      <path d="M150 18C150 18 40 160 40 260a110 110 0 0 0 220 0C260 160 150 18 150 18z" fill="var(--soft)"/>
+      <g clip-path="url(#gclip)"><g class="onda"><path d="M-300 ${wy} q75 -18 150 0 t150 0 t150 0 t150 0 t150 0 V400 H-300z" fill="var(--agua2)"/></g><g class="onda o2"><path d="M-300 ${wy+8} q75 14 150 0 t150 0 t150 0 t150 0 t150 0 V400 H-300z" fill="var(--agua)"/></g></g>
+      <path d="M150 18C150 18 40 160 40 260a110 110 0 0 0 220 0C260 160 150 18 150 18z" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="150" y="282" text-anchor="middle" class="gml">${fmtL(ml)}</text><text x="150" y="322" text-anchor="middle" class="gpc">${pc}%</text></svg></div>
+    <div class="hctl"><h2>Hidratação · ${DIAS[aDay]}, ${addD(view,aDay).getDate()}</h2>
+      <div class="hstat"><div><b>${fmtL(ml)}</b><span class="sub">bebidos</span></div><div><b>${fmtL(meta)}</b><span class="sub">meta do dia · <input class="agm" type="number" min="0.5" max="6" step="0.5" value="${cfg.aguaMeta}" data-agmeta aria-label="Meta de água por dia em litros"> L</span></div></div>
+      <div class="gbtn"><button data-act="gole" data-ml="200">${COPO}<span>+ Copo<small>200 mL</small></span></button><button data-act="gole" data-ml="500">${GARRAFA}<span>+ Garrafa<small>500 mL</small></span></button></div>
+      <div class="goles" aria-label="O que você bebeu">${G.length?G.map((v,i)=>`<button class="gi" data-act="golex" data-i="${i}" title="Tirar este ${v===500?'garrafa':'copo'}" aria-label="Tirar ${v===500?'garrafa':'copo'} de ${v} mL">${v===500?GARRAFA:COPO}</button>`).join(''):'<span class="sub">Toque em copo ou garrafa a cada vez que beber. Para corrigir, toque no ícone que quer tirar.</span>'}</div>
+      <h3 class="pg">Semana</h3><div class="adias">${dias}</div><p class="sub">${lt(tot)} L de ${lt(cfg.aguaMeta*7)} L na semana · ${Math.round(tot/(cfg.aguaMeta*7)*100)}%</p></div></div>`}
 /* ---------- horas e pendências ---------- */
 function renderHoras(){
   const[a,b]=counts();let ta=0,tb=0,tmeta=0;const zero=[];
@@ -335,25 +483,35 @@ function renderHoras(){
     return `<tr><td><b>${esc(p.name)}</b> <span class="sub">${esc(p.sub)}</span><div class="bar"><i style="width:${pc}%;background:${cor(p.id)}"></i></div></td><td class="${n?'':'zero'}">${n}</td><td>${hm(n)}</td><td><input type="number" min="0" step="0.5" value="${meta}" data-meta="${esc(p.id)}" aria-label="Meta semanal de ${esc(p.name)} em horas"></td><td>${hm(m)}</td></tr>`}).join('');
   $('p-horas').innerHTML=`<h2>Horas acumuladas por atividade</h2><table class="stack"><thead><tr><th>Atividade</th><th>Pomodoros</th><th>Horas</th><th>Meta (h)</th><th>No mês</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total</td><td>${ta}</td><td>${hm(ta)}</td><td>${tmeta}h</td><td>${hm(tb)}</td></tr></tfoot></table>
     <p class="life">${zero.length?`<b>Meta de vida:</b> ainda sem pomodoro nesta semana em ${zero.map(esc).join(', ')}.`:'<b>Meta de vida cumprida:</b> toda atividade teve pelo menos 1 pomodoro nesta semana.'}</p>`}
+function pendencias(){const r={};const add=(m,it)=>(r[m]=r[m]||[]).push(it);
+  cfg.tasks.forEach(t=>{if(!t.done&&!t.desc&&fechado(t.mes))add(t.mes,{tipo:'t',t})});
+  for(const[k,w]of Object.entries(weeks)){const m=mk(mesW(fromKey(k)));if(!fechado(m))continue;
+    w.days.forEach((dd,d)=>PER.forEach(([p,lab])=>dd[p].forEach(x=>{if(x.p&&!x.done&&!x.desc&&!x.moved)add(m,{tipo:'b',k,d,p,lab,x})})))}
+  return r}
 function renderPend(){
-  $('p-pendencias').innerHTML=`<h2>Pendências</h2><div class="list" style="max-width:640px">${cfg.pend.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-pk="${x.id}"${x.done?' checked':''} aria-label="Concluída" style="width:18px;height:18px;accent-color:var(--acc)"><div>${esc(x.txt)}</div><button class="mini" data-act="delpend" data-id="${x.id}" aria-label="Apagar">×</button></div>`).join('')||'<div class="empty">Nada pendente.</div>'}<input class="newt" id="np" placeholder="+ nova pendência" aria-label="Nova pendência"></div>
-    <button class="add" data-act="clearpend" style="margin-top:6px">Limpar as concluídas</button>`}
+  const r=pendencias(),ms=Object.keys(r).sort().reverse(),n=ms.reduce((a,m)=>a+r[m].length,0);$('tabpend').textContent=n?`Pendências (${n})`:'Pendências';
+  const item=it=>{if(it.tipo==='t'){const p=proj(it.t.p);return `<div class="li" style="border-left-color:${cor(it.t.p)}"><input type="checkbox" data-tk="${it.t.id}" aria-label="Concluída" style="width:18px;height:18px;accent-color:var(--acc)"><div>${esc(it.t.txt)}<small>Tarefa · ${esc(p?p.name:'')}</small></div><button class="mini ag-b" data-act="pagendar" data-id="${it.t.id}">→ Agendar</button><button class="mini" data-act="descarta" data-id="${it.t.id}">Descartar</button></div>`}
+    const p=proj(it.x.p),dt=addD(fromKey(it.k),it.d);return `<div class="li" style="border-left-color:${cor(it.x.p)}"><div>${esc(p?p.name:'')}${it.x.t?' · '+esc(it.x.t):''}<small>Bloco não feito · ${DA[it.d]} ${dt.getDate()}/${pad(dt.getMonth()+1)}, ${it.lab.toLowerCase()}</small></div><button class="mini ag-b" data-act="preag" data-k="${it.k}" data-d="${it.d}" data-p="${it.p}" data-id="${it.x.id}">→ Reagendar</button><button class="mini" data-act="descb" data-k="${it.k}" data-d="${it.d}" data-p="${it.p}" data-id="${it.x.id}">Descartar</button></div>`};
+  const av=cfg.pend.filter(x=>!x.done);
+  $('p-pendencias').innerHTML=`<h2>Pendências</h2><p class="sub" style="margin:-6px 0 16px;max-width:640px">Tudo o que não foi riscado num mês que já fechou: tarefas não concluídas e blocos planejados que não foram feitos. O mês fecha sozinho quando termina, ou antes, pelo botão na Capa.</p>
+    ${ms.length?ms.map(m=>{const[y,mo]=m.split('-');return `<h3 class="pg">${MESES[+mo-1]} ${y}</h3><div class="list" style="max-width:720px">${r[m].map(item).join('')}</div>`}).join(''):'<div class="list" style="max-width:720px"><div class="empty">Nada pendente. Quando um mês fechar, o que ficou sem riscar aparece aqui.</div></div>'}
+    ${av.length?`<h3 class="pg">Avulsas</h3><div class="list" style="max-width:720px">${av.map(x=>`<div class="li"><input type="checkbox" data-pk="${x.id}" aria-label="Concluída" style="width:18px;height:18px;accent-color:var(--acc)"><div>${esc(x.txt)}</div><button class="mini" data-act="delpend" data-id="${x.id}">×</button></div>`).join('')}</div>`:''}`}
 
-function render(){applyTema();renderHead();renderTabs();renderCapa();renderPomo();renderSemana();renderAtiv();renderHoras();renderPend()}
+function render(){applyTema();renderHead();renderTabs();renderCapa();renderPomo();renderSemana();renderAtiv();renderHab();renderAgua();renderHoras();renderPend();renderCad()}
 let pend=false,bk=false;
-function softRender(){const a=document.activeElement;if(drag||ag||bk||calOpen||(a&&a.matches&&a.matches('input,textarea,select'))){pend=true;return}pend=false;render();toast('Atualizado de outro aparelho')}
+function softRender(){const a=document.activeElement;if(drag||ag||bk||cad||calOpen||(a&&a.matches&&a.matches('input,textarea,select'))){pend=true;return}pend=false;render();toast('Atualizado de outro aparelho')}
 document.addEventListener('focusout',()=>{if(pend)setTimeout(()=>{if(pend)softRender()},300)});
 function go(t){tab=TABS.includes(t)?t:'semana';try{if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab)}catch(e){}renderTabs();tick()}
-function setWeek(s){view=s;const now=new Date();selDay=key(sunday(now))===key(s)?now.getDay():Math.min(selDay,6);calOpen=false;render()}
+function setWeek(s){view=s;const now=new Date();selDay=key(sunday(now))===key(s)?now.getDay():Math.min(selDay,6);aDay=key(sunday(now))===key(s)?now.getDay():0;calOpen=false;render()}
 
 /* ---------- eventos ---------- */
 document.addEventListener('click',e=>{
   if(calOpen&&!e.target.closest('.cal,#wkbtn')){calOpen=false;renderHead()}
   const tb=e.target.closest('[data-tab]');if(tb){go(tb.dataset.tab);return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,k=key(view);
-  if((a==='agclose'||a==='bkclose')&&e.target!==b)return;
-  if(armed&&a!=='delp'&&a!=='bkimp'){armed=null;renderAtiv();renderBk()}
-  if(a==='cal'){calOpen=!calOpen;calM=new Date(view.getFullYear(),view.getMonth(),1);renderHead()}
+  if((a==='agclose'||a==='bkclose'||a==='cadclose')&&e.target!==b)return;
+  if(armed&&a!=='delp'&&a!=='bkimp'&&a!=='habdel'){armed=null;renderAtiv();renderBk();renderHab()}
+  if(a==='cal'){calOpen=!calOpen;const w=mesW(view);calM=new Date(w.getFullYear(),w.getMonth(),1);renderHead()}
   else if(a==='calp'||a==='caln'){if(b.disabled)return;calM=new Date(calM.getFullYear(),calM.getMonth()+(a==='caln'?1:-1),1);renderHead()}
   else if(a==='pickwk')setWeek(fromKey(b.dataset.k));
   else if(a==='hoje')setWeek(hoje0());
@@ -375,7 +533,9 @@ document.addEventListener('click',e=>{
   else if(a==='agd'){ag.d=+b.dataset.d;renderModal()}
   else if(a==='agp'){ag.p=b.dataset.p;renderModal()}
   else if(a==='agclose'){ag=null;renderModal()}
-  else if(a==='agok'){const t=cfg.tasks.find(x=>x.id===ag.id),s=wk(k).days[ag.d][ag.p],x={id:uid(),p:t.p,t:t.txt,done:false,task:t.id},j=s.findIndex(y=>!y.p);if(j>=0)s[j]=x;else s.push(x);
+  else if(a==='agok'){let x;if(ag.slot){const o=slotRef(ag.slot);if(!o){ag=null;renderModal();return}o.moved=true;saveW(ag.slot.k);x={id:uid(),p:o.p,t:o.t,done:false};if(o.task)x.task=o.task}
+    else{const t=cfg.tasks.find(y=>y.id===ag.id);x={id:uid(),p:t.p,t:t.txt,done:false,task:t.id}}
+    const s=wk(k).days[ag.d][ag.p],j=s.findIndex(y=>!y.p);if(j>=0)s[j]=x;else s.push(x);
     saveW(k);toast(`Agendado: ${DA[ag.d]} · ${PER.find(q=>q[0]===ag.p)[1]}`);ag=null;render()}
   else if(a==='bkopen'){bk=true;renderBk()}
   else if(a==='bkclose'){bk=false;armed=null;renderBk()}
@@ -384,7 +544,28 @@ document.addEventListener('click',e=>{
   else if(a==='bkimp'){let v;try{v=JSON.parse($('bktx').value)}catch(_){toast('Esse texto não é um backup válido');return}
     if(!v||v.app!=='pomoapp'||!v.cfg||!Array.isArray(v.cfg.projects)){toast('Esse texto não é um backup do PomoApp');return}
     if(armed!=='bk'){armed='bk';renderBk();return}armed=null;
-    cfg=v.cfg;weeks=v.weeks||{};fix();dirty.add('config');Object.keys(weeks).forEach(k=>dirty.add('semana-'+k));save('config');bk=false;renderBk();render();toast('Backup importado')}
+    cfg=v.cfg;weeks=v.weeks||{};capas=v.capas||capas;fix();dirty.add('config');Object.keys(capas).forEach(id=>dirty.add('capa-'+id));Object.keys(weeks).forEach(k=>dirty.add('semana-'+k));save('config');bk=false;renderBk();render();toast('Backup importado')}
+  else if(a==='pagendar'||a==='preag'){setWeek(hoje0());const now=new Date();ag=a==='pagendar'?{id:b.dataset.id,d:now.getDay(),p:'m'}:{slot:{k:b.dataset.k,d:+b.dataset.d,p:b.dataset.p,id:b.dataset.id},d:now.getDay(),p:b.dataset.p};renderModal()}
+  else if(a==='descarta'){const t=cfg.tasks.find(y=>y.id===b.dataset.id);if(t){t.desc=true;save('config');render();toast('Tarefa descartada')}}
+  else if(a==='descb'){const x=slotRef({k:b.dataset.k,d:+b.dataset.d,p:b.dataset.p,id:b.dataset.id});if(x){x.desc=true;saveW(b.dataset.k);render();toast('Bloco descartado')}}
+  else if(a==='fechar'){const m=mk(mesW(view));if(!cfg.fechados.includes(m))cfg.fechados.push(m);save('config');render();toast('Mês fechado · veja as Pendências')}
+  else if(a==='reabrir'){const m=mk(mesW(view));cfg.fechados=cfg.fechados.filter(x=>x!==m);save('config');render()}
+  else if(a==='irmes'){const ss=semanasDoMes(b.dataset.m);if(ss.length)setWeek(ss[0])}
+  else if(a==='cadnovo'){const ms=Object.keys(Object.assign({},DEF_TEMAS,cfg.temas)).sort(),last=ms[ms.length-1]||mesHoje(),[y,mo]=last.split('-').map(Number),nx=new Date(y,mo,1);
+    cad={id:'c'+uid(),mes:mk(nx),nome:MESES[nx.getMonth()],base:{main:'#2b2b2b',acc:'#b4532a',bg:'#f2f1ee'},fonte:'caderno',capa:''};renderCad()}
+  else if(a==='cadedit'){const id=temaId(),t=cfg.temasC[id];if(t){cad={id,edit:true,mes:mk(mesW(view)),nome:t.nome,base:{...t.base},fonte:t.fonte,capa:capas[id]||''};renderCad()}}
+  else if(a==='cadclose'){cad=null;renderCad()}
+  else if(a==='cadok'){const m=$('cmes').value;if(!/^\d{4}-\d{2}$/.test(m)){toast('Escolha o mês');return}cad.nome=$('cnome').value.trim()||MESES[+m.slice(5)-1];
+    cfg.temasC[cad.id]={nome:cad.nome,base:cad.base,fonte:cad.fonte};if(cad.capa){capas[cad.id]=cad.capa;save('capa-'+cad.id)}
+    if(cad.edit&&cad.mes!==m&&cfg.temas[cad.mes]===cad.id)delete cfg.temas[cad.mes];cfg.temas[m]=cad.id;save('config');cad=null;const ss=semanasDoMes(m);if(ss.length)setWeek(ss[0]);else render();go('capa');toast('Caderno salvo')}
+  else if(a==='hab'){const w=wk(k);w.hab=w.hab||{};const v=w.hab[b.dataset.h]||(w.hab[b.dataset.h]=[0,0,0,0,0,0,0]);v[b.dataset.d]=v[b.dataset.d]?0:1;saveW(k);renderHab()}
+  else if(a==='gole'){const w=wk(k),v=+b.dataset.ml;w.agua=w.agua||[0,0,0,0,0,0,0];w.goles=w.goles||[[],[],[],[],[],[],[]];w.goles[aDay].push(v);w.agua[aDay]=Math.round(((+w.agua[aDay]||0)+v/1000)*1000)/1000;saveW(k);renderAgua()}
+  else if(a==='golex'){const w=wk(k),g=(w.goles||[])[aDay];if(!g)return;const v=g.splice(+b.dataset.i,1)[0]||0;w.agua[aDay]=Math.max(0,Math.round(((+w.agua[aDay]||0)-v/1000)*1000)/1000);saveW(k);renderAgua()}
+  else if(a==='aday'){aDay=+b.dataset.d;renderAgua()}
+  else if(a==='agua'){const w=wk(k),d=+b.dataset.d,v=+b.dataset.v;w.agua=w.agua||[0,0,0,0,0,0,0];w.agua[d]=Math.abs((+w.agua[d]||0)-v)<1e-9?v-.5:v;saveW(k);renderHab()}
+  else if(a==='habedit'){habEdit=!habEdit;renderHab()}
+  else if(a==='habadd'){cfg.habitos.push({id:uid(),hora:'',nome:'Novo hábito',det:''});save('config');renderHab();const ins=document.querySelectorAll('[data-hf="nome"]');ins[ins.length-1]?.select()}
+  else if(a==='habdel'){if(armed!=='h'+b.dataset.h){armed='h'+b.dataset.h;renderHab();return}armed=null;cfg.habitos=cfg.habitos.filter(h=>h.id!==b.dataset.h);save('config');renderHab()}
   else if(a==='delpend'){cfg.pend=cfg.pend.filter(x=>x.id!==b.dataset.id);save('config');renderPend()}
   else if(a==='clearpend'){cfg.pend=cfg.pend.filter(x=>!x.done);save('config');renderPend()}
 });
@@ -396,19 +577,25 @@ document.addEventListener('change',e=>{
     saveW(k);renderSemana();renderHoras();renderAtiv();
     if(t.dataset.f==='p'&&t.value)document.querySelector(`.slot[data-p="${r.dataset.p}"][data-i="${i}"] [data-f=t]`)?.focus();return}
   if(t.id==='tp')$('tt').setAttribute('list','dl-'+t.value);
-  else if(t.id==='temasel'){cfg.temas[mk(view)]=t.value;save('config');render()}
+  else if(t.id==='cfile'&&t.files&&t.files[0])lerCapa(t.files[0]);
+  else if(t.id==='cfont'){cad.fonte=t.value}
+  else if(t.id==='cmes'||t.id==='cnome'){}
+  else if(t.dataset.hf){const h=cfg.habitos.find(x=>x.id===t.dataset.h);if(h){h[t.dataset.hf]=t.value.trim();if(t.dataset.hf==='hora')cfg.habitos.sort((x,y)=>(x.hora||'99').localeCompare(y.hora||'99'));save('config');renderHab()}}
+  else if(t.dataset.agmeta!==undefined){cfg.aguaMeta=Math.min(6,Math.max(.5,Math.round((+t.value||3)*2)/2));save('config');renderAgua()}
+  else if(t.id==='temasel'){cfg.temas[mk(mesW(view))]=t.value;save('config');render()}
   else if(t.dataset.meta){proj(t.dataset.meta).meta=Math.max(0,+t.value||0);save('config');renderHoras()}
   else if(t.dataset.ren){const p=proj(t.dataset.ren);p.name=t.value.trim()||p.name;save('config');render()}
-  else if(t.dataset.tk){cfg.tasks.find(y=>y.id===t.dataset.tk).done=t.checked;save('config');renderAtiv();renderSemana()}
+  else if(t.dataset.tk){cfg.tasks.find(y=>y.id===t.dataset.tk).done=t.checked;save('config');renderAtiv();renderSemana();renderPend()}
   else if(t.dataset.pk){cfg.pend.find(y=>y.id===t.dataset.pk).done=t.checked;save('config');renderPend()}
 });
 document.addEventListener('input',e=>{const t=e.target,k=key(view);
+  if(t.dataset.cb&&cad){cad.base[t.dataset.cb]=t.value;$('cpv').innerHTML=prevCad(derive(cad.base));return}
   if(t.id==='quote'){wk(k).q=t.value;saveW(k)}
   else if(t.classList.contains('ob')){wk(k).days[selDay].obs=t.value;saveW(k)}});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(bk){bk=false;renderBk()}if(ag){ag=null;renderModal()}if(calOpen){calOpen=false;renderHead()}return}
+  if(e.key==='Escape'){if(cad){cad=null;renderCad()}if(bk){bk=false;renderBk()}if(ag){ag=null;renderModal()}if(calOpen){calOpen=false;renderHead()}return}
   if(e.key!=='Enter')return;const t=e.target,v=(t.value||'').trim();
-  if(t.dataset.newt!==undefined&&v){const p=t.dataset.newt;cfg.tasks.push({id:uid(),p,txt:v,done:false});save('config');renderAtiv();renderSemana();document.querySelector(`[data-newt="${p}"]`)?.focus()}
+  if(t.dataset.newt!==undefined&&v){const p=t.dataset.newt;cfg.tasks.push({id:uid(),p,txt:v,done:false,mes:mk(mesW(view))});save('config');renderAtiv();renderSemana();document.querySelector(`[data-newt="${p}"]`)?.focus()}
   else if(t.id==='np'&&v){cfg.pend.push({id:uid(),txt:v,done:false});save('config');renderPend();$('np')?.focus()}
   else if(t.dataset.ren!==undefined)t.blur()});
 /* ---------- arrastar blocos ---------- */
@@ -438,19 +625,22 @@ render();setInterval(tick,500);say('Salvo neste aparelho');
 function loadFrom(docs){
   const have=new Set();
   docs.forEach(doc=>{have.add(doc.id);if(dirty.has(doc.id))return;const v=JSON.parse(JSON.stringify(doc.data()||{}));
-    if(v.kind==='config'&&Array.isArray(v.projects))cfg={projects:v.projects,tasks:v.tasks||[],pend:v.pend||[],temas:v.temas||{}};
+    if(v.kind==='config'&&Array.isArray(v.projects))cfg=cfgFrom(v);
+    else if(v.kind==='capa'&&v.id)capas[v.id]=v.data||'';
     else if(v.kind==='semana'&&v.key&&Array.isArray(v.days))weeks[v.key]={q:v.q||'',days:v.days}});
   fix();
   if(!have.has('config'))dirty.add('config');
   Object.keys(weeks).forEach(k=>{if(!have.has('semana-'+k))dirty.add('semana-'+k)});
-  try{localStorage.setItem(LS,JSON.stringify({cfg,weeks}))}catch(e){}
+  Object.keys(capas).forEach(id=>{if(!have.has('capa-'+id))dirty.add('capa-'+id)});
+  lsSave();
   render();if(dirty.size)flush();else say('Salvo ✓')}
 function liveFrom(sn){let ch=false;
   sn.docChanges().forEach(x=>{const doc=x.doc;if(x.type==='removed'||dirty.has(doc.id)||busy[doc.id]||doc.metadata.hasPendingWrites)return;
     const v=JSON.parse(JSON.stringify(doc.data()||{}));
-    if(v.kind==='config'&&Array.isArray(v.projects)){const nc={projects:v.projects,tasks:v.tasks||[],pend:v.pend||[],temas:v.temas||{}};if(JSON.stringify(nc)===JSON.stringify({projects:cfg.projects,tasks:cfg.tasks,pend:cfg.pend,temas:cfg.temas}))return;cfg=nc;fix();ch=true}
+    if(v.kind==='config'&&Array.isArray(v.projects)){const nc=cfgFrom(v);if(JSON.stringify(nc)===JSON.stringify(cfg))return;cfg=nc;fix();ch=true}
+    else if(v.kind==='capa'&&v.id){if(capas[v.id]===v.data)return;capas[v.id]=v.data||'';ch=true}
     else if(v.kind==='semana'&&v.key&&Array.isArray(v.days)){const nw={q:v.q||'',days:v.days};if(JSON.stringify(nw)===JSON.stringify(weeks[v.key]))return;weeks[v.key]=nw;ch=true}});
-  if(ch){try{localStorage.setItem(LS,JSON.stringify({cfg,weeks}))}catch(e){}softRender()}}
+  if(ch){lsSave();softRender()}}
 
 (function(){
   const C=window.FIREBASE_CONFIG,lb=$('login');
