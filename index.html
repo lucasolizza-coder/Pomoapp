@@ -277,9 +277,9 @@ let capas={},cad=null,habEdit=false,aDay=new Date().getDay(),cfg=defCfg(),weeks=
 try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.cfg){cfg=s.cfg;weeks=s.weeks||{};capas=s.capas||{}}}catch(e){}
 try{tm=JSON.parse(localStorage.getItem(LT)||'null')}catch(e){}
 const mesHoje=()=>mk(mesW(sunday(new Date())));
-const fix=()=>{cfg.temas=cfg.temas||{};cfg.pend=cfg.pend||[];cfg.tasks=cfg.tasks||[];cfg.temasC=cfg.temasC||{};cfg.fechados=cfg.fechados||[];cfg.aguaMeta=+cfg.aguaMeta||3;
+const fix=()=>{const antes=JSON.stringify(cfg);cfg.temas=cfg.temas||{};cfg.pend=cfg.pend||[];cfg.tasks=cfg.tasks||[];cfg.temasC=cfg.temasC||{};cfg.fechados=cfg.fechados||[];cfg.aguaMeta=+cfg.aguaMeta||3;
   if(!Array.isArray(cfg.habitos))cfg.habitos=DEF_HAB.map(([hora,nome,det])=>({id:uid(),hora,nome,det}));cfg.tasks.forEach(t=>{if(!t.mes)t.mes=mesHoje()});
-  for(const k in cfg.temas)if(cfg.temas[k]==='caderno')cfg.temas[k]='natal'};fix();
+  for(const k in cfg.temas)if(cfg.temas[k]==='caderno')cfg.temas[k]='natal';return antes!==JSON.stringify(cfg)};fix();
 const cfgFrom=v=>{const c=JSON.parse(JSON.stringify(v));delete c.kind;return c};
 const fechado=m=>m<mesHoje()||cfg.fechados.includes(m);
 const wk=k=>weeks[k]||(weeks[k]=emptyWeek());
@@ -296,19 +296,21 @@ const cor=id=>{const s=tema().serie,i=cfg.projects.findIndex(p=>p.id===id);retur
 let tt;const toast=t=>{$('toast').innerHTML=`<div class="toast" role="status">${esc(t)}</div>`;clearTimeout(tt);tt=setTimeout(()=>{$('toast').innerHTML=''},2600)};
 
 /* ---------- salvar: conta (db) + cópia neste aparelho ---------- */
-const dirty=new Set(),busy={};let st;
+const dirty=new Set(),busy={},falhas=new Set();let st;
 const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({cfg,weeks,capas}))}catch(e){}};
-function save(name){lsSave();dirty.add(name);clearTimeout(st);st=setTimeout(flush,700);if(col)say('Salvando…')}
+function save(name){const agora=Date.now();if(name==='config')cfg.at=agora;else if(name.startsWith('semana-')&&weeks[name.slice(7)])weeks[name.slice(7)].at=agora;lsSave();dirty.add(name);clearTimeout(st);st=setTimeout(flush,700);if(col)say('Salvando…')}
 const saveW=k=>save('semana-'+k);
 async function flush(){
   if(!col){say('Salvo neste aparelho');return}
   for(const n of [...dirty]){
     if(busy[n])continue;dirty.delete(n);busy[n]=1;
+    if(n.startsWith('semana-')&&weeks[n.slice(7)])gl(weeks[n.slice(7)]);
     const body=n==='config'?{kind:'config',...cfg}:n.startsWith('capa-')?{kind:'capa',id:n.slice(5),data:capas[n.slice(5)]||''}:{kind:'semana',key:n.slice(7),...weeks[n.slice(7)]};
     try{await col.doc(n).set(JSON.parse(JSON.stringify(body)))}
-    catch(e){dirty.add(n);busy[n]=0;if(!e||e.code!=='unavailable'){say('Sem sincronizar · salvo neste aparelho');return}}
+    catch(e){busy[n]=0;if(e&&e.code==='unavailable'){dirty.add(n);continue}falhas.add(n);console.error('Não salvou',n,e);continue}
+    falhas.delete(n);
     busy[n]=0}
-  if(dirty.size)st=setTimeout(flush,1500);else say('Salvo ✓')}
+  if(dirty.size)st=setTimeout(flush,1500);else say(falhas.size?'Algo não sincronizou · salvo neste aparelho':'Salvo ✓')}
 const saveTm=()=>{try{localStorage.setItem(LT,JSON.stringify(tm))}catch(e){}};
 
 /* ---------- tema ---------- */
@@ -441,6 +443,8 @@ function renderModal(){
 
 /* ---------- hábitos e hidratação ---------- */
 const lt=v=>String(Math.round(v*10)/10).replace('.',',');
+/* goles por dia em objeto {"0":[200,500]}: o Firestore não aceita lista dentro de lista */
+const gl=w=>{if(!w.goles||Array.isArray(w.goles)){const o={};(w.goles||[]).forEach((g,i)=>{if(g&&g.length)o[i]=g});w.goles=o}return w.goles};
 function renderHab(){
   const k=key(view),w=weeks[k]||emptyWeek(),H=w.hab||{},A=w.agua||[],today=key(new Date()),meta=cfg.aguaMeta,cols=Math.round(meta/.5);let feitos=0;const tot=cfg.habitos.length*7;
   const dh=d=>`${DA[d][0]}<small>${addD(view,d).getDate()}</small>`,tdc=d=>key(addD(view,d))===today?' td':'';
@@ -457,7 +461,7 @@ function renderHab(){
 const COPO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-2 16H7z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const GARRAFA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v3l2 3v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-3z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 function renderAgua(){
-  const k=key(view),w=weeks[k]||emptyWeek(),A=w.agua||[],G=(w.goles||[])[aDay]||[],meta=cfg.aguaMeta*1000,today=key(new Date());
+  const k=key(view),w=weeks[k]||emptyWeek(),A=w.agua||[],G=gl(w)[aDay]||[],meta=cfg.aguaMeta*1000,today=key(new Date());
   const ml=Math.round((+A[aDay]||0)*1000),pc=Math.round(ml/meta*100),lvl=Math.min(1,ml/meta),wy=372-lvl*300;
   const fmtL=v=>v>=1000?lt(v/1000)+' L':v+' mL';
   const dias=DA.map((d,i)=>{const v=Math.round((+A[i]||0)*1000),p=Math.min(100,Math.round(v/meta*100)),dt=addD(view,i);
@@ -559,8 +563,8 @@ document.addEventListener('click',e=>{
     cfg.temasC[cad.id]={nome:cad.nome,base:cad.base,fonte:cad.fonte};if(cad.capa){capas[cad.id]=cad.capa;save('capa-'+cad.id)}
     if(cad.edit&&cad.mes!==m&&cfg.temas[cad.mes]===cad.id)delete cfg.temas[cad.mes];cfg.temas[m]=cad.id;save('config');cad=null;const ss=semanasDoMes(m);if(ss.length)setWeek(ss[0]);else render();go('capa');toast('Caderno salvo')}
   else if(a==='hab'){const w=wk(k);w.hab=w.hab||{};const v=w.hab[b.dataset.h]||(w.hab[b.dataset.h]=[0,0,0,0,0,0,0]);v[b.dataset.d]=v[b.dataset.d]?0:1;saveW(k);renderHab()}
-  else if(a==='gole'){const w=wk(k),v=+b.dataset.ml;w.agua=w.agua||[0,0,0,0,0,0,0];w.goles=w.goles||[[],[],[],[],[],[],[]];w.goles[aDay].push(v);w.agua[aDay]=Math.round(((+w.agua[aDay]||0)+v/1000)*1000)/1000;saveW(k);renderAgua()}
-  else if(a==='golex'){const w=wk(k),g=(w.goles||[])[aDay];if(!g)return;const v=g.splice(+b.dataset.i,1)[0]||0;w.agua[aDay]=Math.max(0,Math.round(((+w.agua[aDay]||0)-v/1000)*1000)/1000);saveW(k);renderAgua()}
+  else if(a==='gole'){const w=wk(k),v=+b.dataset.ml;w.agua=w.agua||[0,0,0,0,0,0,0];const G=gl(w);(G[aDay]=G[aDay]||[]).push(v);w.agua[aDay]=Math.round(((+w.agua[aDay]||0)+v/1000)*1000)/1000;saveW(k);renderAgua()}
+  else if(a==='golex'){const w=wk(k),g=gl(w)[aDay];if(!g)return;const v=g.splice(+b.dataset.i,1)[0]||0;w.agua[aDay]=Math.max(0,Math.round(((+w.agua[aDay]||0)-v/1000)*1000)/1000);saveW(k);renderAgua()}
   else if(a==='aday'){aDay=+b.dataset.d;renderAgua()}
   else if(a==='agua'){const w=wk(k),d=+b.dataset.d,v=+b.dataset.v;w.agua=w.agua||[0,0,0,0,0,0,0];w.agua[d]=Math.abs((+w.agua[d]||0)-v)<1e-9?v-.5:v;saveW(k);renderHab()}
   else if(a==='habedit'){habEdit=!habEdit;renderHab()}
@@ -622,13 +626,34 @@ tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'semana';
 render();setInterval(tick,500);say('Salvo neste aparelho');
 
 /* ---------- sincronização (compartilhada) ---------- */
+/* junta a versão deste aparelho com a da nuvem, sem perder nada dos dois lados */
+function mergeWeek(L,Rm){const out=JSON.parse(JSON.stringify(Rm)),ids=new Set();out.days=out.days||[];
+  out.days.forEach(dd=>PER.forEach(([p])=>(dd[p]||[]).forEach(x=>ids.add(x.id))));
+  (L.days||[]).forEach((dd,d)=>{const od=out.days[d]||(out.days[d]={obs:'',m:[],t:[],n:[]});
+    PER.forEach(([p])=>{od[p]=od[p]||[];(dd[p]||[]).forEach(x=>{if(!x||!x.p)return;
+      if(!ids.has(x.id)){const j=od[p].findIndex(y=>!y.p);if(j>=0)od[p][j]=x;else od[p].push(x);ids.add(x.id)}
+      else if(x.done)out.days.forEach(d2=>PER.forEach(([q])=>(d2[q]||[]).forEach(y=>{if(y.id===x.id)y.done=true})))})});
+    if((dd.obs||'').length>(od.obs||'').length)od.obs=dd.obs});
+  if(!out.q&&L.q)out.q=L.q;
+  out.agua=[0,1,2,3,4,5,6].map(i=>Math.max(+((out.agua||[])[i])||0,+((L.agua||[])[i])||0));
+  const gR=gl(out),gL=gl(L);for(const i in gL)if((gL[i]||[]).length>(gR[i]||[]).length)gR[i]=gL[i];
+  const H=out.hab||{};for(const h in(L.hab||{})){const a=H[h]||(H[h]=[0,0,0,0,0,0,0]);(L.hab[h]||[]).forEach((v,i)=>{if(v)a[i]=1})}out.hab=H;
+  out.at=Date.now();return out}
+function mergeCfg(L,Rm){const out=JSON.parse(JSON.stringify(Rm));
+  ['projects','tasks','pend','habitos'].forEach(f=>{const a=out[f]=out[f]||[],ids=new Set(a.map(x=>x.id));(L[f]||[]).forEach(x=>{if(x&&!ids.has(x.id))a.push(x)})});
+  out.temas={...(L.temas||{}),...(out.temas||{})};out.temasC={...(L.temasC||{}),...(out.temasC||{})};out.at=Date.now();return out}
 function loadFrom(docs){
   const have=new Set();
   docs.forEach(doc=>{have.add(doc.id);if(dirty.has(doc.id))return;const v=JSON.parse(JSON.stringify(doc.data()||{}));
-    if(v.kind==='config'&&Array.isArray(v.projects))cfg=cfgFrom(v);
+    if(v.kind==='config'&&Array.isArray(v.projects)){const nc=cfgFrom(v);
+      if(!cfg.at){cfg=mergeCfg(cfg,nc);dirty.add('config')}else if(cfg.at>(nc.at||0))dirty.add('config');else cfg=nc}
     else if(v.kind==='capa'&&v.id)capas[v.id]=v.data||'';
-    else if(v.kind==='semana'&&v.key&&Array.isArray(v.days))weeks[v.key]={q:v.q||'',days:v.days}});
-  fix();
+    else if(v.kind==='semana'&&v.key&&Array.isArray(v.days)){const nw=cfgFrom(v);delete nw.key;const loc=weeks[v.key];
+      if(!loc)weeks[v.key]=nw;
+      else if(!loc.at){if(JSON.stringify(loc)!==JSON.stringify(nw)){weeks[v.key]=mergeWeek(loc,nw);dirty.add(doc.id)}else weeks[v.key]=nw}
+      else if(loc.at>(nw.at||0))dirty.add(doc.id);
+      else weeks[v.key]=nw}});
+  if(fix())dirty.add('config');
   if(!have.has('config'))dirty.add('config');
   Object.keys(weeks).forEach(k=>{if(!have.has('semana-'+k))dirty.add('semana-'+k)});
   Object.keys(capas).forEach(id=>{if(!have.has('capa-'+id))dirty.add('capa-'+id)});
@@ -637,9 +662,9 @@ function loadFrom(docs){
 function liveFrom(sn){let ch=false;
   sn.docChanges().forEach(x=>{const doc=x.doc;if(x.type==='removed'||dirty.has(doc.id)||busy[doc.id]||doc.metadata.hasPendingWrites)return;
     const v=JSON.parse(JSON.stringify(doc.data()||{}));
-    if(v.kind==='config'&&Array.isArray(v.projects)){const nc=cfgFrom(v);if(JSON.stringify(nc)===JSON.stringify(cfg))return;cfg=nc;fix();ch=true}
+    if(v.kind==='config'&&Array.isArray(v.projects)){const nc=cfgFrom(v);if(JSON.stringify(nc)===JSON.stringify(cfg)||(cfg.at||0)>(nc.at||0))return;cfg=nc;fix();ch=true}
     else if(v.kind==='capa'&&v.id){if(capas[v.id]===v.data)return;capas[v.id]=v.data||'';ch=true}
-    else if(v.kind==='semana'&&v.key&&Array.isArray(v.days)){const nw={q:v.q||'',days:v.days};if(JSON.stringify(nw)===JSON.stringify(weeks[v.key]))return;weeks[v.key]=nw;ch=true}});
+    else if(v.kind==='semana'&&v.key&&Array.isArray(v.days)){const nw=cfgFrom(v);delete nw.key;if(JSON.stringify(nw)===JSON.stringify(weeks[v.key])||(weeks[v.key]&&(weeks[v.key].at||0)>(nw.at||0)))return;weeks[v.key]=nw;ch=true}});
   if(ch){lsSave();softRender()}}
 
 (function(){
