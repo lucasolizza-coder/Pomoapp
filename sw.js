@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para abrir rápido e funcionar sem internet.
-const CACHE = 'vinco-v5';
-const SHELL = ['./', './index.html', './firebase-config.js', './manifest.webmanifest', './capas/westworld.jpg', './capas/natal.jpg', './capas/westworld-faixa.jpg', './capas/corpo-frente.webp', './capas/corpo-costas.webp', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './icons/vinco-branco.png'];
+const CACHE = 'vinco-v7';
+const SHELL = ['./', './index.html', './firebase-config.js', './manifest.webmanifest', './capas/westworld.jpg', './capas/natal.jpg', './capas/westworld-faixa.jpg', './capas/corpo-frente.webp', './capas/corpo-costas.webp', './capas/vinco.jpg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './icons/vinco-branco.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
