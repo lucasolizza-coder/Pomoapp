@@ -5,7 +5,7 @@
 <link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@400;600;700&family=Cinzel:wght@600;700&family=Lora:ital,wght@0,700;1,400&family=Comfortaa:wght@400;700&family=Russo+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@400;600;700&family=Cinzel:wght@600;700&family=Lora:ital,wght@0,700;1,400&family=Comfortaa:wght@400;700&family=Russo+One&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: caderno pessoal, organizado por abas como divisórias
    IDEA: o caderno de hábitos; cada mês ganha capa e tema próprios
@@ -513,6 +513,43 @@ tfoot td{background:var(--soft);font-weight:700}
 <style>@media(max-width:620px){.cp-fr{grid-template-columns:calc(var(--u)*4) minmax(0,1fr) calc(var(--u)*2)}.cp-fq i{width:12px;height:12px}.cp-fq{min-height:var(--u);align-content:start}}</style>
 <style>.cp-d{display:grid;place-items:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;background:transparent}.cp-d.fut{opacity:1;color:var(--mute);font-weight:400}.cp-d.dom{color:var(--acc)}
 .cp-d.hoje{background:var(--acc);color:#fff;outline:0}@media(max-width:620px){.cp-cal{grid-auto-rows:var(--u);grid-template-columns:repeat(7,minmax(0,1fr))}}</style>
+<style>
+/* ---------- estética Vinco: cartões, sem quadriculado ---------- */
+.dash.cpv{background:none;border:0;padding:0;box-shadow:none;display:grid;gap:20px}
+.cp-card{background:var(--paper);border:1px solid color-mix(in srgb,var(--line) 22%,transparent);border-radius:16px;padding:clamp(16px,2.4vw,26px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12)}
+.cpv{--fC:'Syncopate',var(--fT)}
+.cp-oi .dt{font:700 clamp(24px,3.6vw,40px)/1.15 var(--fC);margin:0 0 6px}.cp-oi .sub{font-size:13.5px}
+.cp-row{display:grid;gap:20px;align-items:stretch}.cp-row.r1{grid-template-columns:minmax(0,5fr) minmax(0,9fr)}.cp-row.r2{grid-template-columns:minmax(0,7fr) minmax(0,8fr)}
+@media(max-width:900px){.cp-row.r1,.cp-row.r2{grid-template-columns:minmax(0,1fr)}}
+.cpv .dh3{font:700 clamp(15px,1.6vw,19px)/1.2 var(--fC);height:auto;margin:0 0 2px;white-space:normal}
+.cpv .dsb{margin:0 0 16px!important;line-height:1.4}
+.cpv .cp-cal{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:auto;gap:6px;max-width:360px}
+.cpv .cp-h{line-height:24px}
+.cpv .cp-d{margin:0;width:100%;height:auto;aspect-ratio:1;max-height:46px;border-radius:10px;font-size:15px;position:relative}
+.cpv .cp-d:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.cpv .cp-d.tem:not(.hoje){background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.cpv .cp-d.tem::after{content:'';position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:.55}
+.cpv .cp-d.hoje{background:var(--acc);color:#fff;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--acc) 70%,transparent)}
+.cpv .cp-ds{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.cpv .cp-dc{height:auto;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:start;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,var(--paper));border:1px solid color-mix(in srgb,var(--line) 18%,transparent)}
+.cp-ic{grid-row:1/span 2;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--acc);color:#fff}.cp-ic.ic-agua{background:#141416}
+.cp-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cpv .cp-dc b{font:700 22px/1.1 var(--fC);height:auto;color:var(--acc)}.cpv .cp-dc span{height:auto;line-height:1.3;font-size:12.5px}
+.cpv .cp-dc p{grid-column:1/-1;height:auto;margin:10px 0 0;font-size:13.5px;line-height:1.45}
+.cpv .cp-ll li{height:auto;grid-template-rows:auto auto;padding:4px 0}.cpv .cp-ll b,.cpv .cp-ll em{line-height:1.5}.cpv .cp-ll small{line-height:1.4}
+.cpv .cp-av2{gap:20px;align-items:center}
+.cpv .cp-fr{grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;padding:4px 0}.cpv .cp-fn,.cpv .cp-fv{line-height:16px}
+.cpv .cp-fq{gap:3px}.cpv .cp-fq i{width:13px;height:13px;border:0;border-radius:3px}
+.cpv .cp-hr2{grid-template-columns:112px 96px repeat(var(--nd,31),22px);gap:0 3px;height:auto;margin-bottom:3px}
+.cpv .cp-ha{grid-auto-rows:auto}.cpv .cp-hs{font:700 11px var(--fC);line-height:22px;height:auto}
+.cpv .cp-hr2 .cp-hl{line-height:22px}.cpv .cp-hh span{line-height:18px}
+.cpv .cp-hw,.cpv .cp-al2{margin:0;width:22px;height:22px;border-radius:4px}
+.cpv .cp-hr2.sep{box-shadow:none;margin-top:10px}
+.cpv .cp-lg{margin:14px 0 0;gap:6px 20px;line-height:1.4}.cpv .cp-lg2 i{border-radius:3px}
+.cpv .lg{margin:0 0 12px;gap:4px 16px}.cpv .lgi{height:auto;line-height:1.6}
+.cpv .dft{margin:0;padding:clamp(16px,2.4vw,26px);border-top:1px solid color-mix(in srgb,var(--line) 22%,transparent)}
+.cpv .dft .sel,.cpv .dft .cad,.cpv .dft .row>button{border-radius:10px}
+</style>
 </main>
 <div id="modal"></div><div id="bkm"></div><div id="cadm"></div><div id="toast"></div><div id="descbar"></div><div id="dls"></div>
 
@@ -672,7 +709,7 @@ function drawHab(){const box=$('habfig');if(!box)return;const s=box.querySelecto
   const U=24,ss=semanasDoMes(mk(mesW(view))),off=cfg.habOff||[],L=2*U,n=Math.max(1,ss.length),pw=Math.floor((W-L-U)/U)*U;
   const X=i=>L+(n===1?Math.round(pw/2/U)*U:Math.round(i*pw/(n-1)/U)*U),Y=v=>U+(7-v)*U;
   const halo='paint-order="stroke" stroke="var(--paper)" stroke-width="4" stroke-linejoin="round"';
-  let g=`<line x1="${L}" x2="${L+pw}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-opacity=".6" stroke-width="1.5"/>`;
+  let g='';for(let v=1;v<=7;v++)g+=`<line x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-opacity=".1"/>`;g+=`<line x1="${L}" x2="${L+pw}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-opacity=".5" stroke-width="1.5"/>`;
   for(let v=0;v<=7;v++)g+=`<text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="11.5" fill="var(--mute)" ${halo}>${v}</text>`;
   ss.forEach((w,i)=>{g+=`<text x="${X(i)}" y="${Y(0)+U/2+4}" text-anchor="${n>1&&i===0?'start':n>1&&i===n-1?'end':'middle'}" font-size="11.5" fill="var(--mute)" ${halo}>S${i+1}${n<2||pw/(n-1)>=66?` <tspan font-size="10" opacity=".7">(${semAno(w).n})</tspan>`:''}</text>`});
   serieHab(ss).forEach(x=>{if(off.includes(x.h.id))return;const p=x.pts.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);if(!p.length)return;
@@ -696,6 +733,10 @@ function blocoFoco(b){const it=Object.entries(b).filter(([,n])=>n).sort((x,y)=>y
 function blocoCal(dias){const today=key(new Date()),cnt=dias.map(x=>{let c=0;if(x.w)PER.forEach(([p])=>(x.w.days[x.wd][p]||[]).forEach(y=>{if(y.p&&y.done)c++}));return c}),mx=Math.max(1,...cnt);
   return `<h3 class="dh3">Pomodoros por dia</h3><p class="sub dsb">Quanto mais forte, mais pomodoros</p><div class="pc">${DA.map(d=>`<span class="pch">${d[0]}</span>`).join('')}${'<span></span>'.repeat(dias[0].wd)}${dias.map((x,i)=>`<button class="pcd${key(x.dt)===today?' hoje':''}" data-act="caldia" data-k="${x.k}" data-d="${x.wd}" style="--a:${cnt[i]?(.18+.82*cnt[i]/mx).toFixed(2):0}" aria-label="Dia ${x.d}: ${cnt[i]} pomodoros" title="${x.d}: ${cnt[i]} pomodoros"><span>${x.d}</span></button>`).join('')}</div>`}
 /* ---------- capa: o mês num só lugar, em quadradinhos ---------- */
+const ICO={'ic-foco':'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M9.5 2.8h5M12 2.8v2.7M18.5 6.5l1.5-1.5"/></svg>',
+  'ic-agua':'<svg viewBox="0 0 24 24"><path d="M12 3c3.5 4.4 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.6 6-11z"/><path d="M9.2 14.5a3 3 0 0 0 2.6 2.6"/></svg>',
+  'ic-seq':'<svg viewBox="0 0 24 24"><path d="M12 3c.6 3.2 4.8 5.6 4.8 10.2A4.8 4.8 0 0 1 12 18a4.8 4.8 0 0 1-4.8-4.8c0-2 1-3.4 2.2-4.6.3 1.5 1 2.4 2 2.9C11 9.3 11.2 5.6 12 3z"/></svg>',
+  'ic-tr':'<svg viewBox="0 0 24 24"><path d="M3.5 9.5v5M6.5 7.5v9M17.5 7.5v9M20.5 9.5v5M6.5 12h11"/></svg>'};
 const CPC={foco:'var(--acc)',hab:'light-dark(#141416,#e8e7e3)',agua:'light-dark(#2f7fd6,#5fa3ea)',ali:'#3f9e6e',treino:'#c4a265'};
 function diaInfo(x){const w=x.w,d=x.wd;let pf=0,pt=0;if(w)PER.forEach(([p])=>(w.days[d][p]||[]).forEach(y=>{if(y.p&&!y.moved&&!y.desc){pt++;if(y.done)pf++}}));
   const agua=w&&w.agua?(+w.agua[d]||0):0,H=w&&w.hab||{},hf=cfg.habitos.filter(h=>(H[h.id]||[])[d]).length;
@@ -720,14 +761,14 @@ function renderCapa(){
     {k:'treino',n:'Treino',v:diasTr?Math.min(100,pct(diasTr,metaTr)):null,d:diasTr?`${diasTr} dias treinados de ~${metaTr}`:'nenhum treino ainda'}].map(x=>({...x,cor:CPC[x.k]}));
   /* destaques do mês, em frases */
   const D=[];const best=P.reduce((a,x)=>x.pf>(a?a.pf:0)?x:a,null);
-  if(tot)D.push([hm(tot),'de foco',`${tot} pomodoros${best?`. O dia mais produtivo foi ${DIAS[best.wd].toLowerCase()}, ${best.d}, com ${best.pf}.`:'.'}`]);
+  if(tot)D.push(['ic-foco',hm(tot),'de foco',`${tot} pomodoros${best?`. O dia mais produtivo foi ${DIAS[best.wd].toLowerCase()}, ${best.d}, com ${best.pf}.`:'.'}`]);
   let sq=null;cfg.habitos.forEach(h=>{let c=0,bst=0;P.forEach(x=>{const H=x.w&&x.w.hab||{};if((H[h.id]||[])[x.wd]){c++;bst=Math.max(bst,c)}else c=0});if(bst&&(!sq||bst>sq.v))sq={h,v:bst}});
-  if(sq)D.push([sq.v+(sq.v===1?' dia':' dias'),'seguidos num hábito',`A maior sequência do mês foi em ${esc(sq.h.nome)}.`]);
-  if(aguaT)D.push([lt(aguaT)+' L','de água',`O mesmo que ${Math.round(aguaT/2)} ${Math.round(aguaT/2)===1?'garrafa':'garrafas'} de 2 litros.`]);
-  if(trs.length){const se=sum(trs,s=>(s.ex||[]).reduce((a,e)=>a+(e.sets||[]).filter(st=>st.ok&&+st.r>0).length,0));D.push([String(trs.length),trs.length===1?'treino':'treinos',`${nMus} de musculação (${se} séries)${km?` e ${lt(km)} km de corrida e bike`:''}.`])}
+  if(sq)D.push(['ic-seq',sq.v+(sq.v===1?' dia':' dias'),'seguidos num hábito',`A maior sequência do mês foi em ${esc(sq.h.nome)}.`]);
+  if(aguaT)D.push(['ic-agua',lt(aguaT)+' L','de água',`O mesmo que ${Math.round(aguaT/2)} ${Math.round(aguaT/2)===1?'garrafa':'garrafas'} de 2 litros.`]);
+  if(trs.length){const se=sum(trs,s=>(s.ex||[]).reduce((a,e)=>a+(e.sets||[]).filter(st=>st.ok&&+st.r>0).length,0));D.push(['ic-tr',String(trs.length),trs.length===1?'treino':'treinos',`${nMus} de musculação (${se} séries)${km?` e ${lt(km)} km de corrida e bike`:''}.`])}
   /* diário: cada dia em quadradinhos */
   /* calendário: só para ver o mês */
-  const diario=`<div class="cp-cal">${DA.map(d=>`<span class="cp-h">${d[0]}</span>`).join('')}${'<span></span>'.repeat(dias[0].wd)}${I.map(x=>`<button class="cp-d${key(x.dt)===hk?' hoje':''}${x.fut?' fut':''}${x.wd===0?' dom':''}" data-act="caldia" data-k="${x.k}" data-d="${x.wd}" aria-label="${x.d} de ${MESES[m.getMonth()].toLowerCase()}">${x.d}</button>`).join('')}</div>`;
+  const diario=`<div class="cp-cal">${DA.map(d=>`<span class="cp-h">${d[0]}</span>`).join('')}${'<span></span>'.repeat(dias[0].wd)}${I.map(x=>{const tem=x.pf||x.agua||x.hf||x.tr.length||x.ali!=null;return `<button class="cp-d${key(x.dt)===hk?' hoje':''}${x.fut?' fut':''}${x.wd===0?' dom':''}${tem?' tem':''}" data-act="caldia" data-k="${x.k}" data-d="${x.wd}" aria-label="${x.d} de ${MESES[m.getMonth()].toLowerCase()}${tem?', com registros':''}">${x.d}</button>`}).join('')}</div>`;
   /* foco: um quadradinho por pomodoro */
   const fo=Object.entries(b).filter(([,n])=>n).sort((x,y)=>y[1]-x[1]);
   const foco=fo.length?`<div class="cp-fo">${fo.map(([id,n])=>{const p=proj(id);return `<div class="cp-fr"><span class="cp-fn">${esc(p?p.name:'—')}</span><span class="cp-fq">${'<i></i>'.repeat(n)}</span><span class="cp-fv">${hm(n)}</span></div>`.replace(/<i><\/i>/g,`<i style="background:${cor(id)}"></i>`)}).join('')}</div>`:'<p class="sub">Nenhum pomodoro feito neste mês ainda.</p>';
@@ -743,20 +784,16 @@ function renderCapa(){
   const sauda=hoje.getHours()<12?'Bom dia':hoje.getHours()<18?'Boa tarde':'Boa noite';
   const frase=[tot?`${tot} pomodoros`:'',aguaT?`${lt(aguaT)} litros de água`:'',trs.length?`${trs.length} ${trs.length===1?'treino':'treinos'}`:''].filter(Boolean);
   if(habRO){habRO.disconnect();habRO=null}
-  $('p-capa').innerHTML=`<div class="dash">
-    <header class="dhd${!t.faixa&&t.capa?'':' semcapa'}">${!t.faixa&&t.capa?`<img class="dcap" src="${t.capa}" alt="Capa de ${MESES[m.getMonth()]}, tema ${esc(t.nome)}">`:''}<div class="dtt"><h2 class="dt">${sauda}, ${esc(cfg.nome||'Lucas')}</h2><p class="sub">${MESES[m.getMonth()]} de ${m.getFullYear()} · ${frase.length?'até agora, '+frase.join(', ').replace(/, ([^,]*)$/,' e $1')+'.':'um mês novo em folha.'}</p></div></header>
-    <div class="dg">
-      <section class="dbk cpb-dia"><h3 class="dh3">Calendário do mês</h3><p class="sub dsb">${MESES[m.getMonth()]} de ${m.getFullYear()}</p>${diario}</section>
-      <section class="dbk cpb-dest"><h3 class="dh3">Destaques</h3><p class="sub dsb">O mês em frases</p>${D.length?`<div class="cp-ds">${D.map(([v,u,tx])=>`<div><b>${v}</b><span>${u}</span><p>${tx}</p></div>`).join('')}</div>`:'<p class="sub">Os destaques aparecem conforme o mês anda.</p>'}</section>
-      <section class="dbk cpb-alvo"><h3 class="dh3">Anéis do mês</h3><p class="sub dsb">Cada anel fecha quando você cumpre o combinado</p><div class="cp-av2">${anel(aneis)}<ul class="cp-ll">${aneis.map(x=>`<li><i style="background:${x.cor}"></i><b>${x.n}</b><em>${x.v==null?'—':x.v+'%'}</em><small>${x.d}</small></li>`).join('')}</ul></div></section>
-      <section class="dbk cpb-foco"><h3 class="dh3">Foco por atividade</h3><p class="sub dsb">Um quadradinho = um pomodoro</p>${foco}</section>
-      <section class="dbk cpb-hab dhb">${blocoHab(semanasDoMes(mm))}</section>
-      <section class="dbk cpb-ha"><h3 class="dh3">Hidratação e alimentação</h3><p class="sub dsb">Cada quadradinho azul = 1 litro (enche de cima para baixo) · toque para registrar</p>${ha}</section>
-    </div>
-    <footer class="dft"><div><label class="lab" for="temasel">Tema do mês</label><select class="sel" id="temasel">${todosTemas().map(([id,nome])=>`<option value="${esc(id)}"${id===temaId()?' selected':''}>${esc(nome)}</option>`).join('')}</select></div>
+  $('p-capa').innerHTML=`<div class="dash cpv">
+    <header class="cp-card cp-oi"><h2 class="dt">${sauda}, ${esc(cfg.nome||'Lucas')}</h2><p class="sub">${MESES[m.getMonth()]} de ${m.getFullYear()} · ${frase.length?'até agora, '+frase.join(', ').replace(/, ([^,]*)$/,' e $1')+'.':'um mês novo em folha.'}</p></header>
+    <div class="cp-row r1"><section class="dbk cp-card cpb-dia"><h3 class="dh3">Calendário do mês</h3><p class="sub dsb">${MESES[m.getMonth()]} de ${m.getFullYear()}</p>${diario}</section><section class="dbk cp-card cpb-dest"><h3 class="dh3">Destaques</h3><p class="sub dsb">O mês em frases</p>${D.length?`<div class="cp-ds">${D.map(([ic,v,u,tx])=>`<div class="cp-dc"><i class="cp-ic ${ic}">${ICO[ic]}</i><b>${v}</b><span>${u}</span><p>${tx}</p></div>`).join('')}</div>`:'<p class="sub">Os destaques aparecem conforme o mês anda.</p>'}</section></div>
+    <div class="cp-row r2"><section class="dbk cp-card cpb-alvo"><h3 class="dh3">Anéis do mês</h3><p class="sub dsb">Cada anel fecha quando você cumpre o combinado</p><div class="cp-av2">${anel(aneis)}<ul class="cp-ll">${aneis.map(x=>`<li><i style="background:${x.cor}"></i><b>${x.n}</b><em>${x.v==null?'—':x.v+'%'}</em><small>${x.d}</small></li>`).join('')}</ul></div></section><section class="dbk cp-card cpb-foco"><h3 class="dh3">Foco por atividade</h3><p class="sub dsb">Um quadradinho = um pomodoro</p>${foco}</section></div>
+    <section class="dbk cp-card cpb-hab dhb">${blocoHab(semanasDoMes(mm))}</section><section class="dbk cp-card cpb-ha"><h3 class="dh3">Hidratação e alimentação</h3><p class="sub dsb">Cada quadradinho azul = 1 litro (enche de cima para baixo) · toque para registrar</p>${ha}</section>
+
+    <footer class="dft cp-card"><div><label class="lab" for="temasel">Tema do mês</label><select class="sel" id="temasel">${todosTemas().map(([id,nome])=>`<option value="${esc(id)}"${id===temaId()?' selected':''}>${esc(nome)}</option>`).join('')}</select></div>
       <div class="dfc">${cadernos()}</div>
       <div class="row" style="justify-content:flex-start">${fechado(mm)?(cfg.fechados.includes(mm)?'<button data-act="reabrir">Reabrir o mês</button>':'<span class="sub">Mês fechado: o que não foi riscado está em Pendências.</span>'):'<button data-act="fechar">Fechar o mês agora</button>'}<button class="add" data-act="bkopen" style="width:auto">Backup dos dados</button></div></footer></div>`;
-  if(dashRO){dashRO.disconnect();dashRO=null}const dg=document.querySelector('#p-capa .dg');if(dg){layoutDash();if(window.ResizeObserver){dashRO=new ResizeObserver(layoutDash);dashRO.observe(dg)}}
+  if(dashRO){dashRO.disconnect();dashRO=null}
   const hf=$('habfig');if(hf&&window.ResizeObserver){habRO=new ResizeObserver(drawHab);habRO.observe(hf)}else drawHab()}
 /* controle mensal de hidratação: uma barra por dia do mês, sempre azul */
 function trackerAgua(){const w0=mesW(view),y=w0.getFullYear(),mo=w0.getMonth(),n=new Date(y,mo+1,0).getDate(),today=key(new Date()),meta=cfg.aguaMeta;
