@@ -1,4 +1,4 @@
-# PomoApp: como publicar
+# Vinco (antigo PomoApp): como publicar
 
 O app funciona em 3 etapas. Já na etapa 1 ele abre, salvando só no aparelho. As etapas 2 e 3 ligam a sincronização entre notebook e celular.
 

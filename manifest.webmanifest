@@ -1,25 +1,31 @@
 {
-  "name": "PomoApp",
-  "short_name": "PomoApp",
-  "description": "Meu caderno de pomodoros e hábitos",
+  "name": "Vinco",
+  "short_name": "Vinco",
+  "description": "Foco em 25 minutos: pomodoros, semana, hábitos e treino",
   "lang": "pt-BR",
   "start_url": "./#semana",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e4e0d8",
-  "theme_color": "#1b1917",
+  "background_color": "#e8e7e3",
+  "theme_color": "#141416",
   "icons": [
     {
       "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
@@ -64,6 +70,18 @@
       "short_name": "Água",
       "description": "Marcar copo ou garrafa",
       "url": "./#hidratacao",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Treino",
+      "short_name": "Treino",
+      "description": "Registrar o treino de hoje",
+      "url": "./#treino",
       "icons": [
         {
           "src": "icons/icon-192.png",
