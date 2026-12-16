@@ -456,6 +456,63 @@ tfoot td{background:var(--soft);font-weight:700}
 .dft .cads{gap:var(--u)}.dft .cad,.dft .row>button{height:calc(var(--u)*2);min-height:0}
 .dft .row{gap:var(--u)}
 </style>
+<style>
+/* ---------- capa integrada ---------- */
+.dhd .dt{white-space:nowrap}@media(max-width:620px){.dty{display:none}}
+.cp-av2{display:flex;flex-wrap:wrap;gap:0 var(--u);align-items:start}
+.cp-alvo{width:216px;height:216px;flex:none}.cp-av{font:700 22px var(--fT);fill:var(--ink)}.cp-al{font-size:10px;fill:var(--mute)}
+.cp-ll{list-style:none;margin:0;padding:0;display:grid;min-width:0;flex:1 1 150px}
+.cp-ll li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;grid-template-rows:var(--u) var(--u);align-items:center;column-gap:4px;height:calc(var(--u)*2)}
+.cp-ll i{width:10px;height:10px;border-radius:50%}.cp-ll b{font-size:14px;line-height:var(--u)}.cp-ll em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;line-height:var(--u)}
+.cp-ll small{grid-column:2/-1;font-size:11.5px;color:var(--mute);line-height:var(--u);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*9),1fr));gap:0 var(--u)}
+.cp-ds div{height:calc(var(--u)*5)}.cp-ds b{display:block;font:700 22px/24px var(--fT);height:var(--u);color:var(--acc);white-space:nowrap}
+.cp-ds span{display:block;font-size:12px;line-height:var(--u);height:var(--u);color:var(--mute)}.cp-ds p{margin:0;font-size:13px;line-height:var(--u);height:calc(var(--u)*3);overflow:hidden}
+.cp-cal{display:grid;grid-template-columns:repeat(7,var(--tl,72px));grid-template-rows:var(--u);grid-auto-rows:var(--tl,72px)}
+@media(max-width:620px){.cp-cal{grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:56px}}
+.cp-h{font-size:11px;line-height:var(--u);text-align:center;color:var(--mute)}
+.cp-d{position:relative;margin:1px 0 0 1px;width:calc(100% - 1px);height:calc(100% - 1px);padding:0;border:0;border-radius:0;min-height:0;background:color-mix(in srgb,var(--paper) 70%,transparent);overflow:hidden;color:var(--ink);text-align:left}
+.cp-d:hover{background:color-mix(in srgb,var(--acc) 6%,var(--paper))}.cp-d.hoje{outline:2px solid var(--acc);outline-offset:-2px}.cp-d.fut{opacity:.45}
+.cp-d b{position:absolute;left:5px;top:3px;font-size:12px;line-height:16px;font-weight:600}
+.cp-ag{position:absolute;left:0;right:0;bottom:0;background:light-dark(rgba(47,127,214,.13),rgba(95,163,234,.18))}
+.cp-ag.cheio{background:light-dark(rgba(47,127,214,.2),rgba(95,163,234,.26));box-shadow:inset 0 2px 0 light-dark(#2f7fd6,#5fa3ea)}
+.cp-ali{position:absolute;left:5px;top:21px;width:7px;height:7px;border-radius:50%}.cp-ali.ok{background:#3f9e6e}.cp-ali.md{background:#e0b341}.cp-ali.fr{background:#d4553f}
+.cp-hr{position:absolute;right:5px;top:5px;width:14px;height:14px;border-radius:50%;background:conic-gradient(light-dark(#141416,#e8e7e3) var(--p),light-dark(rgba(20,20,22,.14),rgba(232,231,227,.2)) 0)}
+.cp-pm{position:absolute;left:5px;bottom:5px;display:flex;flex-wrap:wrap;gap:2px;max-width:40px}.cp-pm i{width:6px;height:6px;border-radius:2px;background:var(--acc)}.cp-pm em{font-style:normal;font-size:9px;font-weight:700;line-height:6px;color:var(--acc)}
+.cp-tr{position:absolute;right:3px;bottom:3px;font:700 10px/14px var(--fB);padding:0 3px;border-radius:3px;background:#141416;color:#c4a265}
+@media(max-width:620px){.cp-pm{max-width:26px}.cp-hr{width:11px;height:11px}.cp-ali{top:19px}}
+.cp-lg{display:flex;flex-wrap:wrap;gap:0 var(--u);font-size:12px;color:var(--mute);line-height:var(--u);margin:var(--u) 0 0}
+.cp-lg i{display:inline-block;vertical-align:-1px;margin-right:6px;width:10px;height:10px}.l-ag{background:light-dark(rgba(47,127,214,.4),rgba(95,163,234,.5))}.l-pm{background:var(--acc);border-radius:2px;width:7px!important;height:7px!important}
+.l-hr{border-radius:50%;background:conic-gradient(currentColor 70%,color-mix(in srgb,currentColor 20%,transparent) 0)}.l-ali{background:#3f9e6e;border-radius:50%;width:8px!important;height:8px!important}
+.l-tr{font:700 9px/12px var(--fB)!important;font-style:normal;width:auto!important;height:auto!important;padding:0 3px;border-radius:3px;background:#141416;color:#c4a265}
+.cp-fo{display:grid}.cp-fr{display:grid;grid-template-columns:calc(var(--u)*5) minmax(0,1fr) calc(var(--u)*3);align-items:start}
+.cp-fn{font-size:12.5px;line-height:var(--u);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}.cp-fv{font-size:12.5px;line-height:var(--u);text-align:right;font-variant-numeric:tabular-nums}
+.cp-fq{display:flex;flex-wrap:wrap}.cp-fq i{width:var(--u);height:var(--u);border-left:1px solid transparent;border-top:1px solid transparent;background-clip:padding-box!important}
+.cp-cg{overflow-x:auto;display:grid}.cp-cr{display:grid;grid-template-columns:calc(var(--u)*6) repeat(var(--nd,31),var(--u)) calc(var(--u)*4);height:var(--u)}
+.cp-cn{font-size:12.5px;line-height:var(--u);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.cp-ch span{font-size:9.5px;line-height:var(--u);text-align:center;color:var(--mute)}.cp-ch span.hj{color:var(--acc);font-weight:700}
+.cp-cr i{border-left:1px solid transparent;border-top:1px solid transparent;background-clip:padding-box}.cp-cr i.on{background:var(--c)}.cp-cr i.fut{background:color-mix(in srgb,var(--line) 5%,transparent)}
+.cp-cs{font-size:11.5px;line-height:var(--u);color:var(--mute);padding-left:6px;white-space:nowrap}
+</style>
+<style>
+/* hidratação + alimentação numa tabela só */
+.cp-ha{overflow-x:auto;display:grid;padding-bottom:0}
+.cp-hr2{display:grid;grid-template-columns:calc(var(--u)*5) calc(var(--u)*5) repeat(var(--nd,31),var(--u));height:var(--u)}
+.cp-ha{grid-auto-rows:var(--u)}
+.cp-hh span{font-size:10px;line-height:var(--u);text-align:center;color:var(--mute)}.cp-hh span.hj{color:var(--acc);font-weight:700}
+.cp-hs{grid-column:1;font:700 15px var(--fT);line-height:var(--u);align-self:center;white-space:nowrap;position:relative;height:var(--u)}
+.cp-hr2 .cp-hl{grid-column:2;font-size:11.5px;line-height:var(--u);text-align:right;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-hw,.cp-al2{position:relative;padding:0;margin:1px 0 0 1px;width:calc(100% - 1px);height:calc(100% - 1px);min-height:0;border:0;border-radius:0}
+.cp-hw{background:light-dark(rgba(47,127,214,.16),rgba(95,163,234,.2));overflow:hidden}.cp-hw.ex{background:light-dark(rgba(47,127,214,.06),rgba(95,163,234,.08))}
+.cp-hw em{position:absolute;left:0;right:0;top:0;background:light-dark(#2f5fb3,#4f86c9)}
+.cp-al2{background:color-mix(in srgb,var(--line) 12%,transparent)}.cp-al2.s-ok{background:#5fbf7a}.cp-al2.s-ad{background:#f2d675}.cp-al2.s-fora{background:#b85845}
+.cp-hw.fut,.cp-al2.fut{opacity:.5}
+.cp-hr2.sep{box-shadow:inset 0 2px 0 color-mix(in srgb,var(--line) 45%,transparent)}
+.cp-lg2 i{width:14px!important;height:14px!important}.g-w{background:light-dark(#2f5fb3,#4f86c9)}.g-ok{background:#5fbf7a}.g-ad{background:#f2d675}.g-fo{background:#b85845}
+</style>
+<style>@media(max-width:620px){.cp-fr{grid-template-columns:calc(var(--u)*4) minmax(0,1fr) calc(var(--u)*2)}.cp-fq i{width:12px;height:12px}.cp-fq{min-height:var(--u);align-content:start}}</style>
+<style>.cp-d{display:grid;place-items:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;background:transparent}.cp-d.fut{opacity:1;color:var(--mute);font-weight:400}.cp-d.dom{color:var(--acc)}
+.cp-d.hoje{background:var(--acc);color:#fff;outline:0}@media(max-width:620px){.cp-cal{grid-auto-rows:var(--u);grid-template-columns:repeat(7,minmax(0,1fr))}}</style>
 </main>
 <div id="modal"></div><div id="bkm"></div><div id="cadm"></div><div id="toast"></div><div id="descbar"></div><div id="dls"></div>
 
@@ -476,7 +533,7 @@ const TEMAS={
   natal:{nome:'Natal — Dezembro',capa:'capas/natal.jpg',fT:"'Lora',Georgia,serif",fB:"'Comfortaa',system-ui,sans-serif",
     c:{bg:['#f3f3f1','#0f160e'],paper:['#ffffff','#162115'],ink:['#151515','#e7eee4'],mute:['#686d65','#9aa895'],line:['#1c1c1c','#53664e'],soft:['#d9ead3','#22401d'],main:['#27501a','#2f6a22'],onmain:['#f4f8f1','#f4f8f1'],acc:['#c8402a','#ff7a5c']},
     serie:['#3c7a22','#c8402a','#2b6f8e','#b07a12','#7a3e8f','#2f8a73','#a0365c','#5b6b7a']},
-  neutro:{nome:'Vinco',capa:'',fT:"'Russo One',sans-serif",fB:"'Inter',system-ui,sans-serif",
+  neutro:{nome:'Vinco',capa:'capas/vinco.jpg',fT:"'Russo One',sans-serif",fB:"'Inter',system-ui,sans-serif",
     c:{bg:['#e8e7e3','#111214'],paper:['#f5f4f1','#1b1d21'],ink:['#141416','#e8e7e3'],mute:['#5f6670','#a3a9b1'],line:['#2b2f36','#4b515a'],soft:['#dcdad3','#2b2f36'],main:['#141416','#0b0b0d'],onmain:['#e8e7e3','#e8e7e3'],acc:['#8f2420','#d2564d']},
     serie:['#8f2420','#2b2f36','#c4a265','#737a84','#b5bac0','#5a1512','#a6844a','#454c56']}};
 const FONTES={vinco:['Vinco (Russo One + Inter)',"'Russo One',sans-serif","'Inter',system-ui,sans-serif"],caderno:['Caderno (Lora + Comfortaa)',"'Lora',Georgia,serif","'Comfortaa',system-ui,sans-serif"],westworld:['Westworld (Syncopate + Inter)',"'Syncopate',sans-serif","'Inter',system-ui,sans-serif"],classico:['Clássico (Cinzel + Inter)',"'Cinzel',Georgia,serif","'Inter',system-ui,sans-serif"],moderno:['Moderno (Inter)',"'Inter',system-ui,sans-serif","'Inter',system-ui,sans-serif"]};
@@ -626,10 +683,9 @@ let dashRO=null;
 function layoutDash(){const g=document.querySelector('#p-capa .dg');if(!g)return;const W=g.clientWidth;if(!W)return;const n=Math.floor(W/24);
   if(+g.dataset.n!==n){g.dataset.n=n;g.style.setProperty('--n',n);
     const P=(sel,c,cs,r,rs)=>{const e=g.querySelector(sel);if(e){e.style.gridColumn=c+' / span '+Math.max(1,Math.min(cs,n-c+1));e.style.gridRow=r+' / span '+(rs||1)}};
-    const aq=g.querySelector('.aq'),A=Math.max(9,2+(+(aq&&aq.dataset.c)||6)+1),cal=w=>w>=14?48:24;
-    if(n>=36){const R=n-A-1,k=14,f=R-k-1;P('.da',1,A,1,2);P('.dhb',A+2,R,1);P('.df',A+2,f,2);P('.dk',n-k+1,k,2);P('.dl',1,n,3);g.style.setProperty('--cc','48px')}
-    else if(n>=24){const R=n-A-1;P('.dhb',1,n,1);P('.da',1,A,2,2);P('.dk',A+2,R,2);P('.df',A+2,R,3);P('.dl',1,n,4);g.style.setProperty('--cc',cal(R)+'px')}
-    else{['.dhb','.da','.df','.dk','.dl'].forEach((q,i)=>P(q,1,n,i+1));g.style.setProperty('--cc',cal(n)+'px')}}
+    const tl=2;g.style.setProperty('--tl',tl*24+'px');
+    if(n>=40){const A=18,C=7*2;P('.cpb-dia',1,C,1);P('.cpb-dest',C+2,n-C-1,1);P('.cpb-alvo',1,A,2);P('.cpb-foco',A+2,n-A-1,2);P('.cpb-hab',1,n,3);P('.cpb-ha',1,n,4)}
+    else{['.cpb-dia','.cpb-dest','.cpb-alvo','.cpb-foco','.cpb-hab','.cpb-ha'].forEach((q,i)=>P(q,1,n,i+1))}}
   /* cada linha da grade com altura em quadrados inteiros, também quando um bloco ocupa duas linhas */
   g.style.gridTemplateRows='';const it=[...g.children].map(e=>{const m=/(\d+) \/ span (\d+)/.exec(e.style.gridRow||'');return{r:m?+m[1]:1,k:m?+m[2]:1,h:e.offsetHeight}});
   const nr=Math.max(...it.map(x=>x.r+x.k-1)),H=Array(nr+1).fill(0);it.filter(x=>x.k===1).forEach(x=>H[x.r]=Math.max(H[x.r],x.h));
@@ -639,16 +695,64 @@ function blocoFoco(b){const it=Object.entries(b).filter(([,n])=>n).sort((x,y)=>y
   return `<h3 class="dh3">Foco por atividade</h3><p class="sub dsb">Pomodoros feitos no mês</p>${it.length?`<div class="fb">${it.map(([id,n])=>{const p=proj(id);return `<div class="fbr"><span class="fbn">${esc(p?p.name:'—')}</span><span class="fbt"><em style="width:${n/mx*100}%;background:${cor(id)}"></em></span><span class="fbv">${hm(n)}</span></div>`}).join('')}</div>`:'<p class="sub">Nenhum pomodoro feito neste mês ainda.</p>'}`}
 function blocoCal(dias){const today=key(new Date()),cnt=dias.map(x=>{let c=0;if(x.w)PER.forEach(([p])=>(x.w.days[x.wd][p]||[]).forEach(y=>{if(y.p&&y.done)c++}));return c}),mx=Math.max(1,...cnt);
   return `<h3 class="dh3">Pomodoros por dia</h3><p class="sub dsb">Quanto mais forte, mais pomodoros</p><div class="pc">${DA.map(d=>`<span class="pch">${d[0]}</span>`).join('')}${'<span></span>'.repeat(dias[0].wd)}${dias.map((x,i)=>`<button class="pcd${key(x.dt)===today?' hoje':''}" data-act="caldia" data-k="${x.k}" data-d="${x.wd}" style="--a:${cnt[i]?(.18+.82*cnt[i]/mx).toFixed(2):0}" aria-label="Dia ${x.d}: ${cnt[i]} pomodoros" title="${x.d}: ${cnt[i]} pomodoros"><span>${x.d}</span></button>`).join('')}</div>`}
+/* ---------- capa: o mês num só lugar, em quadradinhos ---------- */
+const CPC={foco:'var(--acc)',hab:'light-dark(#141416,#e8e7e3)',agua:'light-dark(#2f7fd6,#5fa3ea)',ali:'#3f9e6e',treino:'#c4a265'};
+function diaInfo(x){const w=x.w,d=x.wd;let pf=0,pt=0;if(w)PER.forEach(([p])=>(w.days[d][p]||[]).forEach(y=>{if(y.p&&!y.moved&&!y.desc){pt++;if(y.done)pf++}}));
+  const agua=w&&w.agua?(+w.agua[d]||0):0,H=w&&w.hab||{},hf=cfg.habitos.filter(h=>(H[h.id]||[])[d]).length;
+  const tr=w&&w.treino?Object.values(w.treino).filter(s=>s.d===d&&(s.tipo==='musc'?(s.ex||[]).some(e=>(e.sets||[]).some(st=>st.ok&&+st.r>0)):num(s.km)>0)):[];
+  return{pf,pt,agua,hf,hp:cfg.habitos.length?hf/cfg.habitos.length:0,ali:adesaoDia(w,d),tr}}
+function anel(it){const R0=101,st=11,gp=4,C=v=>v==null?0:Math.max(0,Math.min(1,v/100));
+  return `<svg viewBox="0 0 216 216" class="cp-alvo" role="img" aria-label="Anéis do mês">${it.map((x,i)=>{const r=R0-i*(st+gp),c=2*Math.PI*r,v=C(x.v);
+    return `<circle cx="108" cy="108" r="${r}" fill="none" stroke="${x.cor}" stroke-opacity=".14" stroke-width="${st}"/><circle cx="108" cy="108" r="${r}" fill="none" stroke="${x.cor}" stroke-width="${st}" stroke-linecap="round" stroke-dasharray="${(c*v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 108 108)"><title>${x.n}: ${x.v==null?'sem registro':x.v+'%'}</title></circle>`}).join('')}
+    <text x="108" y="112" text-anchor="middle" class="cp-av">${(()=>{const v=it.filter(x=>x.v!=null);return v.length?Math.round(v.reduce((a,x)=>a+Math.min(100,x.v),0)/v.length)+'%':'—'})()}</text><text x="108" y="128" text-anchor="middle" class="cp-al">do mês</text></svg>`}
 function renderCapa(){
-  const t=tema(),m=mesW(view),mm=mk(m),[,b]=counts(),tot=Object.values(b).reduce((x,y)=>x+y,0),dias=diasDoMes(),ss=semanasDoMes(mm),hoje=new Date();
-  const agua=dias.map(x=>x.w&&x.w.agua?(+x.w.agua[x.wd]||0):0).filter(v=>v>0),aMed=agua.length?agua.reduce((a,v)=>a+v,0)/agua.length:0;
-  const passados=dias.filter(x=>x.dt<=hoje);let hc=0;passados.forEach(x=>{const H=x.w&&x.w.hab||{};cfg.habitos.forEach(h=>{if((H[h.id]||[])[x.wd])hc++})});
-  const hPct=passados.length&&cfg.habitos.length?Math.round(hc/(passados.length*cfg.habitos.length)*100):0;
+  const t=tema(),m=mesW(view),mm=mk(m),[,b]=counts(),tot=Object.values(b).reduce((x,y)=>x+y,0),dias=diasDoMes(),hoje=new Date(),hk=key(hoje);
+  const I=dias.map(x=>({...x,...diaInfo(x),fut:x.dt>hoje&&key(x.dt)!==hk})),P=I.filter(x=>!x.fut);
+  const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),pct=(a,b)=>b?Math.round(a/b*100):null;
+  const pf=sum(P,x=>x.pf),pt=sum(P,x=>x.pt),aguaT=sum(I,x=>x.agua),aguaD=P.filter(x=>x.agua>=cfg.aguaMeta-1e-9).length,regA=P.filter(x=>x.agua>0).length;
+  const hab=pct(sum(P,x=>x.hf),P.length*cfg.habitos.length),ali=(()=>{const l=[];dias.forEach(x=>cfg.plano.refeicoes.forEach(r=>l.push(aliDia(x.w,x.wd)[r.id])));return adesao(l)})();
+  const trs=I.flatMap(x=>x.tr.map(s=>({...s,dt:x.dt}))),nMus=trs.filter(s=>s.tipo==='musc').length,km=sum(trs,s=>s.tipo==='musc'?0:num(s.km)||0),diasTr=I.filter(x=>x.tr.length).length;
+  const metaTr=Math.max(1,Math.round(P.length*(cfg.treino.fichas.length||3)/7));
+  const aneis=[{k:'foco',n:'Foco',v:pct(pf,pt),d:pt?`${hm(pf)} · ${pf} de ${pt} pomodoros planejados`:'nenhum pomodoro planejado'},
+    {k:'hab',n:'Hábitos',v:P.length&&cfg.habitos.length?hab:null,d:`${sum(P,x=>x.hf)} marcações em ${P.length} dias`},
+    {k:'agua',n:'Água',v:regA?pct(aguaD,P.length):null,d:regA?`${lt(aguaT)} L no mês · média ${lt(aguaT/regA)} L/dia · meta em ${aguaD} dias`:'sem registro ainda'},
+    {k:'ali',n:'Alimentação',v:ali,d:ali==null?'sem registro ainda':'adesão ao plano'},
+    {k:'treino',n:'Treino',v:diasTr?Math.min(100,pct(diasTr,metaTr)):null,d:diasTr?`${diasTr} dias treinados de ~${metaTr}`:'nenhum treino ainda'}].map(x=>({...x,cor:CPC[x.k]}));
+  /* destaques do mês, em frases */
+  const D=[];const best=P.reduce((a,x)=>x.pf>(a?a.pf:0)?x:a,null);
+  if(tot)D.push([hm(tot),'de foco',`${tot} pomodoros${best?`. O dia mais produtivo foi ${DIAS[best.wd].toLowerCase()}, ${best.d}, com ${best.pf}.`:'.'}`]);
+  let sq=null;cfg.habitos.forEach(h=>{let c=0,bst=0;P.forEach(x=>{const H=x.w&&x.w.hab||{};if((H[h.id]||[])[x.wd]){c++;bst=Math.max(bst,c)}else c=0});if(bst&&(!sq||bst>sq.v))sq={h,v:bst}});
+  if(sq)D.push([sq.v+(sq.v===1?' dia':' dias'),'seguidos num hábito',`A maior sequência do mês foi em ${esc(sq.h.nome)}.`]);
+  if(aguaT)D.push([lt(aguaT)+' L','de água',`O mesmo que ${Math.round(aguaT/2)} ${Math.round(aguaT/2)===1?'garrafa':'garrafas'} de 2 litros.`]);
+  if(trs.length){const se=sum(trs,s=>(s.ex||[]).reduce((a,e)=>a+(e.sets||[]).filter(st=>st.ok&&+st.r>0).length,0));D.push([String(trs.length),trs.length===1?'treino':'treinos',`${nMus} de musculação (${se} séries)${km?` e ${lt(km)} km de corrida e bike`:''}.`])}
+  /* diário: cada dia em quadradinhos */
+  /* calendário: só para ver o mês */
+  const diario=`<div class="cp-cal">${DA.map(d=>`<span class="cp-h">${d[0]}</span>`).join('')}${'<span></span>'.repeat(dias[0].wd)}${I.map(x=>`<button class="cp-d${key(x.dt)===hk?' hoje':''}${x.fut?' fut':''}${x.wd===0?' dom':''}" data-act="caldia" data-k="${x.k}" data-d="${x.wd}" aria-label="${x.d} de ${MESES[m.getMonth()].toLowerCase()}">${x.d}</button>`).join('')}</div>`;
+  /* foco: um quadradinho por pomodoro */
+  const fo=Object.entries(b).filter(([,n])=>n).sort((x,y)=>y[1]-x[1]);
+  const foco=fo.length?`<div class="cp-fo">${fo.map(([id,n])=>{const p=proj(id);return `<div class="cp-fr"><span class="cp-fn">${esc(p?p.name:'—')}</span><span class="cp-fq">${'<i></i>'.repeat(n)}</span><span class="cp-fv">${hm(n)}</span></div>`.replace(/<i><\/i>/g,`<i style="background:${cor(id)}"></i>`)}).join('')}</div>`:'<p class="sub">Nenhum pomodoro feito neste mês ainda.</p>';
+  /* correntes de hábitos */
+  const corr=cfg.habitos.length?`<div class="cp-cg" style="--nd:${I.length}"><div class="cp-cr cp-ch"><span></span>${I.map(x=>`<span class="${key(x.dt)===hk?'hj':''}">${x.d}</span>`).join('')}<span></span></div>${cfg.habitos.map((h,hi)=>{const co=HCOR[hi%HCOR.length];let c=0;P.forEach(x=>{const H=x.w&&x.w.hab||{};c=(H[h.id]||[])[x.wd]?c+1:0});
+      return `<div class="cp-cr"><span class="cp-cn">${esc(h.nome)}</span>${I.map(x=>{const H=x.w&&x.w.hab||{},on=(H[h.id]||[])[x.wd];return `<i class="${on?'on':''}${x.fut?' fut':''}" style="--c:${co}" title="${x.d}: ${esc(h.nome)}"></i>`}).join('')}<span class="cp-cs">${c?c+(c===1?' dia':' seguidos'):''}</span></div>`}).join('')}</div>`:'<p class="sub">Cadastre hábitos na aba Hábitos.</p>';
+  const maxA=Math.max(cfg.aguaMeta,...I.map(x=>x.agua)),nl=Math.max(1,Math.ceil(maxA-1e-9)),refs=cfg.plano.refeicoes;
+  const dcol=I.map(x=>`<span class="${key(x.dt)===hk?'hj':''}">${x.d}</span>`).join('');
+  const ha=`<div class="cp-ha" style="--nd:${I.length}"><div class="cp-hr2 cp-hh"><span></span><span></span>${dcol}</div>
+    ${Array.from({length:nl},(_,r)=>`<div class="cp-hr2">${r===0?'<b class="cp-hs">Hidratação</b>':'<span></span>'}<span class="cp-hl">${r+1<=cfg.aguaMeta?'1 L':'+1 L'}</span>${I.map(x=>{const f=Math.max(0,Math.min(1,x.agua-r));return `<button class="cp-hw${x.fut?' fut':''}${r+1>cfg.aguaMeta?' ex':''}" data-act="wtdia" data-k="${x.k}" data-d="${x.wd}" title="${x.d}: ${lt(x.agua)} L" aria-label="Dia ${x.d}, ${r+1}º litro">${f?`<em style="height:${Math.round(f*100)}%"></em>`:''}</button>`}).join('')}</div>`).join('')}
+    ${refs.map((rf,r)=>`<div class="cp-hr2${r===0?' sep':''}">${r===0?'<b class="cp-hs">Alimentação</b>':'<span></span>'}<span class="cp-hl">${esc(rf.nome)}</span>${I.map(x=>{const v=aliDia(x.w,x.wd)[rf.id]||{};return `<button class="cp-al2 ${v.s?'s-'+v.s:''}${x.fut?' fut':''}" data-act="calali" data-k="${x.k}" data-d="${x.wd}" title="${x.d}: ${esc(rf.nome)}" aria-label="Dia ${x.d}, ${esc(rf.nome)}"></button>`}).join('')}</div>`).join('')}</div>
+    <p class="cp-lg cp-lg2"><span><i class="g-w"></i>1 litro de água</span><span><i class="g-ok"></i>segui</span><span><i class="g-ad"></i>adaptei</span><span><i class="g-fo"></i>fora</span></p>`;
+  const sauda=hoje.getHours()<12?'Bom dia':hoje.getHours()<18?'Boa tarde':'Boa noite';
+  const frase=[tot?`${tot} pomodoros`:'',aguaT?`${lt(aguaT)} litros de água`:'',trs.length?`${trs.length} ${trs.length===1?'treino':'treinos'}`:''].filter(Boolean);
   if(habRO){habRO.disconnect();habRO=null}
   $('p-capa').innerHTML=`<div class="dash">
-    <header class="dhd${!t.faixa&&t.capa?'':' semcapa'}">${!t.faixa&&t.capa?`<img class="dcap" src="${t.capa}" alt="Capa de ${MESES[m.getMonth()]}, tema ${esc(t.nome)}">`:''}<div class="dtt"><h2 class="dt">Resumo de ${MESES[m.getMonth()].toLowerCase()}</h2><p class="sub">${m.getFullYear()} · ${esc(t.nome)}</p></div>
-      <div class="kp"><div><b>${tot}</b><span>pomodoros</span></div><div><b>${hm(tot)}</b><span>de foco</span></div><div><b>${agua.length?lt(aMed)+' L':'—'}</b><span>água por dia</span></div><div><b>${passados.length?hPct+'%':'—'}</b><span>dos hábitos</span></div><div><b>${(()=>{const l=[];dias.forEach(x=>cfg.plano.refeicoes.forEach(r=>l.push(aliDia(x.w,x.wd)[r.id])));const v=adesao(l);return v==null?'—':v+'%'})()}</b><span>do plano alimentar</span></div></div></header>
-    <div class="dg"><section class="dbk da">${blocoAgua(dias)}</section><section class="dbk dhb">${blocoHab(ss)}</section><section class="dbk df">${blocoFoco(b)}</section><section class="dbk dk">${blocoCal(dias)}</section><section class="dbk dl">${blocoAli(dias)}</section></div>
+    <header class="dhd${!t.faixa&&t.capa?'':' semcapa'}">${!t.faixa&&t.capa?`<img class="dcap" src="${t.capa}" alt="Capa de ${MESES[m.getMonth()]}, tema ${esc(t.nome)}">`:''}<div class="dtt"><h2 class="dt">${sauda}, ${esc(cfg.nome||'Lucas')}</h2><p class="sub">${MESES[m.getMonth()]} de ${m.getFullYear()} · ${frase.length?'até agora, '+frase.join(', ').replace(/, ([^,]*)$/,' e $1')+'.':'um mês novo em folha.'}</p></div></header>
+    <div class="dg">
+      <section class="dbk cpb-dia"><h3 class="dh3">Calendário do mês</h3><p class="sub dsb">${MESES[m.getMonth()]} de ${m.getFullYear()}</p>${diario}</section>
+      <section class="dbk cpb-dest"><h3 class="dh3">Destaques</h3><p class="sub dsb">O mês em frases</p>${D.length?`<div class="cp-ds">${D.map(([v,u,tx])=>`<div><b>${v}</b><span>${u}</span><p>${tx}</p></div>`).join('')}</div>`:'<p class="sub">Os destaques aparecem conforme o mês anda.</p>'}</section>
+      <section class="dbk cpb-alvo"><h3 class="dh3">Anéis do mês</h3><p class="sub dsb">Cada anel fecha quando você cumpre o combinado</p><div class="cp-av2">${anel(aneis)}<ul class="cp-ll">${aneis.map(x=>`<li><i style="background:${x.cor}"></i><b>${x.n}</b><em>${x.v==null?'—':x.v+'%'}</em><small>${x.d}</small></li>`).join('')}</ul></div></section>
+      <section class="dbk cpb-foco"><h3 class="dh3">Foco por atividade</h3><p class="sub dsb">Um quadradinho = um pomodoro</p>${foco}</section>
+      <section class="dbk cpb-hab dhb">${blocoHab(semanasDoMes(mm))}</section>
+      <section class="dbk cpb-ha"><h3 class="dh3">Hidratação e alimentação</h3><p class="sub dsb">Cada quadradinho azul = 1 litro (enche de cima para baixo) · toque para registrar</p>${ha}</section>
+    </div>
     <footer class="dft"><div><label class="lab" for="temasel">Tema do mês</label><select class="sel" id="temasel">${todosTemas().map(([id,nome])=>`<option value="${esc(id)}"${id===temaId()?' selected':''}>${esc(nome)}</option>`).join('')}</select></div>
       <div class="dfc">${cadernos()}</div>
       <div class="row" style="justify-content:flex-start">${fechado(mm)?(cfg.fechados.includes(mm)?'<button data-act="reabrir">Reabrir o mês</button>':'<span class="sub">Mês fechado: o que não foi riscado está em Pendências.</span>'):'<button data-act="fechar">Fechar o mês agora</button>'}<button class="add" data-act="bkopen" style="width:auto">Backup dos dados</button></div></footer></div>`;
