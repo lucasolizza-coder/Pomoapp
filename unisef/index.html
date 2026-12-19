@@ -361,8 +361,10 @@ const line=p=>`<div class="line"><i style="width:${p}%"></i></div>`;
 function continuar(){
   const L=cursos(),at=L.find(c=>{const p=prog(c);return p.ta&&p.pct<100});
   if(!at)return "";
-  const p=prog(at),px=at.aulas.findIndex(a=>!a.feita);
-  return `<a class="cont" href="#curso-${esc(at.id)}"><span class="k" style="flex:none">Continuar</span><span><b>${esc(at.nome)}</b><span class="mut"> · Aula ${two(px+1)} — ${esc(at.aulas[px].titulo)}</span></span><span class="seta">${p.pct}% →</span></a>`;
+  const p=prog(at);let px=at.aulas.findIndex(a=>!a.feita);
+  if(px<0)px=at.aulas.findIndex(a=>(a.exercicios||[]).some(e=>!e.feito));
+  const au=px>=0?at.aulas[px]:null;
+  return `<a class="cont" href="#curso-${esc(at.id)}"><span class="k" style="flex:none">Continuar</span><span><b>${esc(at.nome)}</b>${au?`<span class="mut"> · Aula ${two(px+1)} — ${esc(au.titulo||"")}</span>`:""}</span><span class="seta">${p.pct}% →</span></a>`;
 }
 const cursoRow=c=>{const p=prog(c),d=discDe(c);return `<li><a class="rw" href="#curso-${esc(c.id)}"><div class="tx"><div class="k">${esc(c.area)}${d?" · "+esc(d.nome):" · curso livre"}</div><h3>${esc(c.nome)}</h3>${c.fonte?`<div class="mut" style="font-size:14px">${esc(c.fonte)}</div>`:""}</div><div class="pg">${p.ta?`${p.fa}/${p.ta} aulas${p.te?` · ${p.fe}/${p.te} exerc.`:""} · ${p.pct}%`:"sem aulas ainda"}${p.ta?line(p.pct):""}</div></a></li>`};
 
