@@ -745,7 +745,10 @@ function defFichas(){const B={
     ['E','Bíceps, costas, posterior e glúteo',[bl('biceps',2),bl('costas',2),bl('post',2),bl('abd')],0]]
    .map(([nome,titulo,ex,aer])=>({id:uid(),nome:'Upper '+nome,titulo,aerobico:aer||null,ex:ex.flat()}))}
 function defTreino(){return{desc:90,exs:[],plano:'upper-2026-12',fichas:defFichas()}}
-const cfgFrom=v=>{const c=JSON.parse(JSON.stringify(v));delete c.kind;return c};
+/* o Firestore não aceita lista dentro de lista: guarda [[a,b]] como [{_a:[a,b]}] e desfaz ao ler */
+function fsEnc(x){if(Array.isArray(x))return x.map(y=>Array.isArray(y)?{_a:fsEnc(y)}:fsEnc(y));if(x&&typeof x==='object'){const o={};for(const k in x)o[k]=fsEnc(x[k]);return o}return x}
+function fsDec(x){if(Array.isArray(x))return x.map(y=>y&&typeof y==='object'&&!Array.isArray(y)&&Array.isArray(y._a)&&Object.keys(y).length===1?fsDec(y._a):fsDec(y));if(x&&typeof x==='object'){const o={};for(const k in x)o[k]=fsDec(x[k]);return o}return x}
+const cfgFrom=v=>{const c=fsDec(JSON.parse(JSON.stringify(v)));delete c.kind;return c};
 const fechado=m=>m<mesHoje()||cfg.fechados.includes(m);
 const wk=k=>weeks[k]||(weeks[k]=emptyWeek());
 const proj=id=>cfg.projects.find(p=>p.id===id);
@@ -771,7 +774,7 @@ async function flush(){
     if(busy[n])continue;dirty.delete(n);busy[n]=1;
     if(n.startsWith('semana-')&&weeks[n.slice(7)])gl(weeks[n.slice(7)]);
     const body=n==='config'?{kind:'config',...cfg}:n.startsWith('capa-')?{kind:'capa',id:n.slice(5),data:capas[n.slice(5)]||''}:{kind:'semana',key:n.slice(7),...weeks[n.slice(7)]};
-    try{await col.doc(n).set(JSON.parse(JSON.stringify(body)))}
+    try{await col.doc(n).set(fsEnc(JSON.parse(JSON.stringify(body))))}
     catch(e){busy[n]=0;if(e&&e.code==='unavailable'){dirty.add(n);continue}falhas.add(n);console.error('Não salvou',n,e);continue}
     falhas.delete(n);
     busy[n]=0}
