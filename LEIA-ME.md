@@ -51,3 +51,19 @@ A `apiKey` do Firebase pode ficar pública. Quem protege os seus dados são as r
 | `capas/` | as capas dos temas |
 
 Para mudar alguma coisa no app depois, edite e faça commit no GitHub. O celular pega a versão nova na próxima vez que abrir com internet.
+
+## UNISEF (aba dentro do Vinco)
+
+A UNISEF mora na pasta `unisef/`, separada do resto do Vinco. A aba **UNISEF** só abre essa pasta, e o login Google é o mesmo.
+
+- **Dados:** ficam no Firebase em `users/{seu uid}/unisef`, separados dos dados do Vinco (`users/{seu uid}/pomo`). As regras do `firestore.rules` já cobrem essa pasta.
+- **Primeira vez:** entre com o Google, abra a aba UNISEF e toque em **Trazer meus dados**. Isso copia para o Firebase as disciplinas e os cursos montados na versão do Claude (arquivo `unisef/dados-iniciais.json`). Depois disso o botão some.
+- **Backup:** no rodapé da UNISEF, **Baixar meus dados (.json)**.
+- **Abrir sozinha:** `https://lucasolizza-coder.github.io/Pomoapp/unisef/`
+
+### Para separar a UNISEF do Vinco no futuro
+1. Copie a pasta `unisef/` e o arquivo `firebase-config.js` para um repositório novo e ative o GitHub Pages nele.
+2. No novo `unisef/index.html`, troque `../firebase-config.js` por `firebase-config.js`.
+3. No Firebase, em Authentication → Domínios autorizados, adicione o novo endereço, se for diferente.
+4. No Vinco, apague o bloco marcado com `ABA UNISEF`, o botão `data-tab="unisef"` e `'unisef'` na lista `TABS`.
+Os dados continuam onde estão.

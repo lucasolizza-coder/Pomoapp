@@ -80,7 +80,7 @@ button{cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:
   <div style="display:grid;justify-items:end;gap:8px"><button class="wkbtn" id="login" hidden>Entrar com Google</button><div class="save" id="save">Carregando…</div></div>
 </div></header>
 <nav class="tabs" aria-label="Seções"><div class="wrap" id="tabs">
-  <button class="tab" data-tab="capa">Capa</button><button class="tab" data-tab="pomodoro">Pomodoro</button><button class="tab" data-tab="semana">Semana</button><button class="tab" data-tab="habitos">Hábitos</button><button class="tab" data-tab="hidratacao">Hidratação</button><button class="tab" data-tab="alimentacao">Alimentação</button><button class="tab" data-tab="treino">Treino</button><button class="tab" data-tab="horas">Horas</button><button class="tab" data-tab="projetos">Projetos</button>
+  <button class="tab tvolta" data-tab="voltar" aria-label="Voltar para o Vinco">← Vinco</button><button class="tab" data-tab="capa">Capa</button><button class="tab" data-tab="pomodoro">Pomodoro</button><button class="tab" data-tab="semana">Semana</button><button class="tab" data-tab="habitos">Hábitos</button><button class="tab" data-tab="hidratacao">Hidratação</button><button class="tab" data-tab="alimentacao">Alimentação</button><button class="tab" data-tab="treino">Treino</button><button class="tab" data-tab="horas">Horas</button><button class="tab" data-tab="projetos">Projetos</button><button class="tab" data-tab="unisef">UNISEF</button>
   <button class="pill" id="pill" data-tab="pomodoro" hidden></button>
 </div></nav>
 
@@ -320,7 +320,11 @@ tfoot td{background:var(--soft);font-weight:700}
 </style>
 <section class="panel" id="p-alimentacao"></section>
 
-<section class="panel" id="p-projetos"></section><dialog id="pjdlg"></dialog>
+<section class="panel" id="p-projetos"></section>
+<!-- ===== ABA UNISEF: a UNISEF mora na pasta unisef/ e só é aberta aqui. Para separar, apague esta seção, o botão da aba e 'unisef' em TABS. ===== -->
+<style>.tvolta{display:none!important}body.mu .top{display:none}body.mu .tab:not(.tvolta):not([data-tab=unisef]){display:none}body.mu .tvolta{display:inline-flex!important;align-items:center;color:var(--ink)}body.mu #p-unisef{padding-top:14px}
+#p-unisef{padding-top:18px}#unisefFrame{display:block;width:100%;height:80vh;border:1.5px solid var(--line);border-radius:12px;background:#F6F2EF}</style>
+<section class="panel" id="p-unisef"><iframe id="unisefFrame" title="UNISEF"></iframe></section><dialog id="pjdlg"></dialog>
 <style>
 /* ---------- aba Projetos ---------- */
 #p-projetos .pj-sbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -707,7 +711,7 @@ function paleta(img){const c=document.createElement('canvas');c.width=40;c.heigh
   px.sort((a,b)=>L(a)-L(b));const n=px.length,q=Math.max(1,n*.12|0),mid=px.filter(p=>L(p)>.22&&L(p)<.85).sort((a,b)=>S(b)-S(a));
   return{main:r2h(avg(px.slice(0,q))),bg:r2h(avg(px.slice(n-q))),acc:mid.length?r2h(avg(mid.slice(0,Math.max(3,mid.length*.06|0)))):'#9a3b26'}}
 const INICIO=new Date(2026,10,29),DEF_TEMAS={'2026-12':'natal','2027-01':'westworld'};
-const TABS=['capa','pomodoro','semana','habitos','hidratacao','alimentacao','treino','horas','projetos'];
+const TABS=['capa','pomodoro','semana','habitos','hidratacao','alimentacao','treino','horas','projetos','unisef'];
 const FOCO=25*60000,PAUSA=5*60000,LS='pomoapp-v1',LT='pomoapp-timer';
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
@@ -797,7 +801,7 @@ function renderHead(){
   for(let s=sunday(first);s<=last;s=addD(s,7)){
     rows+=`<button class="cw${key(s)===vk?' on':''}" data-act="pickwk" data-k="${key(s)}"${s<INICIO?' disabled':''}><span class="cg"><span class="cwn">${semAno(s).n}</span>${[0,1,2,3,4,5,6].map(i=>{const d=addD(s,i);return `<span class="${d.getMonth()!==calM.getMonth()?'out':''} ${key(d)===today?'td':''}">${d.getDate()}</span>`}).join('')}</span></button>`}
   $('cal').innerHTML=`<div class="cal"><header><button data-act="calp" aria-label="Mês anterior"${calM<=new Date(2026,11,1)?' disabled':''}>‹</button><span>${MESES[calM.getMonth()]} ${calM.getFullYear()}</span><button data-act="caln" aria-label="Próximo mês">›</button></header><div class="cg h"><span class="cwn" title="Semana do ano">S</span>${'DSTQQSS'.split('').map(x=>`<span>${x}</span>`).join('')}</div>${rows}<button class="add" data-act="hoje" style="text-align:center">Ir para esta semana</button></div>`}
-function renderTabs(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+tab||(p.id==='p-pendencias'&&tab==='horas')))}
+function renderTabs(){if(tab==='unisef')abrirUnisef();document.body.classList.toggle('mu',tab==='unisef');if(tab!=='unisef')ultAba=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+tab||(p.id==='p-pendencias'&&tab==='horas')))}
 
 /* ---------- capa ---------- */
 function counts(){
@@ -1434,7 +1438,11 @@ function render(){applyTema();renderHead();renderTabs();renderCapa();renderPomo(
 let pend=false,bk=false;
 function softRender(){const a=document.activeElement;if(drag||ag||bk||cad||calOpen||(a&&a.matches&&a.matches('input,textarea,select'))){pend=true;return}pend=false;render();toast('Atualizado de outro aparelho')}
 document.addEventListener('focusout',()=>{if(pend)setTimeout(()=>{if(pend)softRender()},300)});
-function go(t){if(t==='atividades')t='semana';if(t==='pendencias')t='horas';tab=TABS.includes(t)?t:'semana';if(tab==='capa')renderCapa();try{if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab)}catch(e){}renderTabs();if(tab==='treino'&&trView==='progresso')drawCharts();tick()}
+/* abre a UNISEF na primeira visita e ajusta a altura ao conteúdo */
+function abrirUnisef(){const f=$('unisefFrame');if(f.src)return;f.src='unisef/';
+  f.addEventListener('load',()=>{try{const d=f.contentDocument,aj=()=>{f.style.height=Math.max(500,d.documentElement.scrollHeight)+'px'};new ResizeObserver(aj).observe(d.body);aj()}catch(e){}})}
+let ultAba='semana';
+function go(t){if(t==='voltar')t=ultAba;else if(TABS.includes(t)&&t!=='unisef')ultAba=t;if(t==='atividades')t='semana';if(t==='pendencias')t='horas';tab=TABS.includes(t)?t:'semana';if(tab==='capa')renderCapa();try{if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab)}catch(e){}renderTabs();if(tab==='treino'&&trView==='progresso')drawCharts();tick()}
 function setWeek(s){view=s;const now=new Date();aliDay=key(sunday(now))===key(s)?now.getDay():0;selDay=key(sunday(now))===key(s)?now.getDay():Math.min(selDay,6);aDay=key(sunday(now))===key(s)?now.getDay():0;trDay=key(sunday(now))===key(s)?now.getDay():0;calOpen=false;render()}
 
 /* ---------- eventos ---------- */

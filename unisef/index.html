@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNISEF</title>
+<link rel="icon" href="brasao-p.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F2EF,#191215);--card:light-dark(#fffdfb,#221a1d);--ink:light-dark(#30272B,#F3ECE8);--soft:light-dark(#76686c,#b4a6aa);--line:light-dark(#e4d9d3,#3a2d32);--acc:light-dark(#542536,#e3bccb);--acc2:light-dark(#783E50,#c98fa2);--gold:#D6BC86;--goldk:light-dark(#8a6d33,#D6BC86);--track:light-dark(#ebe2dc,#33272c);--tint:light-dark(#f0e7e1,#2a1f23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0;color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:10px}
+:focus-visible{outline:2px solid var(--goldk);outline-offset:3px}
+input,select,textarea{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.btn{background:var(--acc);color:light-dark(#F6F2EF,#191215);font-weight:500;padding:0 18px;font-size:15px}
+.lk{color:var(--goldk);font-weight:500;font-size:14px;padding:0 6px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.lk:hover{text-decoration:underline}
+.danger{background:#a23a3a;color:#fff}
+.line{height:3px;border-radius:3px;background:var(--track);overflow:hidden}
+.line i{display:block;height:100%;background:var(--acc2);transition:width .4s}
+.k{font-size:13px;color:var(--goldk);font-weight:500}
+.mut{color:var(--soft)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;flex-wrap:wrap}
+.logo{text-decoration:none;font-family:"DM Serif Display",serif;font-size:23px;color:light-dark(#30272B,#F3ECE8);letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.logo img{display:block}
+.tabs{display:flex;gap:2px}
+.tabs a{text-decoration:none;color:var(--soft);padding:10px 10px;font-size:15px;border-bottom:2px solid transparent}
+.tabs a[aria-current=page]{color:var(--acc);border-bottom-color:var(--gold)}
+.save{margin-left:auto;font-size:12px;color:var(--soft)}
+.page{padding-block:44px 80px}
+.crumb{font-size:14px;color:var(--soft)}.crumb a{color:var(--goldk);text-decoration:none}
+.ttl{font-size:clamp(34px,5vw,46px);margin:6px 0 8px}
+.meta{font-size:15px;color:var(--soft)}
+.acts{display:flex;gap:4px 10px;flex-wrap:wrap;margin-top:8px;margin-left:-6px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin:44px 0 4px}
+.sh h2{font-size:24px}
+.vazio{padding:22px 0;color:var(--soft);font-size:15px}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio"><img src="brasao-p.png" width="34" height="34" alt="">UNISEF</a>
+  <nav class="tabs"><a href="#inicio" id="tD">Departamentos</a><a href="#cursos" id="tC">Meus cursos</a></nav>
+  <span class="save" id="save">carregando…</span><button class="lk" id="entrar" data-x="login" hidden>Entrar com Google</button>
+</div></header>
+
+<style>
+.intro{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.brasao{flex:none;width:132px;height:auto}
+@media(max-width:600px){.brasao{width:84px}}
+.cont{display:flex;align-items:center;gap:14px;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 18px;margin-top:28px;max-width:640px}
+.cont:hover{border-color:var(--acc2)}
+.cont b{font-weight:500}
+.cont .seta{margin-left:auto;color:var(--goldk);white-space:nowrap}
+.deps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+@media(max-width:860px){.deps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.deps{grid-template-columns:minmax(0,1fr)}}
+.dep{display:flex;flex-direction:column;gap:4px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;transition:border-color .15s,transform .15s}
+.dep:hover{border-color:var(--acc2);transform:translateY(-1px)}
+.dep .em{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--acc);margin-bottom:10px}
+.dep h3{font-size:22px}
+.dep .s{font-size:13px;color:var(--goldk);min-height:20px}
+.dep .nn{font-size:13px;color:var(--soft);margin-top:10px}
+.dep .line{margin-top:8px}
+.dep.cap{padding-top:0;overflow:hidden}
+.dep .dcap{display:block;width:calc(100% + 40px);margin:0 -20px;height:120px;object-fit:cover;object-position:center 60%}
+.dep.cap .em{margin-top:-21px;background:var(--card);box-shadow:0 0 0 3px var(--card)}
+.dep.vz{background:transparent}.dep.vz h3{color:var(--soft)}.dep.vz .em{color:var(--soft)}
+</style>
+<main id="vDeptos" class="wrap page">
+  <div class="intro"><div><div class="k">Seu banco de estudos</div>
+  <h1 class="ttl">Departamentos</h1>
+  <p class="meta" style="margin:0;max-width:58ch">Escolha um departamento para ver as disciplinas e os cursos dele.</p></div>
+  <img class="brasao" src="brasao.png" width="132" height="132" alt="Brasão da UNISEF: escudo vinho com tocha, livro aberto e louros dourados"></div>
+  <div id="contD"></div>
+  <div class="deps" id="deptos"></div>
+</main>
+
+<style>
+.hcap{position:relative;margin:14px 0 18px;border-radius:20px;overflow:hidden;aspect-ratio:16/6;min-height:220px;background:#542536}
+.hcap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.hcap>div{position:absolute;inset:auto 0 0 0;padding:60px 28px 22px;background:linear-gradient(transparent,rgba(48,20,30,.78));display:flex;align-items:center;gap:14px}
+.hcap .ttl{color:#F6F2EF;margin:0}
+.hcap .em{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(246,242,239,.92);color:#542536;flex:none}
+@media(max-width:600px){.hcap{aspect-ratio:4/3}.hcap>div{padding:40px 18px 16px}}
+.grade{list-style:none;margin:0;padding:0}
+.gr{display:grid;grid-template-columns:76px minmax(0,1fr) 150px;gap:4px 18px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+@media(max-width:640px){.gr{grid-template-columns:minmax(0,1fr)}.gr .cod{order:-1}}
+.gr .cod{font-size:13px;color:var(--goldk);font-weight:600;padding-top:6px;letter-spacing:.02em}
+.gr a.nm{text-decoration:none}
+.gr a.nm h3{font-size:21px;display:inline}
+.gr a.nm:hover h3{text-decoration:underline;text-decoration-thickness:1px}
+.gr .seq{font-size:13px;color:var(--soft);margin-left:6px}
+.gr p{margin:4px 0 0;font-size:14px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gr .lado{font-size:13px;color:var(--soft);padding-top:6px}
+.gr .lado .line{margin-top:8px}
+.cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cs a{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
+.cs a:hover{border-color:var(--acc2)}
+.cs a b{color:var(--goldk);font-weight:500;margin-left:4px}
+</style>
+<main id="vDepto" class="wrap page"></main>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;margin-top:8px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:0}}
+.ementa{white-space:pre-wrap;margin:14px 0 0;line-height:1.75}
+.bib{list-style:none;margin:6px 0 0;padding:0}
+.bib li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:start}
+.bib .i{color:var(--goldk);font-weight:600;font-size:13px;padding-top:2px}
+.bib .au{font-weight:600}.bib em{font-family:"DM Serif Display",serif;font-style:italic;font-size:16px}
+.st{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 10px;min-height:30px;color:var(--soft);white-space:nowrap}
+.st.tenho{border-color:var(--gold);color:var(--goldk)}
+.st.lendo{background:var(--tint);border-color:var(--acc2);color:var(--acc)}
+.st.lido{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.bib .rm{color:var(--soft);width:36px;min-height:36px;font-size:18px}
+.resumo{font-size:13px;color:var(--soft)}
+.bibadd{display:flex;gap:8px;margin-top:12px}.bibadd button{flex:none}
+.rows{list-style:none;margin:0;padding:0}
+.rw{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;flex-wrap:wrap}
+.rw:hover h3{text-decoration:underline;text-decoration-thickness:1px}
+.rw h3{font-size:20px}
+.rw .tx{flex:1 1 260px}
+.rw .pg{flex:0 0 160px;font-size:13px;color:var(--soft)}
+.rw .pg .line{margin-top:6px}
+</style>
+<main id="vDisc" class="wrap page"></main>
+
+<style>
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.chips button{border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:36px;font-size:14px;color:var(--soft)}
+.chips button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--tint)}
+</style>
+<main id="vCursos" class="wrap page">
+  <div class="k">Tudo o que você está estudando</div>
+  <h1 class="ttl">Meus cursos</h1>
+  <div id="contC"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px"><input id="busca" type="search" placeholder="Buscar curso…" style="max-width:280px" aria-label="Buscar curso"><button class="btn" data-novo="curso">Novo curso</button></div>
+  <div class="chips" id="chips"></div>
+  <ul class="rows" id="grid" style="margin-top:8px"></ul>
+</main>
+
+<style>
+.chead{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.chead .info{flex:1 1 340px}
+.ring{flex:none;color:var(--acc)}.ring text{font:600 22px Inter,sans-serif;fill:currentColor}
+.dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px;max-width:460px;font-size:13px;color:var(--soft)}
+.dupla .line{margin-top:6px}
+.prox{border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--card);border-radius:12px;padding:12px 16px;margin:32px 0 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.aula{border-bottom:1px solid var(--line)}
+.linha{display:flex;align-items:center;gap:8px;padding:4px 0}
+.chk{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%}
+.chk span{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--acc2);display:grid;place-items:center;transition:background .15s}
+.feita>.linha .chk span,.ex.ok .chk span{background:var(--acc2)}
+.chk svg{opacity:0}.feita>.linha .chk svg,.ex.ok .chk svg{opacity:1}
+.n{font-size:13px;color:var(--goldk);font-weight:600;flex:none;width:26px}
+.tit{flex:1;background:transparent;border:1px solid transparent;padding:8px}
+.tit:hover{border-color:var(--line)}
+.feita>.linha .tit{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--line)}
+.pill{font-size:13px;color:var(--soft);padding:0 12px;border:1px solid var(--line);border-radius:999px;min-height:34px;white-space:nowrap}
+.pill.on{border-color:var(--acc2);color:var(--acc)}
+.det{padding:2px 0 16px 78px;display:grid;gap:8px}
+@media(max-width:600px){.det{padding-left:8px}.n{display:none}}
+.ex{display:flex;align-items:center;gap:4px}
+.ex.ok .tit{text-decoration:line-through;color:var(--soft)}
+.x{color:var(--soft);width:40px;flex:none;font-size:18px}
+.mini{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;margin-left:-6px}
+.add{display:flex;gap:10px;align-items:end;flex-wrap:wrap;border:1px dashed var(--line);border-radius:14px;padding:16px;margin-top:24px}
+.add label{display:grid;gap:4px;font-size:13px;color:var(--soft);flex:1 1 140px}
+</style>
+<main id="vCurso" class="wrap page"></main>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(560px,calc(100% - 24px))}
+dialog::backdrop{background:rgba(30,15,20,.45)}
+dialog form{padding:26px;display:grid;gap:14px}
+dialog h2{font-size:26px}
+dialog label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fim{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#30272B;color:#F6F2EF;border-radius:12px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:9;font-size:15px}
+.toast button{color:var(--gold);font-weight:500;padding:0 10px}
+</style>
+<dialog id="dlgC"><form id="formC" method="dialog">
+  <h2 id="cT">Novo curso</h2>
+  <label>Nome do curso ou conteúdo<input id="cNome" required placeholder="Ex.: Hipertrofia"></label>
+  <div class="duas">
+    <label>Departamento<input id="cDep" list="listaDeps" required placeholder="Nutrição & Medicina"></label>
+    <label>Disciplina<select id="cDisc"></select></label>
+  </div>
+  <label>Fonte / professor (opcional)<input id="cFonte" placeholder="Ex.: Curso em Vídeo · Guanabara"></label>
+  <label>Link (opcional)<input id="cLink" type="url" placeholder="https://…"></label>
+  <div class="duas" id="cQtd">
+    <label>Quantas aulas<input id="cAulas" type="number" min="0" max="300" value="10"></label>
+    <label>Exercícios por aula<input id="cEx" type="number" min="0" max="50" value="0"></label>
+  </div>
+  <div class="fim"><button type="button" class="lk" data-fechar>Cancelar</button><button class="btn" id="cOk">Criar</button></div>
+</form></dialog>
+
+<dialog id="dlgD"><form id="formD" method="dialog">
+  <h2 id="dT">Nova disciplina</h2>
+  <div class="duas">
+    <label>Nome da disciplina<input id="dNome" required placeholder="Ex.: Avaliação Nutricional"></label>
+    <label>Departamento<input id="dDep" list="listaDeps" required placeholder="Nutrição & Medicina"></label>
+  </div>
+  <label>Ementa / objetivo<textarea id="dEm" rows="5" placeholder="Do que trata a disciplina e o que você quer aprender"></textarea></label>
+  <label>Bibliografia (uma referência por linha)<textarea id="dBib" rows="5" placeholder="Autor. Título. Editora, ano."></textarea></label>
+  <div class="fim"><button type="button" class="lk" data-fechar>Cancelar</button><button class="btn" id="dOk">Criar</button></div>
+</form></dialog>
+<datalist id="listaDeps"></datalist>
+
+<dialog id="conf"><form method="dialog">
+  <h2 id="confT">Apagar?</h2><p id="confTxt" style="margin:0;color:var(--soft)"></p>
+  <div class="fim"><button value="nao" class="lk">Cancelar</button><button value="sim" class="btn danger">Apagar</button></div>
+</form></dialog>
+
+<footer class="wrap rod"><span>UNISEF · seu banco de estudos</span><button class="lk" data-x="baixar">Baixar meus dados (.json)</button></footer>
+<style>.rod{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:14px 40px;font-size:13px;color:var(--soft)}
+.aviso{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--gold);background:var(--card);border-radius:14px;padding:14px 18px;margin-top:24px}
+.emb header.top{position:static}.emb .page{padding-top:28px}</style>
+<div class="toast" id="toast" hidden role="status"><span id="toastTxt"></span><button id="desfazer">Desfazer</button></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script>
+{
+const DEPTOS=["Nutrição & Medicina","Computação","Comunicação","Administração","Introdução Básica","Biologia sintética"];
+const CAPA={"Nutrição & Medicina":"capa-nutricao"};
+const SUBT={"Introdução Básica":"Biologia & Química","Biologia sintética":"Hobby"};
+const PREF={"Nutrição & Medicina":"NUT","Computação":"CMP","Comunicação":"COM","Administração":"ADM","Introdução Básica":"BAS","Biologia sintética":"BIO"};
+const IC={
+ "Nutrição & Medicina":'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',
+ "Computação":'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
+ "Comunicação":'<path d="M4 6h16v10H9l-5 4z"/>',
+ "Administração":'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ "Introdução Básica":'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/>',
+ "Biologia sintética":'<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12M9 7h6M9 17h6"/>',
+ _:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>'};
+const icon=d=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[d]||IC._}</svg>`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const safeUrl=u=>/^https:\/\//i.test(u||"")?u:"";
+const two=n=>String(n).padStart(2,"0");
+const slug=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"x";
+const clone=o=>JSON.parse(JSON.stringify(o));
+const pl=(n,s,p)=>`${n} ${n==1?s:(p||s+"s")}`;
+
+const S={cursos:{},disciplinas:{}};
+const pend=new Set(),timers={},abertos=new Set();
+let db=null,undo=null,filtro=null,edC=null,edD=null,bibEdit=false,emEdit=false;
+
+/* ---------- armazenamento: Firebase (users/{uid}/unisef) com cópia neste aparelho ---------- */
+const LS="unisef-v2";
+const lsLoad=()=>{try{const v=JSON.parse(localStorage.getItem(LS)||"null");if(v){S.cursos=v.cursos||{};S.disciplinas=v.disciplinas||{}}}catch(e){}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const status=t=>{$("save").textContent=t};
+const PFX={cursos:"c_",disciplinas:"d_"},TIPO={cursos:"curso",disciplinas:"disciplina"};
+let col=null,vazioNuvem=false;
+function salvar(col_,o){
+  o.atualizado=Date.now();S[col_][o.id]=o;const k=col_+"/"+o.id;pend.add(k);lsSave();render();
+  clearTimeout(timers[k]);
+  timers[k]=setTimeout(async()=>{
+    if(!col){pend.delete(k);status("salvo neste aparelho");return}
+    status("salvando…");
+    try{await col.doc(PFX[col_]+o.id).set({...clone(o),tipo:TIPO[col_]});status("tudo salvo")}catch(e){status("não salvou — tente de novo")}finally{pend.delete(k)}
+  },500);
+}
+async function apagar(col_,id){
+  delete S[col_][id];lsSave();render();
+  if(col){try{await col.doc(PFX[col_]+id).delete();status("tudo salvo")}catch(e){status("não apagou")}}
+}
+
+/* ---------- consultas ---------- */
+const cursos=()=>Object.values(S.cursos).sort((a,b)=>(b.atualizado||0)-(a.atualizado||0));
+const discs=()=>Object.values(S.disciplinas).sort((a,b)=>(a.ordem??0)-(b.ordem??0)||a.nome.localeCompare(b.nome));
+const deptos=()=>[...new Set([...DEPTOS,...discs().map(d=>d.depto),...cursos().map(c=>c.area)].filter(Boolean))];
+const discDe=c=>S.disciplinas[c.discId]||discs().find(d=>d.depto===c.area&&d.nome===c.disciplina)||null;
+const cursosDaDisc=d=>cursos().filter(c=>discDe(c)?.id===d.id);
+const deptoPorSlug=s=>deptos().find(d=>slug(d)===s);
+const codigo=d=>{const ds=discs().filter(x=>x.depto===d.depto);return (PREF[d.depto]||d.depto.slice(0,3).toUpperCase())+" "+(101+ds.indexOf(d))};
+const anterior=d=>{const m=d.nome.match(/^(.*)\s(II|III|IV|V)$/);if(!m)return null;const r={II:"I",III:"II",IV:"III",V:"IV"}[m[2]];return discs().find(x=>x.depto===d.depto&&x.nome===m[1]+" "+r)||null};
+const bibs=d=>(d.bibliografia||[]).map(b=>typeof b==="string"?{t:b,s:""}:{t:b.t||"",s:b.s||""});
+function fmtRef(t){
+  const p=t.split(/\.\s+/);if(p.length<2)return esc(t);
+  const au=p.shift(),ti=p.shift(),rest=p.join(". ");
+  return `<span class="au">${esc(au)}.</span> <em>${esc(ti)}.</em> ${esc(rest)}`;
+}
+function prog(c){
+  const a=c.aulas||[];let fa=0,te=0,fe=0;
+  a.forEach(x=>{if(x.feita)fa++;(x.exercicios||[]).forEach(e=>{te++;if(e.feito)fe++})});
+  const tot=a.length+te;return {ta:a.length,fa,te,fe,tot,feito:fa+fe,pct:tot?Math.round((fa+fe)/tot*100):0};
+}
+function soma(cs){let t=0,f=0;cs.forEach(c=>{const p=prog(c);t+=p.tot;f+=p.feito});return {t,pct:t?Math.round(f/t*100):0}}
+function ring(p,size=124){
+  const r=size/2-6,C=2*Math.PI*r,h=size/2;
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${p}% concluído"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="var(--track)" stroke-width="6"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="#D6BC86" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 ${h} ${h})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">${p}%</text></svg>`;
+}
+const line=p=>`<div class="line"><i style="width:${p}%"></i></div>`;
+function continuar(){
+  const L=cursos(),at=L.find(c=>{const p=prog(c);return p.ta&&p.pct<100});
+  if(!at)return "";
+  const p=prog(at),px=at.aulas.findIndex(a=>!a.feita);
+  return `<a class="cont" href="#curso-${esc(at.id)}"><span class="k" style="flex:none">Continuar</span><span><b>${esc(at.nome)}</b><span class="mut"> · Aula ${two(px+1)} — ${esc(at.aulas[px].titulo)}</span></span><span class="seta">${p.pct}% →</span></a>`;
+}
+const cursoRow=c=>{const p=prog(c),d=discDe(c);return `<li><a class="rw" href="#curso-${esc(c.id)}"><div class="tx"><div class="k">${esc(c.area)}${d?" · "+esc(d.nome):" · curso livre"}</div><h3>${esc(c.nome)}</h3>${c.fonte?`<div class="mut" style="font-size:14px">${esc(c.fonte)}</div>`:""}</div><div class="pg">${p.ta?`${p.fa}/${p.ta} aulas${p.te?` · ${p.fe}/${p.te} exerc.`:""} · ${p.pct}%`:"sem aulas ainda"}${p.ta?line(p.pct):""}</div></a></li>`};
+
+/* ---------- telas ---------- */
+function vDeptos(){
+  $("contD").innerHTML=(vazioNuvem&&!Object.keys(S.disciplinas).length?`<div class="aviso"><span><b style="font-weight:500">Sua UNISEF na nuvem ainda está vazia.</b><br><span class="mut">Traga as disciplinas e cursos que você montou na versão do Claude.</span></span><button class="btn" data-x="trazer">Trazer meus dados</button></div>`:"")+continuar();
+  $("deptos").innerHTML=deptos().map(d=>{
+    const ds=discs().filter(x=>x.depto===d),cs=cursos().filter(c=>c.area===d),s=soma(cs),vz=!ds.length&&!cs.length;
+    return `<a class="dep${vz?" vz":""}${CAPA[d]?" cap":""}" href="#depto-${slug(d)}">${CAPA[d]?`<img class="dcap" src="${CAPA[d]}-p.jpg" alt="" loading="lazy">`:""}<span class="em">${icon(d)}</span><h3>${esc(d)}</h3><span class="s">${esc(SUBT[d]||"")}</span><span class="nn">${vz?"Ainda vazio":`${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}`}</span>${s.t?line(s.pct):""}</a>`;
+  }).join("");
+}
+function vDepto(d){
+  const ds=discs().filter(x=>x.depto===d),cs=cursos().filter(c=>c.area===d),livres=cs.filter(c=>!discDe(c)),s=soma(cs);
+  $("vDepto").innerHTML=`<div class="crumb"><a href="#inicio">Departamentos</a></div>
+  ${CAPA[d]?`<div class="hcap"><img src="${CAPA[d]}.jpg" alt="Mesa com salmão, frutas vermelhas, folhas e aveia diante de um campus com pista de corrida"><div><span class="em">${icon(d)}</span><h1 class="ttl">${esc(d)}</h1></div></div>`:`<div style="display:flex;align-items:center;gap:14px;margin-top:10px"><span class="dep" style="padding:0;border:0;background:none"><span class="em" style="margin:0">${icon(d)}</span></span><h1 class="ttl" style="margin:0">${esc(d)}</h1></div>`}
+  <div class="meta" style="margin-top:8px">${SUBT[d]?esc(SUBT[d])+" · ":""}${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}${s.t?` · ${s.pct}% concluído`:""}</div>
+  <div class="acts"><button class="lk" data-novo="disc">+ Nova disciplina</button><button class="lk" data-novo="curso">+ Curso livre</button></div>
+  <div class="sh"><h2>Grade de disciplinas</h2><span class="resumo">${pl(ds.length,"disciplina")}</span></div>
+  ${ds.length?`<ol class="grade">${ds.map(x=>{const xc=cursosDaDisc(x),xs=soma(xc),an=anterior(x),B=bibs(x),lidos=B.filter(b=>b.s==="lido").length;
+    return `<li class="gr"><span class="cod">${esc(codigo(x))}</span><div><a class="nm" href="#disc-${esc(x.id)}"><h3>${esc(x.nome)}</h3></a>${an?`<span class="seq">segue de ${esc(an.nome)}</span>`:""}<p>${esc(x.ementa||"Sem ementa ainda.")}</p>${xc.length?`<div class="cs">${xc.map(c=>`<a href="#curso-${esc(c.id)}">${esc(c.nome)}<b>${prog(c).pct}%</b></a>`).join("")}</div>`:""}</div><div class="lado">${pl(B.length,"referência")}${B.length?` · ${lidos} lida${lidos==1?"":"s"}`:""}<br>${pl(xc.length,"curso")}${xs.t?line(xs.pct):""}</div></li>`}).join("")}</ol>`:`<div class="vazio">Nenhuma disciplina aqui ainda. Use “+ Nova disciplina”.</div>`}
+  ${livres.length?`<div class="sh"><h2>Cursos livres</h2><span class="resumo">fora de uma disciplina</span></div><ul class="rows">${livres.map(cursoRow).join("")}</ul>`:""}`;
+}
+function vDisc(x){
+  const xc=cursosDaDisc(x),B=bibs(x),an=anterior(x),cnt=s=>B.filter(b=>b.s===s).length;
+  $("vDisc").innerHTML=`<div class="crumb"><a href="#inicio">Departamentos</a> › <a href="#depto-${slug(x.depto)}">${esc(x.depto)}</a></div>
+  <div class="k" style="margin-top:14px">${esc(codigo(x))}${an?` · segue de ${esc(an.nome)}`:""}</div>
+  <h1 class="ttl">${esc(x.nome)}</h1>
+  <div class="meta">${pl(xc.length,"curso")} · ${pl(B.length,"referência")}</div>
+  <div class="acts"><button class="lk" data-act="editD">Editar disciplina</button><button class="lk" data-act="delD">Apagar</button></div>
+  <div class="cols">
+    <section><div class="sh"><h2>Ementa e objetivo</h2><button class="lk" data-act="em">${emEdit?"Concluir":"Editar"}</button></div>
+      ${emEdit?`<textarea id="emTxt" rows="9" style="margin-top:14px">${esc(x.ementa||"")}</textarea>`:`<p class="ementa">${esc(x.ementa||"Ainda sem ementa.")}</p>`}</section>
+    <section><div class="sh"><h2>Bibliografia básica</h2><button class="lk" data-act="bib">${bibEdit?"Concluir":"Editar"}</button></div>
+      ${B.length&&!bibEdit?`<div class="resumo" style="margin-top:8px">${cnt("tenho")} tenho · ${cnt("lendo")} lendo · ${cnt("lido")} lido${cnt("lido")==1?"":"s"} · toque na etiqueta para mudar</div>`:""}
+      ${B.length?`<ol class="bib">${B.map((b,i)=>`<li><span class="i">${i+1}</span>${bibEdit?`<input data-bib="${i}" value="${esc(b.t)}" aria-label="Referência ${i+1}"><button class="rm" data-act="rmBib" data-i="${i}" aria-label="Remover referência">×</button>`:`<span>${fmtRef(b.t)}</span><button class="st ${esc(b.s)}" data-act="st" data-i="${i}">${b.s||"marcar"}</button>`}</li>`).join("")}</ol>`:`<p class="vazio">Nenhuma referência ainda.</p>`}
+      ${bibEdit?`<div class="bibadd"><input id="novaRef" placeholder="Autor. Título. Editora, ano."><button class="btn" data-act="addBib">Adicionar</button></div>`:""}
+    </section>
+  </div>
+  <div class="sh"><h2>Cursos e conteúdos</h2><button class="lk" data-novo="curso">+ Novo conteúdo</button></div>
+  ${xc.length?`<ul class="rows">${xc.map(cursoRow).join("")}</ul>`:`<div class="vazio">Nenhum conteúdo nesta disciplina ainda.</div>`}`;
+}
+function vCursos(){
+  $("contC").innerHTML=continuar();
+  $("chips").innerHTML=[null,...deptos().filter(d=>cursos().some(c=>c.area===d))].map(d=>`<button data-f="${esc(d??"")}" aria-pressed="${filtro===d}">${esc(d??"Todos")}</button>`).join("");
+  const q=$("busca").value.trim().toLowerCase();
+  const vis=cursos().filter(c=>(!filtro||c.area===filtro)&&(!q||[c.nome,discDe(c)?.nome,c.fonte].join(" ").toLowerCase().includes(q)));
+  $("grid").innerHTML=vis.length?vis.map(cursoRow).join(""):`<li class="vazio">Nenhum curso aqui ainda.</li>`;
+}
+function vCurso(c){
+  const p=prog(c),link=safeUrl(c.link),d=discDe(c);
+  const A=c.aulas||[],px=A.findIndex(a=>!a.feita),ck=`<span><svg width="12" height="12" viewBox="0 0 14 14"><path d="M2 7l3 3 7-7" stroke="#fff" stroke-width="2.2" fill="none"/></svg></span>`;
+  let h=`<div class="crumb"><a href="#depto-${slug(c.area)}">${esc(c.area)}</a>${d?` › <a href="#disc-${esc(d.id)}">${esc(d.nome)}</a>`:""}</div>
+  <div class="chead"><div class="info"><h1 class="ttl" style="margin-top:12px">${esc(c.nome)}</h1><div class="meta">${c.fonte?esc(c.fonte):d?"":"Curso livre"}${link?`${c.fonte?" · ":""}<a href="${esc(link)}" target="_blank" rel="noopener" style="color:var(--goldk)">abrir curso ↗</a>`:""}</div>
+  <div class="dupla"><div>Aulas ${p.fa}/${p.ta}${line(p.ta?p.fa/p.ta*100:0)}</div><div>Exercícios ${p.fe}/${p.te}${line(p.te?p.fe/p.te*100:0)}</div></div>
+  <div class="acts"><button class="lk" data-act="editC">Editar curso</button><button class="lk" data-act="delC">Apagar</button></div></div>${ring(p.pct)}</div>`;
+  if(px>=0)h+=`<div class="prox"><span><span class="k">Próxima aula</span><br>${two(px+1)} — ${esc(A[px].titulo)}</span><button class="btn" data-act="toggle" data-i="${px}">Marcar como feita</button></div>`;
+  else if(A.length)h+=`<div class="prox"><span><span class="k">Concluído</span><br>Você terminou este curso.</span></div>`;
+  else h+=`<div style="height:24px"></div>`;
+  h+=A.map((a,i)=>{const E=a.exercicios||[],fe=E.filter(e=>e.feito).length,ab=abertos.has(a.id),al=safeUrl(a.link);
+    return `<div class="aula${a.feita?" feita":""}" data-i="${i}"><div class="linha"><button class="chk" data-act="toggle" aria-label="Marcar aula ${i+1}" aria-pressed="${!!a.feita}">${ck}</button><span class="n">${two(i+1)}</span><input class="tit" data-f="titulo" value="${esc(a.titulo)}" aria-label="Título da aula ${i+1}"><button class="pill${ab?" on":""}" data-act="abrir" aria-expanded="${ab}">${E.length?`${fe}/${E.length} exerc.`:"detalhes"}</button></div>${ab?`<div class="det">
+      ${E.map((e,j)=>`<div class="ex${e.feito?" ok":""}" data-j="${j}"><button class="chk" data-act="ex" aria-label="Marcar exercício" aria-pressed="${!!e.feito}">${ck}</button><input class="tit" data-f="ex" value="${esc(e.titulo)}" aria-label="Exercício ${j+1}"><button class="x" data-act="delex" aria-label="Remover exercício">×</button></div>`).join("")}
+      <div class="mini"><button class="lk" data-act="addex">+ exercício</button>${al?`<a class="lk" href="${esc(al)}" target="_blank" rel="noopener">abrir aula ↗</a>`:""}<button class="lk" data-act="delaula" style="color:var(--soft)">remover aula</button></div>
+      <input data-f="link" type="url" value="${esc(a.link||"")}" placeholder="Link da aula (https://…)" aria-label="Link da aula">
+      <textarea data-f="nota" rows="2" placeholder="Anotações da aula" aria-label="Anotações">${esc(a.nota||"")}</textarea></div>`:""}</div>`}).join("");
+  h+=`<div class="add">${A.length?"":`<p style="margin:0 0 4px;flex-basis:100%"><b style="font-weight:500">Quantas aulas tem esse curso?</b> <span class="mut">Gere a lista e depois renomeie cada aula.</span></p>`}<label>Adicionar aulas<input id="qA" type="number" min="1" max="300" value="${A.length?1:10}"></label><label>Exercícios por aula<input id="qE" type="number" min="0" max="50" value="0"></label><button class="btn" data-act="gerar">Adicionar</button></div>`;
+  $("vCurso").innerHTML=h;
+}
+
+const rota=()=>{const h=location.hash.slice(1);let m;
+  if(m=h.match(/^curso-([a-z0-9]+)$/i))return S.cursos[m[1]]?{v:"Curso",o:S.cursos[m[1]]}:{v:"Deptos"};
+  if(m=h.match(/^disc-([a-z0-9]+)$/i))return S.disciplinas[m[1]]?{v:"Disc",o:S.disciplinas[m[1]]}:{v:"Deptos"};
+  if(m=h.match(/^depto-([a-z0-9-]+)$/i)){const d=deptoPorSlug(m[1]);return d?{v:"Depto",o:d}:{v:"Deptos"}}
+  if(h==="cursos")return {v:"Cursos"};return {v:"Deptos"}};
+const editando=()=>{const f=document.activeElement;return !!(f&&f.closest&&f.closest("main")&&(f.dataset.f||f.dataset.bib!==undefined||f.id==="emTxt"||f.id==="novaRef"))};
+function render(){
+  if(editando())return;
+  const r=rota();
+  ["Deptos","Depto","Disc","Cursos","Curso"].forEach(n=>$("v"+n).hidden=n!==r.v);
+  const emC=r.v==="Cursos"||r.v==="Curso";
+  $("tD").setAttribute("aria-current",emC?"false":"page");$("tC").setAttribute("aria-current",emC?"page":"false");
+  $("listaDeps").innerHTML=deptos().map(d=>`<option value="${esc(d)}">`).join("");
+  ({Deptos:vDeptos,Depto:()=>vDepto(r.o),Disc:()=>vDisc(r.o),Cursos:vCursos,Curso:()=>vCurso(r.o)})[r.v]();
+}
+
+/* ---------- ações ---------- */
+function toast(t,fn){undo=fn;$("desfazer").hidden=!fn;if(EMB){const v=visivel();$("toast").style.top=(v.top+v.h-80)+"px";$("toast").style.bottom="auto"}$("toastTxt").textContent=t;$("toast").hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{$("toast").hidden=true;undo=null},6000)}
+$("desfazer").onclick=()=>{if(undo)undo();undo=null;$("toast").hidden=true};
+function confirmar(t,txt,fn){$("confT").textContent=t;$("confTxt").textContent=txt;$("conf").returnValue="";$("conf").showModal();$("conf").onclose=()=>{if($("conf").returnValue==="sim")fn()}}
+const novasAulas=(ini,n,ex)=>Array.from({length:n},(_,k)=>({id:uid(),titulo:`Aula ${two(ini+k+1)}`,feita:false,exercicios:Array.from({length:ex},(_,j)=>({id:uid(),titulo:`Exercício ${j+1}`,feito:false}))}));
+document.querySelectorAll("[data-fechar]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+
+/* formulário de curso */
+function opcoesDisc(dep,sel){$("cDisc").innerHTML=`<option value="">Nenhuma (curso livre)</option>`+discs().filter(d=>d.depto===dep).map(d=>`<option value="${esc(d.id)}"${d.id===sel?" selected":""}>${esc(d.nome)}</option>`).join("")}
+$("cDep").oninput=()=>opcoesDisc($("cDep").value.trim(),"");
+function formCurso(c){
+  const r=rota();edC=c?c.id:null;
+  const dep=c?.area||(r.v==="Depto"?r.o:r.v==="Disc"?r.o.depto:filtro)||"";
+  const dsel=c?discDe(c)?.id:(r.v==="Disc"?r.o.id:"");
+  $("cT").textContent=c?"Editar curso":"Novo curso";$("cOk").textContent=c?"Salvar":"Criar";
+  $("cNome").value=c?.nome||"";$("cDep").value=dep;opcoesDisc(dep,dsel);$("cFonte").value=c?.fonte||"";$("cLink").value=c?.link||"";
+  $("cQtd").hidden=!!c;$("cAulas").value=10;$("cEx").value=0;$("dlgC").showModal();$("cNome").focus();
+}
+$("formC").onsubmit=e=>{e.preventDefault();
+  const d=S.disciplinas[$("cDisc").value];
+  const b={nome:$("cNome").value.trim(),area:$("cDep").value.trim(),discId:d?d.id:"",disciplina:d?d.nome:"",fonte:$("cFonte").value.trim(),link:$("cLink").value.trim()};
+  if(!b.nome||!b.area)return;
+  if(edC)salvar("cursos",{...clone(S.cursos[edC]),...b});
+  else{const id=uid(),n=Math.max(0,Math.min(300,+$("cAulas").value||0)),ex=Math.max(0,Math.min(50,+$("cEx").value||0));salvar("cursos",{id,...b,criado:Date.now(),aulas:novasAulas(0,n,ex)});location.hash="#curso-"+id}
+  $("dlgC").close();
+};
+/* formulário de disciplina */
+function formDisc(x){
+  const r=rota();edD=x?x.id:null;
+  $("dT").textContent=x?"Editar disciplina":"Nova disciplina";$("dOk").textContent=x?"Salvar":"Criar";
+  $("dNome").value=x?.nome||"";$("dDep").value=x?.depto||(r.v==="Depto"?r.o:"");$("dEm").value=x?.ementa||"";$("dBib").value=x?bibs(x).map(b=>b.t).join("\n"):"";
+  $("dlgD").showModal();$("dNome").focus();
+}
+$("formD").onsubmit=e=>{e.preventDefault();
+  const old=edD?S.disciplinas[edD]:null,prev=old?bibs(old):[];
+  const B=$("dBib").value.split("\n").map(s=>s.trim()).filter(Boolean).map(t=>({t,s:prev.find(p=>p.t===t)?.s||""}));
+  const b={nome:$("dNome").value.trim(),depto:$("dDep").value.trim(),ementa:$("dEm").value.trim(),bibliografia:B};
+  if(!b.nome||!b.depto)return;
+  if(old){salvar("disciplinas",{...clone(old),...b});
+    cursosDaDisc(old).forEach(c=>{if(c.area!==b.depto||c.disciplina!==b.nome)salvar("cursos",{...clone(c),area:b.depto,discId:old.id,disciplina:b.nome})})}
+  else{const id=uid();salvar("disciplinas",{id,...b,ordem:Date.now(),criado:Date.now()});location.hash="#disc-"+id}
+  $("dlgD").close();
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-novo]");if(!b)return;b.dataset.novo==="curso"?formCurso(null):formDisc(null)});
+
+/* disciplina */
+const ORD=["","tenho","lendo","lido"];
+const bibDoForm=x=>{const prev=bibs(x);return [...document.querySelectorAll("[data-bib]")].map(i=>({t:i.value.trim(),s:prev[+i.dataset.bib]?.s||""})).filter(b=>b.t)};
+$("vDisc").addEventListener("click",e=>{const b=e.target.closest("[data-act]"),r=rota();if(!b||r.v!=="Disc")return;const x=clone(r.o),a=b.dataset.act;
+  if(a==="editD")formDisc(r.o);
+  else if(a==="delD"){const n=cursosDaDisc(r.o).length;confirmar("Apagar disciplina?",`“${x.nome}”, com ementa e bibliografia.${n?` Os ${n} curso(s) dela continuam salvos, como cursos livres.`:""}`,()=>{location.hash="#depto-"+slug(x.depto);apagar("disciplinas",x.id);toast("Disciplina apagada",()=>salvar("disciplinas",x))})}
+  else if(a==="em"){if(emEdit){x.ementa=$("emTxt").value.trim();emEdit=false;salvar("disciplinas",x)}else{emEdit=true;vDisc(r.o);$("emTxt").focus()}}
+  else if(a==="bib"){if(bibEdit){x.bibliografia=bibDoForm(r.o);const nr=$("novaRef")?.value.trim();if(nr)x.bibliografia.push({t:nr,s:""});bibEdit=false;salvar("disciplinas",x)}else{bibEdit=true;vDisc(r.o)}}
+  else if(a==="addBib"){const v=$("novaRef").value.trim();if(!v)return;x.bibliografia=bibDoForm(r.o);x.bibliografia.push({t:v,s:""});document.activeElement.blur();salvar("disciplinas",x);setTimeout(()=>$("novaRef")?.focus(),30)}
+  else if(a==="rmBib"){x.bibliografia=bibDoForm(r.o);x.bibliografia.splice(+b.dataset.i,1);salvar("disciplinas",x);toast("Referência removida",()=>salvar("disciplinas",clone(r.o)))}
+  else if(a==="st"){const B=bibs(x),i=+b.dataset.i;B[i].s=ORD[(ORD.indexOf(B[i].s)+1)%ORD.length];x.bibliografia=B;salvar("disciplinas",x)}
+});
+$("vDisc").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="novaRef"){e.preventDefault();$("vDisc").querySelector('[data-act="addBib"]').click()}});
+
+/* lista de cursos */
+$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;filtro=b.dataset.f||null;vCursos()};
+$("busca").oninput=vCursos;
+
+/* curso */
+$("vCurso").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"),r=rota();if(!b||r.v!=="Curso")return;
+  const c0=r.o,c=clone(c0),act=b.dataset.act,el=b.closest(".aula"),i=el?+el.dataset.i:+b.dataset.i,a=c.aulas?.[i];
+  if(act==="editC")formCurso(c0);
+  else if(act==="delC")confirmar("Apagar curso?",`“${c.nome}” e todo o progresso dele.`,()=>{const d=discDe(c0);location.hash=d?"#disc-"+d.id:"#depto-"+slug(c.area);apagar("cursos",c.id);toast("Curso apagado",()=>salvar("cursos",c))});
+  else if(act==="toggle"){a.feita=!a.feita;salvar("cursos",c)}
+  else if(act==="abrir"){abertos.has(a.id)?abertos.delete(a.id):abertos.add(a.id);vCurso(c0)}
+  else if(act==="ex"){const j=+b.closest(".ex").dataset.j;a.exercicios[j].feito=!a.exercicios[j].feito;salvar("cursos",c)}
+  else if(act==="addex"){(a.exercicios=a.exercicios||[]).push({id:uid(),titulo:`Exercício ${a.exercicios.length+1}`,feito:false});salvar("cursos",c)}
+  else if(act==="delex"){a.exercicios.splice(+b.closest(".ex").dataset.j,1);salvar("cursos",c);toast("Exercício removido",()=>salvar("cursos",c0))}
+  else if(act==="delaula"){c.aulas.splice(i,1);salvar("cursos",c);toast("Aula removida",()=>salvar("cursos",c0))}
+  else if(act==="gerar"){const n=Math.max(1,Math.min(300,+$("qA").value||1)),ex=Math.max(0,Math.min(50,+$("qE").value||0));c.aulas=[...(c.aulas||[]),...novasAulas((c.aulas||[]).length,n,ex)];salvar("cursos",c)}
+});
+$("vCurso").addEventListener("change",e=>{
+  const f=e.target.dataset.f,r=rota();if(!f||r.v!=="Curso")return;
+  const c=clone(r.o),i=+e.target.closest(".aula").dataset.i,a=c.aulas[i];
+  if(f==="ex")a.exercicios[+e.target.closest(".ex").dataset.j].titulo=e.target.value.trim()||"Exercício";
+  else if(f==="titulo")a.titulo=e.target.value.trim()||`Aula ${two(i+1)}`;
+  else a[f]=e.target.value;
+  salvar("cursos",c);
+});
+$("vCurso").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("tit"))e.target.blur()});
+document.addEventListener("focusout",()=>setTimeout(()=>{if(!editando())render()},60));
+
+addEventListener("hashchange",()=>{abertos.clear();emEdit=bibEdit=false;render();scrollTo(0,0)});
+
+/* ---------- exportar e importar ---------- */
+function baixar(){
+  const dados={app:"UNISEF",versao:1,exportado:new Date().toLocaleString("pt-BR"),cursos:S.cursos,disciplinas:S.disciplinas};
+  const u=URL.createObjectURL(new Blob([JSON.stringify(dados,null,1)],{type:"application/json"})),a=document.createElement("a");
+  const d=new Date();a.href=u;a.download=`unisef-backup-${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+async function trazer(dados){
+  if(!col){toast("Entre com o Google primeiro",null);return}
+  let n=0;const lote=[];
+  for(const c of ["disciplinas","cursos"])Object.values(dados[c]||{}).forEach(o=>{if(o&&o.id)lote.push([c,o])});
+  for(let k=0;k<lote.length;k+=400){const b=firebase.firestore().batch();lote.slice(k,k+400).forEach(([c,o])=>{b.set(col.doc(PFX[c]+o.id),{...o,tipo:TIPO[c]});n++});await b.commit()}
+  vazioNuvem=false;toast(`${n} itens trazidos`,null);render();
+}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-x]");if(!b)return;
+  if(b.dataset.x==="baixar")baixar();
+  if(b.dataset.x==="trazer"){b.disabled=true;try{const r=await fetch("dados-iniciais.json",{cache:"no-store"});await trazer(await r.json())}catch(err){toast("Não consegui trazer os dados",null);b.disabled=false}}
+  if(b.dataset.x==="login"){const pr=new firebase.auth.GoogleAuthProvider();firebase.auth().signInWithPopup(pr).catch(er=>{if(er&&(er.code==="auth/popup-blocked"||er.code==="auth/operation-not-supported-in-this-environment"))firebase.auth().signInWithRedirect(pr)})}
+});
+
+/* ---------- dentro do Vinco ---------- */
+const EMB=window.top!==window;
+if(EMB)document.documentElement.classList.add("emb");
+/* dentro do Vinco a página inteira cabe no quadro; diálogos e avisos aparecem na parte que você está vendo */
+const visivel=()=>{try{const f=parent.document.querySelector("#unisefFrame"),r=f.getBoundingClientRect();return {top:Math.max(0,-r.top),h:parent.innerHeight}}catch(e){return {top:0,h:innerHeight}}};
+if(EMB){const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const v=visivel();this.style.margin="0 auto";this.style.top=(v.top+Math.max(16,v.h*.08))+"px";this.style.maxHeight=(v.h*.84)+"px";return sm.call(this)}}
+addEventListener("hashchange",()=>{if(EMB){try{const f=parent.document.querySelector("#unisefFrame");parent.scrollTo({top:f.getBoundingClientRect().top+parent.scrollY-60})}catch(e){}}});
+
+/* ---------- início ---------- */
+lsLoad();render();
+(function(){
+  const C=window.FIREBASE_CONFIG;
+  if(!C||!window.firebase){status("salvo neste aparelho");return}
+  if(!firebase.apps.length)firebase.initializeApp(C);
+  const auth=firebase.auth(),fs=firebase.firestore();
+  try{fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
+  let unsub=null;
+  auth.onAuthStateChanged(u=>{
+    if(unsub){unsub();unsub=null}col=null;
+    $("entrar").hidden=!!u||EMB;
+    if(!u){status(EMB?"entre no Vinco para sincronizar":"salvo neste aparelho");render();return}
+    col=fs.collection("users").doc(u.uid).collection("unisef");status("conectando…");
+    unsub=col.onSnapshot(snap=>{
+      if(snap.metadata.fromCache&&!snap.docs.length)return;
+      const n={cursos:{},disciplinas:{}};
+      snap.docs.forEach(d=>{const v=d.data();if(!v||!v.id)return;const c=v.tipo==="curso"?"cursos":v.tipo==="disciplina"?"disciplinas":null;if(!c)return;const o=clone(v);delete o.tipo;n[c][o.id]=o});
+      for(const c of ["cursos","disciplinas"]){pend.forEach(k=>{const [cc,id]=k.split("/");if(cc===c&&S[c][id])n[c][id]=S[c][id]});S[c]=n[c]}
+      vazioNuvem=!snap.metadata.fromCache&&!snap.docs.length;
+      lsSave();status("tudo salvo");render();
+    },()=>status("sincronização pausada · salvo neste aparelho"));
+  });
+})();
+}
+</script>
+</body>
+</html>
