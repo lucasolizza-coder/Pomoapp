@@ -206,9 +206,14 @@ header.top .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;fl
 .visor{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(48,20,30,.35)}
 .visor .tela{position:relative;aspect-ratio:16/9;background:#000}
 /* PDF e documentos: página centralizada numa "mesa" clara, na altura da tela */
-.visor .tela.doc{aspect-ratio:auto;height:var(--alt,min(78vh,900px));background:light-dark(#ebe5e0,#0f0b0d)}
+/* PDF em paisagem (padrão): a janela tem o formato do slide (16:9) + a barrinha do Drive */
+.visor .tela.doc{aspect-ratio:auto;height:auto;background:light-dark(#ebe5e0,#0f0b0d)}
+.visor .tela.doc::before{content:"";display:block;padding-top:calc(56.25% + 56px)}
 .visor iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.visor .tela.doc iframe{left:50%;transform:translateX(-50%);width:min(100%,940px);box-shadow:0 0 0 1px light-dark(#ddd3cc,#2a1f23),0 8px 28px -10px rgba(0,0,0,.25);background:#fff}
+/* PDF em retrato: página centralizada na altura da tela */
+.visor .tela.doc.ret::before{display:none}
+.visor .tela.doc.ret{height:var(--alt,min(78vh,900px))}
+.visor .tela.doc.ret iframe{left:50%;transform:translateX(-50%);width:min(100%,calc(var(--alt,80vh) * .78));box-shadow:0 0 0 1px light-dark(#ddd3cc,#2a1f23),0 8px 28px -10px rgba(0,0,0,.25);background:#fff}
 .visor .barra{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap;padding:6px 8px 6px 16px;background:var(--card);border-bottom:1px solid var(--line);font-size:14px}
 .visor .barra .tit{display:flex;align-items:center;gap:10px;min-width:0}
 .visor .barra .tp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--goldk);border:1px solid var(--gold);border-radius:999px;padding:2px 8px;white-space:nowrap}
@@ -217,9 +222,11 @@ header.top .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;fl
 .visor .ler{font-weight:600;color:var(--acc)}
 /* modo leitura: o visor ocupa a largura e a altura da tela */
 .visor.lendo{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;border-inline:0;box-shadow:none}
-.visor.lendo .tela.doc{height:var(--altL,90vh)}
-.visor.lendo .tela.doc iframe{width:min(100%,1100px)}
-.visor.lendo .tela:not(.doc){aspect-ratio:auto;height:var(--altL,90vh)}
+.visor.lendo{background:light-dark(#ebe5e0,#0f0b0d)}
+.visor.lendo .tela.doc:not(.ret),.visor.lendo .tela:not(.doc){width:min(100%,calc((var(--altL,90vh) - 56px) * 16 / 9));margin:0 auto;aspect-ratio:auto}
+.visor.lendo .tela:not(.doc)::before{content:"";display:block;padding-top:56.25%}
+.visor.lendo .tela.doc.ret{height:var(--altL,90vh)}
+.visor.lendo .tela.doc.ret iframe{width:min(100%,calc(var(--altL,90vh) * .78))}
 @media(max-width:600px){.visor .tela.doc iframe,.visor.lendo .tela.doc iframe{width:100%;box-shadow:none}.visor .barra .acs .lk{padding:0 6px}}
 .vazioS{border:1.5px dashed var(--line);border-radius:16px;padding:clamp(20px,4vw,40px);display:grid;gap:12px;justify-items:start;background:var(--card)}
 .vazioS h3{font-size:24px}
@@ -478,6 +485,7 @@ function vAula(c,i){
   const mats=[];if(slidesDe(a))mats.push({id:"slides",k:"slides",titulo:"PDF da aula",link:slidesDe(a)});if(safeUrl(a.video||""))mats.push({id:"video",k:"video",titulo:"Vídeo da aula",link:safeUrl(a.video)});
   (a.apostilas||[]).forEach(x=>x.link&&mats.push({...x,k:"apostilas"}));(a.exercicios||[]).forEach(x=>x.link&&mats.push({...x,k:"exercicios"}));
   const atual=mats.find(x=>x.id===verMat)||mats[0];
+  const ori=atual?(atual.k==="slides"?(a.orientS||"paisagem"):atual.k==="video"?"paisagem":(atual.orient||"retrato")):"paisagem";
   let h=`<div class="crumb"><a href="#depto-${slug(c.area)}">${esc(c.area)}</a>${d?` › <a href="#disc-${esc(d.id)}">${esc(d.nome)}</a>`:""} › <a href="#curso-${esc(c.id)}">${esc(c.nome)}</a></div>
   <div class="ahd"><div><span class="k">Aula ${two(i+1)} de ${two(A.length)}</span><h1 class="ttl"><input class="ttlin" data-f="titulo" value="${esc(a.titulo)}" aria-label="Título da aula (toque para renomear)"></h1></div>
   <div class="anav"><a href="${ant?`#aula-${esc(c.id)}-${esc(ant.id)}`:"#"}" aria-disabled="${!ant}">← Anterior</a><button class="btn${a.feita?" ok":""}" data-act="feita" aria-pressed="${!!a.feita}">${a.feita?"✓ Aula feita":"Marcar como feita"}</button><a href="${prox?`#aula-${esc(c.id)}-${esc(prox.id)}`:"#"}" aria-disabled="${!prox}">Próxima →</a></div></div>`;
@@ -485,7 +493,7 @@ function vAula(c,i){
   if(mats.length>1)h+=`<div class="mtabs">${mats.map(x=>`<button class="mtab" data-act="ver" data-id="${esc(x.id)}" aria-pressed="${x===atual}"><span class="tp">${tpNome[x.k]}</span>${x.k==="slides"||x.k==="video"?"":esc(x.titulo)}</button>`).join("")}</div>`;
   else h+=`<div style="height:28px"></div>`;
   if(atual){const e=embed(atual.link);
-    h+=`<div class="visor${lendo&&e&&e.src?" lendo":""}" id="visor"><div class="barra"><span class="tit"><span class="tp">${esc(e?e.tipo:"")}</span><b>${esc(atual.titulo)}</b></span><span class="acs">${e&&e.src?`<button class="lk ler" data-act="ler">${lendo?"Sair da leitura":"Modo leitura"}</button>`:""}<a class="lk" href="${esc(atual.link)}" target="_blank" rel="noopener">abrir ↗</a>${atual.k==="slides"||atual.k==="video"?`<button class="lk" data-act="trocaS" data-s="${atual.k}">trocar</button><button class="lk" data-act="tiraS" data-s="${atual.k}" style="color:var(--soft)">remover</button>`:""}</span></div>${e&&e.src?`<div class="tela${e.slide?"":" doc"}"><iframe src="${esc(e.src)}" title="${esc(atual.titulo)}" allow="fullscreen; autoplay; encrypted-media" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:`<div class="linkcard"><span>Este link não abre aqui dentro.</span><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(atual.link)}" target="_blank" rel="noopener">Abrir ${esc(tpNome[atual.k].toLowerCase())} ↗</a></div>`}
+    h+=`<div class="visor${lendo&&e&&e.src?" lendo":""}" id="visor"><div class="barra"><span class="tit"><span class="tp">${esc(e?e.tipo:"")}</span><b>${esc(atual.titulo)}</b></span><span class="acs">${e&&e.src&&!e.slide?`<button class="lk" data-act="orient" data-k="${esc(atual.k)}" data-id="${esc(atual.id)}" title="Trocar o formato da janela">formato: ${ori==="retrato"?"retrato":"paisagem"}</button>`:""}${e&&e.src?`<button class="lk ler" data-act="ler">${lendo?"Sair da leitura":"Modo leitura"}</button>`:""}<a class="lk" href="${esc(atual.link)}" target="_blank" rel="noopener">abrir ↗</a>${atual.k==="slides"||atual.k==="video"?`<button class="lk" data-act="trocaS" data-s="${atual.k}">trocar</button><button class="lk" data-act="tiraS" data-s="${atual.k}" style="color:var(--soft)">remover</button>`:""}</span></div>${e&&e.src?`<div class="tela${e.slide?"":" doc"}${!e.slide&&ori==="retrato"?" ret":""}"><iframe src="${esc(e.src)}" title="${esc(atual.titulo)}" allow="fullscreen; autoplay; encrypted-media" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:`<div class="linkcard"><span>Este link não abre aqui dentro.</span><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(atual.link)}" target="_blank" rel="noopener">Abrir ${esc(tpNome[atual.k].toLowerCase())} ↗</a></div>`}
 </div>`}
   /* a aula em si: PDF e/ou vídeo do YouTube */
   const temP=!!slidesDe(a),temV=!!safeUrl(a.video||""),
@@ -514,6 +522,7 @@ $("vAula").addEventListener("click",e=>{
   if(act==="feita"){a.feita=!a.feita;salvar("cursos",c)}
   else if(act==="delA"){c.aulas.splice(r.i,1);location.hash="#curso-"+c.id;salvar("cursos",c);toast("Aula apagada",()=>salvar("cursos",c0))}
   else if(act==="ver"){verMat=b.dataset.id;vAula(c0,r.i)}
+  else if(act==="orient"){const kk=b.dataset.k;if(kk==="slides")a.orientS=(a.orientS||"paisagem")==="paisagem"?"retrato":"paisagem";else{const x=(a[kk]||[]).find(y=>y.id===b.dataset.id);if(x)x.orient=(x.orient||"retrato")==="retrato"?"paisagem":"retrato"}salvar("cursos",c)}
   else if(act==="ler"){lendo=!lendo;vAula(c0,r.i);if(lendo)rolarAte($("visor"))}
   else if(act==="trocaS"){novoMat=b.dataset.s;vAula(c0,r.i);$("slUrl_"+novoMat)?.focus()}
   else if(act==="cancS"){novoMat=null;vAula(c0,r.i)}
