@@ -185,6 +185,51 @@ header.top .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;fl
 <main id="vCurso" class="wrap page"></main>
 
 <style>
+.ahd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-top:12px}
+.ahd .ttl{margin:2px 0 0}.ahd>div:first-child{flex:1 1 320px}
+.ttlin{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:10px;padding:0 6px;margin-left:-7px;width:100%}.ttlin:hover{border-color:var(--line)}.ttlin:focus{background:var(--card)}
+.anav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.anav a,.anav button.sec{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-size:14px;color:var(--ink);background:var(--card)}
+.anav a[aria-disabled=true]{opacity:.35;pointer-events:none}
+.btn.ok{background:var(--acc2)}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin:28px 0 10px}
+.mtab{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;color:var(--soft)}
+.mtab[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:light-dark(#f4e9ec,#2c1f24);font-weight:500}
+.mtab .tp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--goldk)}
+.visor{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:light-dark(#efe8e3,#120d0f)}
+.visor .tela{position:relative;aspect-ratio:16/9;background:#000}
+.visor .tela.doc{aspect-ratio:auto;height:min(78vh,900px);background:#fff}
+.visor iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.visor .barra{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px 6px 16px;background:var(--card);border-top:1px solid var(--line);font-size:14px}
+.visor .barra b{font-weight:500}
+.vazioS{border:1.5px dashed var(--line);border-radius:16px;padding:clamp(20px,4vw,40px);display:grid;gap:12px;justify-items:start;background:var(--card)}
+.vazioS h3{font-size:24px}
+.vazioS .campo{display:flex;gap:8px;flex-wrap:wrap;width:100%}.vazioS .campo input{flex:1 1 280px}
+.linkcard{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px;background:var(--card)}
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:36px}
+.mbox{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px}
+.mbox h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.mbox .mut.sm{font-size:13px;margin:2px 0 8px}
+.mit{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding:4px 0}
+.mit:first-of-type{border-top:0}
+.mit .nm{flex:1;display:grid;text-align:left;padding:6px 4px;min-height:44px;border-radius:8px}
+.mit .nm small{color:var(--soft);font-size:12px}
+.mit .nm:hover{background:light-dark(#f4ece8,#2a2024)}
+.mit.ok .chk span{background:var(--acc2)}.mit.ok .chk svg{opacity:1}
+.mit.ok .nm b{text-decoration:line-through;color:var(--soft);font-weight:400}
+.mit .nm b{font-weight:500}
+.novo{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.novo .duas{grid-template-columns:minmax(0,1fr)}
+.notas{margin-top:36px}
+.notas textarea{min-height:120px}
+.alink{color:inherit;text-decoration:none;flex:1;display:flex;align-items:center;gap:8px;min-height:44px}
+.alink:hover .tx2{text-decoration:underline}
+.alink .tx2{padding:8px}
+.atag{font-size:12px;color:var(--soft);white-space:nowrap}
+</style>
+<main id="vAula" class="wrap page"></main>
+
+<style>
 dialog{border:1px solid var(--line);border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(560px,calc(100% - 24px))}
 dialog::backdrop{background:rgba(30,15,20,.45)}
 dialog form{padding:26px;display:grid;gap:14px}
@@ -373,11 +418,11 @@ function vCurso(c){
   <div class="chead"><div class="info"><h1 class="ttl" style="margin-top:12px">${esc(c.nome)}</h1><div class="meta">${c.fonte?esc(c.fonte):d?"":"Curso livre"}${link?`${c.fonte?" · ":""}<a href="${esc(link)}" target="_blank" rel="noopener" style="color:var(--goldk)">abrir curso ↗</a>`:""}</div>
   <div class="dupla"><div>Aulas ${p.fa}/${p.ta}${line(p.ta?p.fa/p.ta*100:0)}</div><div>Exercícios ${p.fe}/${p.te}${line(p.te?p.fe/p.te*100:0)}</div></div>
   <div class="acts"><button class="lk" data-act="editC">Editar curso</button><button class="lk" data-act="delC">Apagar</button></div></div>${ring(p.pct)}</div>`;
-  if(px>=0)h+=`<div class="prox"><span><span class="k">Próxima aula</span><br>${two(px+1)} — ${esc(A[px].titulo)}</span><button class="btn" data-act="toggle" data-i="${px}">Marcar como feita</button></div>`;
+  if(px>=0)h+=`<div class="prox"><span><span class="k">Próxima aula</span><br>${two(px+1)} — ${esc(A[px].titulo)}</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;min-height:44px;border-radius:10px" href="#aula-${esc(c.id)}-${esc(A[px].id)}">Abrir aula</a><button class="lk" data-act="toggle" data-i="${px}">marcar como feita</button></span></div>`;
   else if(A.length)h+=`<div class="prox"><span><span class="k">Concluído</span><br>Você terminou este curso.</span></div>`;
   else h+=`<div style="height:24px"></div>`;
   h+=A.map((a,i)=>{const E=a.exercicios||[],fe=E.filter(e=>e.feito).length,ab=abertos.has(a.id),al=safeUrl(a.link);
-    return `<div class="aula${a.feita?" feita":""}" data-i="${i}"><div class="linha"><button class="chk" data-act="toggle" aria-label="Marcar aula ${i+1}" aria-pressed="${!!a.feita}">${ck}</button><span class="n">${two(i+1)}</span><input class="tit" data-f="titulo" value="${esc(a.titulo)}" aria-label="Título da aula ${i+1}"><button class="pill${ab?" on":""}" data-act="abrir" aria-expanded="${ab}">${E.length?`${fe}/${E.length} exerc.`:"detalhes"}</button></div>${ab?`<div class="det">
+    return `<div class="aula${a.feita?" feita":""}" data-i="${i}"><div class="linha"><button class="chk" data-act="toggle" aria-label="Marcar aula ${i+1}" aria-pressed="${!!a.feita}">${ck}</button><span class="n">${two(i+1)}</span><a class="alink" href="#aula-${esc(c.id)}-${esc(a.id)}"><span class="tx2">${esc(a.titulo)}</span></a><span class="atag">${[slidesDe(a)?"slides":"",(a.apostilas||[]).length?pl(a.apostilas.length,"apostila"):"",E.length?`${fe}/${E.length} exerc.`:""].filter(Boolean).join(" · ")}</span><a class="pill" href="#aula-${esc(c.id)}-${esc(a.id)}" style="display:inline-flex;align-items:center;text-decoration:none">abrir →</a></div>${ab?`<div class="det">
       ${E.map((e,j)=>`<div class="ex${e.feito?" ok":""}" data-j="${j}"><button class="chk" data-act="ex" aria-label="Marcar exercício" aria-pressed="${!!e.feito}">${ck}</button><input class="tit" data-f="ex" value="${esc(e.titulo)}" aria-label="Exercício ${j+1}"><button class="x" data-act="delex" aria-label="Remover exercício">×</button></div>`).join("")}
       <div class="mini"><button class="lk" data-act="addex">+ exercício</button>${al?`<a class="lk" href="${esc(al)}" target="_blank" rel="noopener">abrir aula ↗</a>`:""}<button class="lk" data-act="delaula" style="color:var(--soft)">remover aula</button></div>
       <input data-f="link" type="url" value="${esc(a.link||"")}" placeholder="Link da aula (https://…)" aria-label="Link da aula">
@@ -386,20 +431,81 @@ function vCurso(c){
   $("vCurso").innerHTML=h;
 }
 
+/* ---------- aula: slides + apostilas + exercícios ---------- */
+const slidesDe=a=>safeUrl(a.slides||a.link||"");
+/* transforma o link de compartilhamento em algo que abre dentro da página */
+function embed(u){u=safeUrl(u);if(!u)return null;let m;
+  if(m=u.match(/canva\.com\/design\/([^/?#]+)(?:\/([^/?#]+))?/i))return{src:`https://www.canva.com/design/${m[1]}/${m[2]&&m[2]!=="edit"?m[2]+"/":""}view?embed`,tipo:"Canva",slide:true};
+  if(m=u.match(/docs\.google\.com\/presentation\/d\/([^/?#]+)/i))return{src:`https://docs.google.com/presentation/d/${m[1]}/embed?start=false&loop=false`,tipo:"Google Slides",slide:true};
+  if(m=u.match(/docs\.google\.com\/(document|spreadsheets)\/d\/([^/?#]+)/i))return{src:`https://docs.google.com/${m[1]}/d/${m[2]}/preview`,tipo:m[1]==="document"?"Google Docs":"Google Planilhas"};
+  if(m=u.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i))return{src:`https://drive.google.com/file/d/${m[1]}/preview`,tipo:"Google Drive"};
+  if(m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/i))return{src:`https://www.youtube-nocookie.com/embed/${m[1]}`,tipo:"YouTube",slide:true};
+  if(/\.pdf(\?|#|$)/i.test(u))return{src:u,tipo:"PDF"};
+  return{src:null,tipo:"Link",url:u}}
+const tpNome={slides:"Slides",apostilas:"Apostila",exercicios:"Exercício"};
+let verMat=null,novoMat=null;
+function vAula(c,i){
+  const A=c.aulas,a=A[i],d=discDe(c),ant=A[i-1],prox=A[i+1],ck=`<span><svg width="12" height="12" viewBox="0 0 14 14"><path d="M2 7l3 3 7-7" stroke="#fff" stroke-width="2.2" fill="none"/></svg></span>`;
+  const mats=[];if(slidesDe(a))mats.push({id:"slides",k:"slides",titulo:"Slides da aula",link:slidesDe(a)});
+  (a.apostilas||[]).forEach(x=>x.link&&mats.push({...x,k:"apostilas"}));(a.exercicios||[]).forEach(x=>x.link&&mats.push({...x,k:"exercicios"}));
+  const atual=mats.find(x=>x.id===verMat)||mats[0];
+  let h=`<div class="crumb"><a href="#depto-${slug(c.area)}">${esc(c.area)}</a>${d?` › <a href="#disc-${esc(d.id)}">${esc(d.nome)}</a>`:""} › <a href="#curso-${esc(c.id)}">${esc(c.nome)}</a></div>
+  <div class="ahd"><div><span class="k">Aula ${two(i+1)} de ${two(A.length)}</span><h1 class="ttl"><input class="ttlin" data-f="titulo" value="${esc(a.titulo)}" aria-label="Título da aula (toque para renomear)"></h1></div>
+  <div class="anav"><a href="${ant?`#aula-${esc(c.id)}-${esc(ant.id)}`:"#"}" aria-disabled="${!ant}">← Anterior</a><button class="btn${a.feita?" ok":""}" data-act="feita" aria-pressed="${!!a.feita}">${a.feita?"✓ Aula feita":"Marcar como feita"}</button><a href="${prox?`#aula-${esc(c.id)}-${esc(prox.id)}`:"#"}" aria-disabled="${!prox}">Próxima →</a></div></div>`;
+  /* visor */
+  if(mats.length>1)h+=`<div class="mtabs">${mats.map(x=>`<button class="mtab" data-act="ver" data-id="${esc(x.id)}" aria-pressed="${x===atual}"><span class="tp">${tpNome[x.k]}</span>${x.k==="slides"?"":esc(x.titulo)}</button>`).join("")}</div>`;
+  else h+=`<div style="height:28px"></div>`;
+  if(atual){const e=embed(atual.link);
+    h+=`<div class="visor">${e&&e.src?`<div class="tela${e.slide?"":" doc"}"><iframe src="${esc(e.src)}" title="${esc(atual.titulo)}" allow="fullscreen; autoplay; encrypted-media" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:`<div class="linkcard"><span>Este link não abre aqui dentro.</span><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(atual.link)}" target="_blank" rel="noopener">Abrir ${esc(tpNome[atual.k].toLowerCase())} ↗</a></div>`}
+      <div class="barra"><span><span class="k">${esc(e?e.tipo:"")}</span> · <b>${esc(atual.titulo)}</b></span><span><a class="lk" href="${esc(atual.link)}" target="_blank" rel="noopener">abrir em nova aba ↗</a>${atual.k==="slides"?`<button class="lk" data-act="trocaS">trocar link</button>`:""}</span></div></div>`}
+  if(!slidesDe(a)||novoMat==="slides")h+=`<div class="vazioS" style="${atual?"margin-top:18px":""}"><h3>${slidesDe(a)?"Trocar os slides":"Slides da aula"}</h3><span class="mut">Cole o link de compartilhamento do Canva (Compartilhar → link de visualização público), do Google Slides, do Google Drive, de um PDF ou do YouTube.</span>
+      <div class="campo"><input id="slUrl" type="url" placeholder="https://www.canva.com/design/…" value="${esc(novoMat==="slides"?slidesDe(a):"")}" aria-label="Link dos slides"><button class="btn" data-act="salvaS">Salvar slides</button>${slidesDe(a)?`<button class="lk" data-act="tiraS" style="color:var(--soft)">remover slides</button>`:""}</div></div>`;
+  /* materiais adicionáveis */
+  const caixa=(k,tit,sub)=>{const L=a[k]||[];return `<section class="mbox"><h2>${tit}</h2><p class="mut sm">${sub}</p>
+    ${L.map((x,j)=>`<div class="mit${x.feito?" ok":""}" data-k="${k}" data-j="${j}">${k==="exercicios"?`<button class="chk" data-act="exok" aria-label="Marcar exercício" aria-pressed="${!!x.feito}">${ck}</button>`:""}
+      <button class="nm" data-act="ver" data-id="${esc(x.id)}"${x.link?"":" disabled"}><b>${esc(x.titulo)}</b><small>${x.link?esc(embed(x.link).tipo)+" · ver na aula":"sem link"}</small></button>
+      <button class="lk" data-act="edM">editar</button><button class="x" data-act="delM" aria-label="Remover">×</button></div>`).join("")||`<p class="mut" style="margin:6px 0">Nenhum ainda.</p>`}
+    ${novoMat===k||(novoMat&&novoMat.k===k)?`<div class="novo"><input id="mTit" placeholder="Título (ex.: ${k==="apostilas"?"Apostila — Ciclo de Krebs":"Lista 1"})" value="${esc(novoMat.x?novoMat.x.titulo:"")}" aria-label="Título"><input id="mLink" type="url" placeholder="Link (PDF, Drive, Canva, Docs…) — opcional" value="${esc(novoMat.x?novoMat.x.link||"":"")}" aria-label="Link"><div class="fim"><button class="lk" data-act="cancM" style="color:var(--soft)">cancelar</button><button class="btn" data-act="okM" data-k="${k}">Salvar</button></div></div>`
+      :`<button class="lk" data-act="novoM" data-k="${k}">+ ${k==="apostilas"?"Adicionar apostila":"Adicionar exercício"}</button>`}</section>`};
+  h+=`<div class="mats">${caixa("apostilas","Apostilas","Textos e resumos para estudar a aula.")}${caixa("exercicios","Exercícios","Marque conforme for fazendo.")}</div>
+  <div class="notas"><div class="sh" style="margin-top:0"><h2>Anotações</h2></div><textarea data-f="nota" rows="5" placeholder="O que ficou desta aula, dúvidas, ideias…" aria-label="Anotações da aula">${esc(a.nota||"")}</textarea></div>`;
+  $("vAula").innerHTML=h;
+}
+$("vAula").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"),r=rota();if(!b||r.v!=="Aula")return;
+  const c0=r.o,c=clone(c0),a=c.aulas[r.i],act=b.dataset.act,it=b.closest(".mit"),k=it&&it.dataset.k,j=it?+it.dataset.j:-1;
+  if(act==="feita"){a.feita=!a.feita;salvar("cursos",c)}
+  else if(act==="ver"){verMat=b.dataset.id;vAula(c0,r.i)}
+  else if(act==="trocaS"){novoMat="slides";vAula(c0,r.i);$("slUrl")?.focus()}
+  else if(act==="salvaS"){const u=$("slUrl").value.trim();if(!safeUrl(u)){toast("Cole um link que comece com https://",null);return}a.slides=u;delete a.link;novoMat=null;verMat="slides";salvar("cursos",c)}
+  else if(act==="tiraS"){delete a.slides;delete a.link;novoMat=null;salvar("cursos",c);toast("Slides removidos",()=>salvar("cursos",c0))}
+  else if(act==="novoM"){novoMat=b.dataset.k;vAula(c0,r.i);$("mTit")?.focus()}
+  else if(act==="edM"){novoMat={k,j,x:a[k][j]};vAula(c0,r.i);$("mTit")?.focus()}
+  else if(act==="cancM"){novoMat=null;vAula(c0,r.i)}
+  else if(act==="okM"){const kk=b.dataset.k,t=$("mTit").value.trim(),l=$("mLink").value.trim();if(l&&!safeUrl(l)){toast("O link precisa começar com https://",null);return}
+    const L=a[kk]=a[kk]||[];if(novoMat&&novoMat.x){Object.assign(L[novoMat.j],{titulo:t||L[novoMat.j].titulo,link:l})}else{const x={id:uid(),titulo:t||(kk==="apostilas"?"Apostila":`Exercício ${L.length+1}`),link:l};if(kk==="exercicios")x.feito=false;L.push(x);if(l)verMat=x.id}
+    novoMat=null;salvar("cursos",c)}
+  else if(act==="delM"){const x=a[k][j];a[k].splice(j,1);if(verMat===x.id)verMat=null;salvar("cursos",c);toast(`${tpNome[k]} removid${k==="apostilas"?"a":"o"}`,()=>salvar("cursos",c0))}
+  else if(act==="exok"){a.exercicios[j].feito=!a.exercicios[j].feito;salvar("cursos",c)}
+});
+$("vAula").addEventListener("change",e=>{const r=rota(),f=e.target.dataset.f;if(r.v!=="Aula"||!f)return;const c=clone(r.o);if(f==="titulo")c.aulas[r.i].titulo=e.target.value.trim()||`Aula ${two(r.i+1)}`;else c.aulas[r.i].nota=e.target.value;salvar("cursos",c)});
+$("vAula").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ttlin"))e.target.blur();if(e.key==="Enter"&&(e.target.id==="slUrl"))$("vAula").querySelector('[data-act="salvaS"]').click();if(e.key==="Enter"&&(e.target.id==="mTit"||e.target.id==="mLink"))$("vAula").querySelector('[data-act="okM"]').click()});
+
 const rota=()=>{const h=location.hash.slice(1);let m;
+  if(m=h.match(/^aula-([a-z0-9]+)-([a-z0-9]+)$/i)){const c=S.cursos[m[1]],i=c?(c.aulas||[]).findIndex(a=>a.id===m[2]):-1;return i>=0?{v:"Aula",o:c,i}:c?{v:"Curso",o:c}:{v:"Deptos"}}
   if(m=h.match(/^curso-([a-z0-9]+)$/i))return S.cursos[m[1]]?{v:"Curso",o:S.cursos[m[1]]}:{v:"Deptos"};
   if(m=h.match(/^disc-([a-z0-9]+)$/i))return S.disciplinas[m[1]]?{v:"Disc",o:S.disciplinas[m[1]]}:{v:"Deptos"};
   if(m=h.match(/^depto-([a-z0-9-]+)$/i)){const d=deptoPorSlug(m[1]);return d?{v:"Depto",o:d}:{v:"Deptos"}}
   if(h==="cursos")return {v:"Cursos"};return {v:"Deptos"}};
-const editando=()=>{const f=document.activeElement;return !!(f&&f.closest&&f.closest("main")&&(f.dataset.f||f.dataset.bib!==undefined||f.id==="emTxt"||f.id==="novaRef"))};
+const editando=()=>{const f=document.activeElement;return !!(f&&f.closest&&f.closest("main")&&(f.dataset.f||f.dataset.bib!==undefined||f.id==="emTxt"||f.id==="novaRef"||f.id==="slUrl"||f.id==="mTit"||f.id==="mLink"))};
 function render(){
   if(editando())return;
   const r=rota();
-  ["Deptos","Depto","Disc","Cursos","Curso"].forEach(n=>$("v"+n).hidden=n!==r.v);
-  const emC=r.v==="Cursos"||r.v==="Curso";
+  ["Deptos","Depto","Disc","Cursos","Curso","Aula"].forEach(n=>$("v"+n).hidden=n!==r.v);
+  const emC=r.v==="Cursos"||r.v==="Curso"||r.v==="Aula";
   $("tD").setAttribute("aria-current",emC?"false":"page");$("tC").setAttribute("aria-current",emC?"page":"false");
   $("listaDeps").innerHTML=deptos().map(d=>`<option value="${esc(d)}">`).join("");
-  ({Deptos:vDeptos,Depto:()=>vDepto(r.o),Disc:()=>vDisc(r.o),Cursos:vCursos,Curso:()=>vCurso(r.o)})[r.v]();
+  ({Deptos:vDeptos,Depto:()=>vDepto(r.o),Disc:()=>vDisc(r.o),Cursos:vCursos,Curso:()=>vCurso(r.o),Aula:()=>vAula(r.o,r.i)})[r.v]();
 }
 
 /* ---------- ações ---------- */
@@ -490,7 +596,7 @@ $("vCurso").addEventListener("change",e=>{
 $("vCurso").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("tit"))e.target.blur()});
 document.addEventListener("focusout",()=>setTimeout(()=>{if(!editando())render()},60));
 
-addEventListener("hashchange",()=>{abertos.clear();emEdit=bibEdit=false;render();scrollTo(0,0)});
+addEventListener("hashchange",()=>{abertos.clear();emEdit=bibEdit=false;verMat=null;novoMat=null;render();scrollTo(0,0)});
 
 /* ---------- exportar e importar ---------- */
 function baixar(){
