@@ -57,7 +57,8 @@ Para mudar alguma coisa no app depois, edite e faça commit no GitHub. O celular
 A UNISEF mora na pasta `unisef/`, separada do resto do Vinco. A aba **UNISEF** só abre essa pasta, e o login Google é o mesmo.
 
 - **Dados:** ficam no Firebase em `users/{seu uid}/unisef`, separados dos dados do Vinco (`users/{seu uid}/pomo`). As regras do `firestore.rules` já cobrem essa pasta.
-- **Primeira vez:** entre com o Google, abra a aba UNISEF e toque em **Trazer meus dados**. Isso copia para o Firebase as disciplinas e os cursos montados na versão do Claude (arquivo `unisef/dados-iniciais.json`). Depois disso o botão some.
+- **Departamentos:** nomes, siglas, subtítulos, ícones e capas dos departamentos ficam nos seus dados (documento `cfg` em `users/{seu uid}/unisef`). Para mudar, abra o departamento e toque em **Editar departamento**.
+- **Privacidade:** o repositório é público. Nada pessoal vai no código (nomes, e-mails, projetos, rotinas, treinos, figuras): tudo isso fica só no Firebase.
 - **Backup:** no rodapé da UNISEF, **Baixar meus dados (.json)**.
 - **Abrir sozinha:** `https://lucasolizza-coder.github.io/Pomoapp/unisef/`
 
