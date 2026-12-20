@@ -79,7 +79,7 @@ button{cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:
     <div class="wkw"><button class="wkbtn" data-act="cal" aria-haspopup="true" id="wkbtn">Semana</button><div id="cal"></div></div></div>
   <div style="display:grid;justify-items:end;gap:8px"><button class="wkbtn" id="login" hidden>Entrar com Google</button><div class="save" id="save">Carregando…</div></div>
 </div></header>
-<nav class="tabs" aria-label="Seções"><div class="wrap" id="tabs">
+<button id="recolhe" type="button" aria-expanded="true" aria-label="Recolher abas" title="Recolher abas"><span class="ric">«</span><span class="rtx">Recolher</span></button><nav class="tabs" aria-label="Seções"><div class="wrap" id="tabs">
   <button class="tab tvolta" data-tab="voltar" aria-label="Voltar para o Vinco">← Vinco</button><button class="tab" data-tab="capa">Capa</button><button class="tab" data-tab="pomodoro">Pomodoro</button><button class="tab" data-tab="semana">Semana</button><button class="tab" data-tab="habitos">Hábitos</button><button class="tab" data-tab="hidratacao">Hidratação</button><button class="tab" data-tab="alimentacao">Alimentação</button><button class="tab" data-tab="treino">Treino</button><button class="tab" data-tab="horas">Horas</button><button class="tab" data-tab="projetos">Projetos</button><button class="tab" data-tab="unisef">UNISEF</button>
   <button class="pill" id="pill" data-tab="pomodoro" hidden></button>
 </div></nav>
@@ -1918,4 +1918,31 @@ pjFix();window.renderProjetos=render;render();
 
 }
 </script>
-</body></html>
+<style>/* abas na lateral (telas largas) · UNISEF com a cor da marca */
+.tab[data-tab=unisef]{color:light-dark(#542536,#e3bccb);font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:flex-start;gap:8px}
+.tab[data-tab=unisef]::before{content:"";width:18px;height:18px;flex:none;background:url(unisef/brasao-p.png) center/contain no-repeat}
+.tab[data-tab=unisef].on{background:#542536;color:#F6F2EF;border-bottom-color:#D6BC86}
+@media(min-width:900px){
+  body{padding-left:208px}
+  .tabs{position:fixed;left:0;top:0;bottom:0;width:208px;z-index:30;border-bottom:0;border-right:1.5px solid var(--line);overflow-y:auto}
+  .tabs .wrap{flex-direction:column;align-items:stretch;gap:2px;max-width:none;padding:22px 12px;overflow:visible}
+  .tab{text-align:left;border-bottom:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;min-height:44px;padding:0 14px}
+  .tab.on{border-left-color:var(--acc);background:var(--soft)}
+  .tab[data-tab=unisef]{margin-top:10px;border-radius:8px;border:1.5px solid light-dark(#D6BC86,#6b5a3a);border-left-width:3px}
+  .tab[data-tab=unisef].on{background:#542536;color:#F6F2EF;border-color:#542536;border-left-color:#D6BC86}
+  .pill{margin:14px 0 0;align-self:flex-start}
+  .ressum,.trside,.bibd{top:18px}
+  body.mu .tab:not(.tvolta){display:inline-flex}body.mu .tab.tvolta{display:none!important}
+  body.mu .tabs{background:var(--paper);border-right:1.5px solid var(--line)}
+  body #recolhe{display:flex;position:fixed;left:12px;top:16px;z-index:31;margin:0}
+  .tabs .wrap{padding-top:66px}
+  .tabs{transition:transform .22s ease}body{transition:padding-left .22s ease}
+  body.recolhida{padding-left:60px}body.recolhida .tabs{transform:translateX(-100%)}
+  body.recolhida #recolhe{background:var(--paper);border:1.5px solid var(--line);box-shadow:0 2px 8px rgb(0 0 0/.15)}
+  body.recolhida #recolhe .rtx{display:none}
+}
+#recolhe{display:none;align-items:center;gap:8px;min-height:38px;border:1.5px solid var(--line);border-radius:8px;background:transparent;color:var(--mute);font-size:13px;font-weight:600;padding:0 10px;margin:0 0 14px;align-self:flex-start;cursor:pointer}
+#recolhe:hover{color:var(--ink)}#recolhe .ric{font-size:16px;line-height:1}
+</style><script>(()=>{const b=document.getElementById('recolhe');let r=false;try{r=localStorage.getItem('vinco-abas')==='0'}catch(e){}
+const ap=()=>{document.body.classList.toggle('recolhida',r);b.setAttribute('aria-expanded',String(!r));b.setAttribute('aria-label',r?'Mostrar abas':'Recolher abas');b.title=r?'Mostrar abas':'Recolher abas';b.querySelector('.ric').textContent=r?'☰':'«'};
+b.addEventListener('click',e=>{e.stopPropagation();r=!r;try{localStorage.setItem('vinco-abas',r?'0':'1')}catch(e){}ap()});ap()})()</script></body></html>
