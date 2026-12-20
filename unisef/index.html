@@ -72,7 +72,7 @@ header.top .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;fl
 .dep{display:flex;flex-direction:column;gap:4px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;transition:border-color .15s,transform .15s}
 .dep:hover{border-color:var(--acc2);transform:translateY(-1px)}
 .dep .em{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--acc);margin-bottom:10px}
-.dep h3{font-size:22px}
+.dep h3{font-size:22px}.sig{font:600 12px Inter,sans-serif;letter-spacing:.08em;color:var(--goldk);vertical-align:middle;margin-left:4px}.ttl .sig{font-size:15px;margin-left:10px}.hcap .sig{color:#F0DDB0;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .dep .s{font-size:13px;color:var(--goldk);min-height:20px}
 .dep .nn{font-size:13px;color:var(--soft);margin-top:10px}
 .dep .line{margin-top:8px}
@@ -97,17 +97,13 @@ header.top .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;fl
 .hcap .ttl{color:#F6F2EF;margin:0}
 .hcap .em{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(246,242,239,.92);color:#542536;flex:none}
 @media(max-width:600px){.hcap{aspect-ratio:4/3}.hcap>div{padding:40px 18px 16px}}
-.grade{list-style:none;margin:0;padding:0}
-.gr{display:grid;grid-template-columns:76px minmax(0,1fr) 150px;gap:4px 18px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
-@media(max-width:640px){.gr{grid-template-columns:minmax(0,1fr)}.gr .cod{order:-1}}
-.gr .cod{font-size:13px;color:var(--goldk);font-weight:600;padding-top:6px;letter-spacing:.02em}
-.gr a.nm{text-decoration:none}
-.gr a.nm h3{font-size:21px;display:inline}
-.gr a.nm:hover h3{text-decoration:underline;text-decoration-thickness:1px}
-.gr .seq{font-size:13px;color:var(--soft);margin-left:6px}
-.gr p{margin:4px 0 0;font-size:14px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.gr .lado{font-size:13px;color:var(--soft);padding-top:6px}
-.gr .lado .line{margin-top:8px}
+.grade{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:16px}
+.gr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 14px 20px;height:100%;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.gr:hover{border-color:var(--gold);transform:translateY(-2px)}
+.gr .ring{margin-bottom:6px}.gr .ring text{font-size:19px}
+.gr .cod{font-size:12px;color:var(--goldk);font-weight:600;letter-spacing:.06em}
+.gr h3{font-size:19px;line-height:1.2}
+@media(max-width:520px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gr{padding:16px 8px}.gr h3{font-size:16px}.gr .ring{width:84px;height:84px}}
 .cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .cs a{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
 .cs a:hover{border-color:var(--acc2)}
@@ -272,7 +268,7 @@ dialog label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
   <h2 id="cT">Novo curso</h2>
   <label>Nome do curso ou conteúdo<input id="cNome" required placeholder="Ex.: Hipertrofia"></label>
   <div class="duas">
-    <label>Departamento<input id="cDep" list="listaDeps" required placeholder="Nutrição & Medicina"></label>
+    <label>Departamento<input id="cDep" list="listaDeps" required placeholder="Nutrição"></label>
     <label>Disciplina<select id="cDisc"></select></label>
   </div>
   <label>Fonte / professor (opcional)<input id="cFonte" placeholder="Ex.: Curso em Vídeo · Guanabara"></label>
@@ -288,7 +284,7 @@ dialog label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
   <h2 id="dT">Nova disciplina</h2>
   <div class="duas">
     <label>Nome da disciplina<input id="dNome" required placeholder="Ex.: Avaliação Nutricional"></label>
-    <label>Departamento<input id="dDep" list="listaDeps" required placeholder="Nutrição & Medicina"></label>
+    <label>Departamento<input id="dDep" list="listaDeps" required placeholder="Nutrição"></label>
   </div>
   <label>Ementa / objetivo<textarea id="dEm" rows="5" placeholder="Do que trata a disciplina e o que você quer aprender"></textarea></label>
   <label>Bibliografia (uma referência por linha)<textarea id="dBib" rows="5" placeholder="Autor. Título. Editora, ano."></textarea></label>
@@ -313,12 +309,13 @@ dialog label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
 <script src="../firebase-config.js"></script>
 <script>
 {
-const DEPTOS=["Introdução Básica","Nutrição & Medicina","Computação","Comunicação","Administração","Biologia sintética"];
-const CAPA={"Nutrição & Medicina":"capa-nutricao"};
+const DEPTOS=["Introdução Básica","Nutrição","Computação","Comunicação","Administração","Biologia sintética"];
+const CAPA={"Nutrição":"capa-nutricao","Introdução Básica":"capa-basica"};
+const CAPA_ALT={"Nutrição":"Mesa com salmão, frutas vermelhas, folhas e aveia diante de um campus com pista de corrida","Introdução Básica":"Bancada de laboratório com tubos de ensaio e frascos, moléculas, células e hélices de DNA"};
 const SUBT={"Introdução Básica":"QuestUERJ · Biologia & Química","Biologia sintética":"Hobby"};
-const PREF={"Nutrição & Medicina":"NUT","Computação":"CMP","Comunicação":"COM","Administração":"ADM","Introdução Básica":"BAS","Biologia sintética":"BIO"};
+const PREF={"Nutrição":"NUT","Computação":"CMP","Comunicação":"COM","Administração":"ADM","Introdução Básica":"BAS","Biologia sintética":"BIO"};
 const IC={
- "Nutrição & Medicina":'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',
+ "Nutrição":'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',
  "Computação":'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
  "Comunicação":'<path d="M4 6h16v10H9l-5 4z"/>',
  "Administração":'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -346,6 +343,9 @@ const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const status=t=>{$("save").textContent=t};
 const PFX={cursos:"c_",disciplinas:"d_"},TIPO={cursos:"curso",disciplinas:"disciplina"};
 let col=null,vazioNuvem=false;
+const DEP_ANT={"Nutrição & Medicina":"Nutrição"};
+function renomeia(){let n=0;for(const x of Object.values(S.disciplinas))if(DEP_ANT[x.depto]){x.depto=DEP_ANT[x.depto];salvar("disciplinas",x);n++}
+  for(const c of Object.values(S.cursos))if(DEP_ANT[c.area]){c.area=DEP_ANT[c.area];salvar("cursos",c);n++}return n}
 function salvar(col_,o){
   o.atualizado=Date.now();S[col_][o.id]=o;const k=col_+"/"+o.id;pend.add(k);lsSave();render();
   clearTimeout(timers[k]);
@@ -383,7 +383,7 @@ function prog(c){
 function soma(cs){let t=0,f=0;cs.forEach(c=>{const p=prog(c);t+=p.tot;f+=p.feito});return {t,pct:t?Math.round(f/t*100):0}}
 function ring(p,size=124){
   const r=size/2-6,C=2*Math.PI*r,h=size/2;
-  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${p}% concluído"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="var(--track)" stroke-width="6"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="#D6BC86" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 ${h} ${h})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">${p}%</text></svg>`;
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${p}% concluído"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="var(--track)" stroke-width="6"/>${p>0?`<circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="#D6BC86" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 ${h} ${h})"/>`:""}<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">${p}%</text></svg>`;
 }
 const line=p=>`<div class="line"><i style="width:${p}%"></i></div>`;
 function continuar(){
@@ -401,18 +401,18 @@ function vDeptos(){
   $("contD").innerHTML=(vazioNuvem&&!Object.keys(S.disciplinas).length?`<div class="aviso"><span><b style="font-weight:500">Sua UNISEF na nuvem ainda está vazia.</b><br><span class="mut">Traga as disciplinas e cursos que você montou na versão do Claude.</span></span><button class="btn" data-x="trazer">Trazer meus dados</button></div>`:"")+continuar();
   $("deptos").innerHTML=deptos().map(d=>{
     const ds=discs().filter(x=>x.depto===d),cs=cursos().filter(c=>c.area===d),s=soma(cs),vz=!ds.length&&!cs.length;
-    return `<a class="dep${vz?" vz":""}${CAPA[d]?" cap":""}" href="#depto-${slug(d)}">${CAPA[d]?`<img class="dcap" src="${CAPA[d]}-p.jpg" alt="" loading="lazy">`:""}<span class="em">${icon(d)}</span><h3>${esc(d)}</h3><span class="s">${esc(SUBT[d]||"")}</span><span class="nn">${vz?"Ainda vazio":`${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}`}</span>${s.t?line(s.pct):""}</a>`;
+    return `<a class="dep${vz?" vz":""}${CAPA[d]?" cap":""}" href="#depto-${slug(d)}">${CAPA[d]?`<img class="dcap" src="${CAPA[d]}-p.jpg" alt="" loading="lazy">`:""}<span class="em">${icon(d)}</span><h3>${esc(d)}${PREF[d]?` <span class="sig">${PREF[d]}</span>`:""}</h3><span class="s">${esc(SUBT[d]||"")}</span><span class="nn">${vz?"Ainda vazio":`${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}`}</span>${s.t?line(s.pct):""}</a>`;
   }).join("");
 }
 function vDepto(d){
   const ds=discs().filter(x=>x.depto===d),cs=cursos().filter(c=>c.area===d),livres=cs.filter(c=>!discDe(c)),s=soma(cs);
   $("vDepto").innerHTML=`<div class="crumb"><a href="#inicio">Departamentos</a></div>
-  ${CAPA[d]?`<div class="hcap"><img src="${CAPA[d]}.jpg" alt="Mesa com salmão, frutas vermelhas, folhas e aveia diante de um campus com pista de corrida"><div><span class="em">${icon(d)}</span><h1 class="ttl">${esc(d)}</h1></div></div>`:`<div style="display:flex;align-items:center;gap:14px;margin-top:10px"><span class="dep" style="padding:0;border:0;background:none"><span class="em" style="margin:0">${icon(d)}</span></span><h1 class="ttl" style="margin:0">${esc(d)}</h1></div>`}
+  ${CAPA[d]?`<div class="hcap"><img src="${CAPA[d]}.jpg" alt="${esc(CAPA_ALT[d]||"")}"><div><span class="em">${icon(d)}</span><h1 class="ttl">${esc(d)}${PREF[d]?`<span class="sig">${PREF[d]}</span>`:""}</h1></div></div>`:`<div style="display:flex;align-items:center;gap:14px;margin-top:10px"><span class="dep" style="padding:0;border:0;background:none"><span class="em" style="margin:0">${icon(d)}</span></span><h1 class="ttl" style="margin:0">${esc(d)}${PREF[d]?`<span class="sig">${PREF[d]}</span>`:""}</h1></div>`}
   <div class="meta" style="margin-top:8px">${SUBT[d]?esc(SUBT[d])+" · ":""}${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}${s.t?` · ${s.pct}% concluído`:""}</div>
   <div class="acts"><button class="lk" data-novo="disc">+ Nova disciplina</button><button class="lk" data-novo="curso">+ Curso livre</button></div>
   <div class="sh"><h2>Grade de disciplinas</h2><span class="resumo">${pl(ds.length,"disciplina")}</span></div>
-  ${ds.length?`<ol class="grade">${ds.map(x=>{const xc=cursosDaDisc(x),xs=soma(xc),an=anterior(x),B=bibs(x),lidos=B.filter(b=>b.s==="lido").length;
-    return `<li class="gr"><span class="cod">${esc(codigo(x))}</span><div><a class="nm" href="#disc-${esc(x.id)}"><h3>${esc(x.nome)}</h3></a>${an?`<span class="seq">segue de ${esc(an.nome)}</span>`:""}<p>${esc(x.ementa||"Sem ementa ainda.")}</p>${xc.length?`<div class="cs">${xc.map(c=>`<a href="#curso-${esc(c.id)}">${esc(c.nome)}<b>${prog(c).pct}%</b></a>`).join("")}</div>`:""}</div><div class="lado">${pl(B.length,"referência")}${B.length?` · ${lidos} lida${lidos==1?"":"s"}`:""}<br>${pl(xc.length,"curso")}${xs.t?line(xs.pct):""}</div></li>`}).join("")}</ol>`:`<div class="vazio">Nenhuma disciplina aqui ainda. Use “+ Nova disciplina”.</div>`}
+  ${ds.length?`<ol class="grade">${ds.map(x=>{const xs=soma(cursosDaDisc(x)),p=xs.t?xs.pct:0;
+    return `<li><a class="gr${p>=100?" ok":""}" href="#disc-${esc(x.id)}">${ring(p,104)}<span class="cod">${esc(codigo(x))}</span><h3>${esc(x.nome)}</h3></a></li>`}).join("")}</ol>`:`<div class="vazio">Nenhuma disciplina aqui ainda. Use “+ Nova disciplina”.</div>`}
   ${livres.length?`<div class="sh"><h2>Cursos livres</h2><span class="resumo">fora de uma disciplina</span></div><ul class="rows">${livres.map(cursoRow).join("")}</ul>`:""}`;
 }
 function vDisc(x){
@@ -686,7 +686,7 @@ if(EMB){const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototy
 addEventListener("hashchange",()=>{if(EMB){try{const f=parent.document.querySelector("#unisefFrame");parent.scrollTo({top:f.getBoundingClientRect().top+parent.scrollY-60})}catch(e){}}});
 
 /* ---------- início ---------- */
-lsLoad();render();
+lsLoad();renomeia();render();
 (function(){
   const C=window.FIREBASE_CONFIG;
   if(!C||!window.firebase){status("salvo neste aparelho");return}
@@ -705,7 +705,7 @@ lsLoad();render();
       snap.docs.forEach(d=>{const v=d.data();if(!v||!v.id)return;const c=v.tipo==="curso"?"cursos":v.tipo==="disciplina"?"disciplinas":null;if(!c)return;const o=clone(v);delete o.tipo;n[c][o.id]=o});
       for(const c of ["cursos","disciplinas"]){pend.forEach(k=>{const [cc,id]=k.split("/");if(cc===c&&S[c][id])n[c][id]=S[c][id]});S[c]=n[c]}
       vazioNuvem=!snap.metadata.fromCache&&!snap.docs.length;
-      lsSave();status("tudo salvo");render();
+      lsSave();status("tudo salvo");renomeia();render();
     },()=>status("sincronização pausada · salvo neste aparelho"));
   });
 })();
