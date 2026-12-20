@@ -80,6 +80,13 @@ header.top .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;fl
 .dep .dcap{display:block;width:calc(100% + 40px);margin:0 -20px;height:120px;object-fit:cover;object-position:center 60%}
 .dep.cap .em{margin-top:-21px;background:var(--card);box-shadow:0 0 0 3px var(--card)}
 .dep.vz{background:transparent}.dep.vz h3{color:var(--soft)}.dep.vz .em{color:var(--soft)}
+.novoDep{border:1.5px dashed var(--line)!important;background:transparent!important;cursor:pointer;font:inherit;text-align:left;color:inherit}
+.novoDep h3{color:var(--soft)!important}.novoDep .dimg{background:transparent;border:1px dashed var(--line)}
+.fdep{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px;margin-top:16px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.fgrid .full{grid-column:1/-1}
+.fgrid label{display:grid;gap:6px;font-size:13px;color:var(--soft)}
+@media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.fbot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:16px}
 /* ===== capa em estilo jornal ===== */
 .mast{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(16px,3vw,40px);align-items:center}
 .mcol{min-width:0}
@@ -298,7 +305,7 @@ dialog label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
   <h2 id="cT">Novo curso</h2>
   <label>Nome do curso ou conteúdo<input id="cNome" required placeholder="Ex.: Hipertrofia"></label>
   <div class="duas">
-    <label>Departamento<input id="cDep" list="listaDeps" required placeholder="Nutrição"></label>
+    <label>Departamento<input id="cDep" list="listaDeps" required placeholder="Departamento"></label>
     <label>Disciplina<select id="cDisc"></select></label>
   </div>
   <label>Fonte / professor (opcional)<input id="cFonte" placeholder="Ex.: Curso em Vídeo · Guanabara"></label>
@@ -314,7 +321,7 @@ dialog label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
   <h2 id="dT">Nova disciplina</h2>
   <div class="duas">
     <label>Nome da disciplina<input id="dNome" required placeholder="Ex.: Avaliação Nutricional"></label>
-    <label>Departamento<input id="dDep" list="listaDeps" required placeholder="Nutrição"></label>
+    <label>Departamento<input id="dDep" list="listaDeps" required placeholder="Departamento"></label>
   </div>
   <label>Ementa / objetivo<textarea id="dEm" rows="5" placeholder="Do que trata a disciplina e o que você quer aprender"></textarea></label>
   <label>Bibliografia (uma referência por linha)<textarea id="dBib" rows="5" placeholder="Autor. Título. Editora, ano."></textarea></label>
@@ -339,20 +346,20 @@ dialog label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
 <script src="../firebase-config.js"></script>
 <script>
 {
-const DEPTOS=["Introdução Básica","Nutrição","Computação","Comunicação","Administração","Biologia sintética"];
-const CAPA={"Nutrição":"capa-nutricao","Introdução Básica":"capa-basica"};
-const CAPA_ALT={"Nutrição":"Mesa com salmão, frutas vermelhas, folhas e aveia diante de um campus com pista de corrida","Introdução Básica":"Bancada de laboratório com tubos de ensaio e frascos, moléculas, células e hélices de DNA"};
-const SUBT={"Introdução Básica":"QuestUERJ · Biologia & Química"},ETQ={"Biologia sintética":"Hobby"};let filtroDep="todos";
-const PREF={"Nutrição":"NUT","Computação":"CMP","Comunicação":"COM","Administração":"ADM","Introdução Básica":"BAS","Biologia sintética":"BIO"};
-const IC={
- "Nutrição":'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',
- "Computação":'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
- "Comunicação":'<path d="M4 6h16v10H9l-5 4z"/>',
- "Administração":'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
- "Introdução Básica":'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/>',
- "Biologia sintética":'<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12M9 7h6M9 17h6"/>',
+/* departamentos: nome, subtítulo, etiqueta, sigla, ícone e capa ficam nos SEUS dados (Firebase), não no código */
+const IC={folha:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',
+ codigo:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
+ balao:'<path d="M4 6h16v10H9l-5 4z"/>',
+ grafico:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ frasco:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/>',
+ dna:'<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12M9 7h6M9 17h6"/>',
+ livro:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
  _:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>'};
-const icon=d=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[d]||IC._}</svg>`;
+const IC_NOME={folha:"Folha",codigo:"Código",balao:"Balão",grafico:"Gráfico",frasco:"Frasco",dna:"DNA",livro:"Livro",_:"Círculo"};
+const CAPAS=["capa-nutricao","capa-basica"];
+let filtroDep="todos",edDep=null;
+const dc=d=>(S.cfg.deptos||[]).find(x=>x.nome===d)||{};
+const icon=d=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[dc(d).ic]||IC._}</svg>`;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -362,13 +369,13 @@ const slug=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerC
 const clone=o=>JSON.parse(JSON.stringify(o));
 const pl=(n,s,p)=>`${n} ${n==1?s:(p||s+"s")}`;
 
-const S={cursos:{},disciplinas:{}};
+const S={cursos:{},disciplinas:{},cfg:{deptos:[]}};
 const pend=new Set(),timers={},abertos=new Set();
 let db=null,undo=null,filtro=null,edC=null,edD=null,bibEdit=false,emEdit=false;const dobra=new Set();
 
 /* ---------- armazenamento: Firebase (users/{uid}/unisef) com cópia neste aparelho ---------- */
 const LS="unisef-v2";
-const lsLoad=()=>{try{const v=JSON.parse(localStorage.getItem(LS)||"null");if(v){S.cursos=v.cursos||{};S.disciplinas=v.disciplinas||{}}}catch(e){}};
+const lsLoad=()=>{try{const v=JSON.parse(localStorage.getItem(LS)||"null");if(v){S.cursos=v.cursos||{};S.disciplinas=v.disciplinas||{};if(v.cfg&&Array.isArray(v.cfg.deptos))S.cfg=v.cfg}}catch(e){}};
 const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const status=t=>{$("save").textContent=t};
 const PFX={cursos:"c_",disciplinas:"d_"},TIPO={cursos:"curso",disciplinas:"disciplina"};
@@ -385,6 +392,10 @@ function salvar(col_,o){
     try{await col.doc(PFX[col_]+o.id).set({...clone(o),tipo:TIPO[col_]});status("tudo salvo")}catch(e){status("não salvou — tente de novo")}finally{pend.delete(k)}
   },500);
 }
+let pendCfg=false,tCfg=null;
+function salvarCfg(){S.cfg.atualizado=Date.now();pendCfg=true;lsSave();render();clearTimeout(tCfg);
+  tCfg=setTimeout(async()=>{if(!col){pendCfg=false;status("salvo neste aparelho");return}status("salvando…");
+    try{await col.doc("cfg").set({...clone(S.cfg),id:"cfg",tipo:"config"});status("tudo salvo")}catch(e){status("não salvou — tente de novo")}finally{pendCfg=false}},500)}
 async function apagar(col_,id){
   delete S[col_][id];lsSave();render();
   if(col){try{await col.doc(PFX[col_]+id).delete();status("tudo salvo")}catch(e){status("não apagou")}}
@@ -393,11 +404,11 @@ async function apagar(col_,id){
 /* ---------- consultas ---------- */
 const cursos=()=>Object.values(S.cursos).sort((a,b)=>(b.atualizado||0)-(a.atualizado||0));
 const discs=()=>Object.values(S.disciplinas).sort((a,b)=>(a.ordem??0)-(b.ordem??0)||a.nome.localeCompare(b.nome));
-const deptos=()=>[...new Set([...DEPTOS,...discs().map(d=>d.depto),...cursos().map(c=>c.area)].filter(Boolean))];
+const deptos=()=>[...new Set([...(S.cfg.deptos||[]).map(x=>x.nome),...discs().map(d=>d.depto),...cursos().map(c=>c.area)].filter(Boolean))];
 const discDe=c=>S.disciplinas[c.discId]||discs().find(d=>d.depto===c.area&&d.nome===c.disciplina)||null;
 const cursosDaDisc=d=>cursos().filter(c=>discDe(c)?.id===d.id);
 const deptoPorSlug=s=>deptos().find(d=>slug(d)===s);
-const codigo=d=>{const ds=discs().filter(x=>x.depto===d.depto);return (PREF[d.depto]||d.depto.slice(0,3).toUpperCase())+" "+(101+ds.indexOf(d))};
+const codigo=d=>{const ds=discs().filter(x=>x.depto===d.depto);return (dc(d.depto).sig||String(d.depto).slice(0,3).toUpperCase())+" "+(101+ds.indexOf(d))};
 const anterior=d=>{const m=d.nome.match(/^(.*)\s(II|III|IV|V)$/);if(!m)return null;const r={II:"I",III:"II",IV:"III",V:"IV"}[m[2]];return discs().find(x=>x.depto===d.depto&&x.nome===m[1]+" "+r)||null};
 const bibs=d=>(d.bibliografia||[]).map(b=>typeof b==="string"?{t:b,s:""}:{t:b.t||"",s:b.s||""});
 function fmtRef(t){
@@ -428,19 +439,32 @@ const cursoRow=c=>{const p=prog(c),d=discDe(c);return `<li><a class="rw" href="#
 
 /* ---------- telas ---------- */
 function vDeptos(){
-  $("contD").innerHTML=(vazioNuvem&&!Object.keys(S.disciplinas).length?`<div class="aviso"><span><b style="font-weight:500">Sua UNISEF na nuvem ainda está vazia.</b><br><span class="mut">Traga as disciplinas e cursos que você montou na versão do Claude.</span></span><button class="btn" data-x="trazer">Trazer meus dados</button></div>`:"")+`<div class="mbar">${continuar()||'<span class="mut">Nada em andamento agora.</span>'}<div class="filt" role="group" aria-label="Filtrar departamentos">${[["todos","Todos"],["and","Em andamento"],["vz","Vazios"]].map(([v,l])=>`<button data-x="fdep" data-v="${v}" aria-pressed="${filtroDep===v}">[ ${l} ]</button>`).join("")}</div></div>`;
+  $("contD").innerHTML=`<div class="mbar">${continuar()||'<span class="mut">Nada em andamento agora.</span>'}<div class="filt" role="group" aria-label="Filtrar departamentos">${[["todos","Todos"],["and","Em andamento"],["vz","Vazios"]].map(([v,l])=>`<button data-x="fdep" data-v="${v}" aria-pressed="${filtroDep===v}">[ ${l} ]</button>`).join("")}</div></div>`;
   $("deptos").innerHTML=deptos().map(d=>{
     const ds=discs().filter(x=>x.depto===d),cs=cursos().filter(c=>c.area===d),s=soma(cs),vz=!ds.length&&!cs.length;
     if(filtroDep==="vz"&&!vz||filtroDep==="and"&&vz)return "";
-    return `<a class="dep${vz?" vz":""}" href="#depto-${slug(d)}"><span class="dimg">${CAPA[d]?`<img src="${CAPA[d]}-p.jpg" alt="" loading="lazy">`:`<span class="em">${icon(d)}</span>`}</span><h3>${esc(d)}</h3>${SUBT[d]?`<span class="s">${esc(SUBT[d])}</span>`:""}${ETQ[d]?`<span class="etq">${esc(ETQ[d])}</span>`:""}<span class="nn">${vz?"Ainda vazio":`${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}`}</span>${s.t?line(s.pct):""}</a>`;
-  }).join("");
+    return `<a class="dep${vz?" vz":""}" href="#depto-${slug(d)}"><span class="dimg">${dc(d).capa?`<img src="${esc(dc(d).capa)}-p.jpg" alt="" loading="lazy">`:`<span class="em">${icon(d)}</span>`}</span><h3>${esc(d)}</h3>${dc(d).sub?`<span class="s">${esc(dc(d).sub)}</span>`:""}${dc(d).etq?`<span class="etq">${esc(dc(d).etq)}</span>`:""}<span class="nn">${vz?"Ainda vazio":`${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}`}</span>${s.t?line(s.pct):""}</a>`;
+  }).join("")+`<button class="dep novoDep" data-x="novoDep"><span class="dimg"><span class="em">${IC._?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC._}</svg>`:""}</span></span><h3>Novo departamento</h3><span class="nn">criar</span></button>`;
 }
+function formDep(d,usado){const x=dc(d),L=S.cfg.deptos||[],i=L.findIndex(y=>y.nome===d);
+  return `<div class="fdep"><div class="fgrid">
+    <label>Nome<input id="fdNome" value="${esc(d)}"></label>
+    <label>Sigla dos códigos<input id="fdSig" value="${esc(x.sig||"")}" maxlength="5" placeholder="Ex.: NUT"></label>
+    <label>Subtítulo<input id="fdSub" value="${esc(x.sub||"")}" placeholder="Opcional"></label>
+    <label>Etiqueta<input id="fdEtq" value="${esc(x.etq||"")}" placeholder="Opcional, ex.: Hobby"></label>
+    <label>Ícone<select id="fdIc">${Object.keys(IC).map(k=>`<option value="${k}"${(x.ic||"_")===k?" selected":""}>${IC_NOME[k]}</option>`).join("")}</select></label>
+    <label>Capa<select id="fdCapa"><option value="">Sem capa</option>${CAPAS.map(f=>`<option value="${f}"${x.capa===f?" selected":""}>${f}</option>`).join("")}</select></label>
+    <label class="full">Descrição da capa (para leitores de tela)<input id="fdAlt" value="${esc(x.alt||"")}" placeholder="Opcional"></label></div>
+    <div class="fbot"><button class="btn" data-x="okDep" data-d="${esc(d)}">Salvar</button>
+    ${i>0?`<button class="lk" data-x="movDep" data-d="${esc(d)}" data-v="-1">↑ Subir</button>`:""}${i>=0&&i<L.length-1?`<button class="lk" data-x="movDep" data-d="${esc(d)}" data-v="1">↓ Descer</button>`:""}
+    ${usado?`<span class="mut sm">Para apagar, o departamento precisa estar vazio.</span>`:`<button class="lk" data-x="delDep" data-d="${esc(d)}" style="color:var(--soft)">Apagar departamento</button>`}</div></div>`}
 function vDepto(d){
   const ds=discs().filter(x=>x.depto===d),cs=cursos().filter(c=>c.area===d),livres=cs.filter(c=>!discDe(c)),s=soma(cs);
   $("vDepto").innerHTML=`<div class="crumb"><a href="#inicio">Departamentos</a></div>
-  ${CAPA[d]?`<div class="hcap"><img src="${CAPA[d]}.jpg" alt="${esc(CAPA_ALT[d]||"")}"><div><span class="em">${icon(d)}</span><h1 class="ttl">${esc(d)}</h1></div></div>`:`<div style="display:flex;align-items:center;gap:14px;margin-top:10px"><span class="dep" style="padding:0;border:0;background:none"><span class="em" style="margin:0">${icon(d)}</span></span><h1 class="ttl" style="margin:0">${esc(d)}</h1></div>`}
-  <div class="meta" style="margin-top:8px">${SUBT[d]?esc(SUBT[d])+" · ":""}${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}${s.t?` · ${s.pct}% concluído`:""}</div>
-  <div class="acts"><button class="lk" data-novo="disc">+ Nova disciplina</button><button class="lk" data-novo="curso">+ Curso livre</button></div>
+  ${dc(d).capa?`<div class="hcap"><img src="${esc(dc(d).capa)}.jpg" alt="${esc(dc(d).alt||"")}"><div><span class="em">${icon(d)}</span><h1 class="ttl">${esc(d)}</h1></div></div>`:`<div style="display:flex;align-items:center;gap:14px;margin-top:10px"><span class="dep" style="padding:0;border:0;background:none"><span class="em" style="margin:0">${icon(d)}</span></span><h1 class="ttl" style="margin:0">${esc(d)}</h1></div>`}
+  <div class="meta" style="margin-top:8px">${dc(d).sub?esc(dc(d).sub)+" · ":""}${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}${s.t?` · ${s.pct}% concluído`:""}</div>
+  <div class="acts"><button class="lk" data-novo="disc">+ Nova disciplina</button><button class="lk" data-novo="curso">+ Curso livre</button><button class="lk" data-x="edDep" data-d="${esc(d)}">${edDep===d?"Fechar edição":"Editar departamento"}</button></div>
+  ${edDep===d?formDep(d,ds.length+cs.length):""}
   <div class="sh"><h2>Grade de disciplinas</h2><span class="resumo">${pl(ds.length,"disciplina")}</span></div>
   ${ds.length?`<ol class="grade">${ds.map(x=>{const xs=soma(cursosDaDisc(x)),p=xs.t?xs.pct:0;
     return `<li><a class="gr${p>=100?" ok":""}" href="#disc-${esc(x.id)}">${ring(p,104)}<span class="cod">${esc(codigo(x))}</span><h3>${esc(x.nome)}</h3></a></li>`}).join("")}</ol>`:`<div class="vazio">Nenhuma disciplina aqui ainda. Use “+ Nova disciplina”.</div>`}
@@ -691,7 +715,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&lendo){lendo=false;render()}
 
 /* ---------- exportar e importar ---------- */
 function baixar(){
-  const dados={app:"UNISEF",versao:1,exportado:new Date().toLocaleString("pt-BR"),cursos:S.cursos,disciplinas:S.disciplinas};
+  const dados={app:"UNISEF",versao:1,exportado:new Date().toLocaleString("pt-BR"),cursos:S.cursos,disciplinas:S.disciplinas,cfg:S.cfg};
   const u=URL.createObjectURL(new Blob([JSON.stringify(dados,null,1)],{type:"application/json"})),a=document.createElement("a");
   const d=new Date();a.href=u;a.download=`unisef-backup-${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
 }
@@ -705,7 +729,16 @@ async function trazer(dados){
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-x]");if(!b)return;
   if(b.dataset.x==="baixar")baixar();
   if(b.dataset.x==="fdep"){filtroDep=b.dataset.v;render();return}
-  if(b.dataset.x==="trazer"){b.disabled=true;try{const r=await fetch("dados-iniciais.json",{cache:"no-store"});await trazer(await r.json())}catch(err){toast("Não consegui trazer os dados",null);b.disabled=false}}
+  if(b.dataset.x==="edDep"){edDep=edDep===b.dataset.d?null:b.dataset.d;render();return}
+  if(b.dataset.x==="novoDep"){S.cfg.deptos=S.cfg.deptos||[];let n="Novo departamento",k=2;while(deptos().includes(n))n="Novo departamento "+k++;S.cfg.deptos.push({nome:n,ic:"_"});edDep=n;salvarCfg();location.hash="#depto-"+slug(n);return}
+  if(b.dataset.x==="okDep"){const d=b.dataset.d,nome=$("fdNome").value.trim();if(!nome){toast("O departamento precisa de um nome",null);return}
+    if(nome!==d&&deptos().includes(nome)){toast("Já existe um departamento com esse nome",null);return}
+    S.cfg.deptos=S.cfg.deptos||[];let x=S.cfg.deptos.find(y=>y.nome===d);if(!x){x={nome:d};S.cfg.deptos.push(x)}
+    Object.assign(x,{nome,sig:$("fdSig").value.trim().toUpperCase(),sub:$("fdSub").value.trim(),etq:$("fdEtq").value.trim(),ic:$("fdIc").value,capa:$("fdCapa").value,alt:$("fdAlt").value.trim()});
+    if(nome!==d){Object.values(S.disciplinas).filter(y=>y.depto===d).forEach(y=>{y.depto=nome;salvar("disciplinas",y)});Object.values(S.cursos).filter(c=>c.area===d).forEach(c=>{c.area=nome;salvar("cursos",c)})}
+    edDep=null;salvarCfg();if(nome!==d)location.hash="#depto-"+slug(nome);toast("Departamento salvo",null);return}
+  if(b.dataset.x==="movDep"){const L=S.cfg.deptos,i=L.findIndex(y=>y.nome===b.dataset.d),j=i+(+b.dataset.v);if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];salvarCfg();return}
+  if(b.dataset.x==="delDep"){const d=b.dataset.d,L=S.cfg.deptos||[],i=L.findIndex(y=>y.nome===d),antes=clone(S.cfg);if(i>=0)L.splice(i,1);edDep=null;salvarCfg();location.hash="#inicio";toast("Departamento apagado",()=>{S.cfg=antes;salvarCfg()});return}
   if(b.dataset.x==="login"){const pr=new firebase.auth.GoogleAuthProvider();firebase.auth().signInWithPopup(pr).catch(er=>{if(er&&(er.code==="auth/popup-blocked"||er.code==="auth/operation-not-supported-in-this-environment"))firebase.auth().signInWithRedirect(pr)})}
 });
 
@@ -733,9 +766,9 @@ lsLoad();renomeia();render();
     col=fs.collection("users").doc(u.uid).collection("unisef");status("conectando…");
     unsub=col.onSnapshot(snap=>{
       if(snap.metadata.fromCache&&!snap.docs.length)return;
-      const n={cursos:{},disciplinas:{}};
-      snap.docs.forEach(d=>{const v=d.data();if(!v||!v.id)return;const c=v.tipo==="curso"?"cursos":v.tipo==="disciplina"?"disciplinas":null;if(!c)return;const o=clone(v);delete o.tipo;n[c][o.id]=o});
-      for(const c of ["cursos","disciplinas"]){pend.forEach(k=>{const [cc,id]=k.split("/");if(cc===c&&S[c][id])n[c][id]=S[c][id]});S[c]=n[c]}
+      const n={cursos:{},disciplinas:{}};let nc=null;
+      snap.docs.forEach(d=>{const v=d.data();if(!v||!v.id)return;if(v.tipo==="config"){const o=clone(v);delete o.tipo;delete o.id;nc=o;return}const c=v.tipo==="curso"?"cursos":v.tipo==="disciplina"?"disciplinas":null;if(!c)return;const o=clone(v);delete o.tipo;n[c][o.id]=o});
+      if(nc&&Array.isArray(nc.deptos)&&!pendCfg)S.cfg=nc;for(const c of ["cursos","disciplinas"]){pend.forEach(k=>{const [cc,id]=k.split("/");if(cc===c&&S[c][id])n[c][id]=S[c][id]});S[c]=n[c]}
       vazioNuvem=!snap.metadata.fromCache&&!snap.docs.length;
       lsSave();status("tudo salvo");renomeia();render();
     },()=>status("sincronização pausada · salvo neste aparelho"));
