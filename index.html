@@ -478,7 +478,7 @@ tfoot td{background:var(--soft);font-weight:700}
 .crk .rec{margin:0;align-self:center}
 .cv{margin:0;display:grid;justify-items:center;gap:2px}.cv svg{width:100%;height:auto;display:block}.cv figcaption{font-size:12px;color:var(--mute)}
 .cimg{filter:grayscale(1) contrast(.85) brightness(1.06);opacity:.62}
-.mreg{fill:var(--acc);fill-opacity:0;mix-blend-mode:multiply;transition:fill-opacity .25s}
+.mreg{fill:var(--acc);fill-opacity:0;mix-blend-mode:multiply;transition:fill-opacity .25s}.semfig .mreg{stroke:var(--mute);stroke-width:1.5;stroke-opacity:.5;fill-opacity:.06}
 .mreg.on{fill-opacity:calc(.18 + var(--v)*.72)}
 .mclk .mreg{cursor:pointer}.mclk .mreg:hover{fill-opacity:.25}.mclk .mreg.on:hover{fill-opacity:.95}
 .corpo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:440px;margin:0 auto}
@@ -695,7 +695,7 @@ const TEMAS={
     serie:['#8f2420','#2b2f36','#c4a265','#737a84','#b5bac0','#5a1512','#a6844a','#454c56']}};
 const FONTES={vinco:['Vinco (Russo One + Inter)',"'Russo One',sans-serif","'Inter',system-ui,sans-serif"],caderno:['Caderno (Lora + Comfortaa)',"'Lora',Georgia,serif","'Comfortaa',system-ui,sans-serif"],westworld:['Westworld (Syncopate + Inter)',"'Syncopate',sans-serif","'Inter',system-ui,sans-serif"],classico:['Clássico (Cinzel + Inter)',"'Cinzel',Georgia,serif","'Inter',system-ui,sans-serif"],moderno:['Moderno (Inter)',"'Inter',system-ui,sans-serif","'Inter',system-ui,sans-serif"]};
 const DEF_REF=[['Café da manhã','07:00'],['Lanche da manhã','10:00'],['Almoço','12:30'],['Lanche da tarde','16:00'],['Jantar','19:30'],['Ceia','22:00']];
-const DEF_HAB=[['06:00','Acordar + Banho',''],['06:20','Higiene bucal','Raspar a língua'],['06:30','Skincare diurno','Lavar + Protetor solar'],['07:00','Ir para o estágio',''],['15:00','Academia',''],['20:00','Leitura',''],['20:30','Higiene bucal','Fio dental'],['20:40','Skincare noturno','Lavar + Cicaplast + Vitacid'],['21:00','Deitar + Atualizar diário',''],['22:00','Dormir','']];
+const DEF_HAB=[['07:00','Acordar',''],['22:00','Dormir','']];
 /* cores: tiradas da capa e derivadas para o app inteiro */
 const h2r=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
 const r2h=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
@@ -723,31 +723,20 @@ const mesW=s=>addD(s,3); /* a semana pertence ao mês da sua quarta-feira */
 const fromKey=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const defCfg=()=>({projects:[['nut','Nutrição','Geral, consultório, e-book, aulas'],['ufrj','UFRJ','Estágio, TCC'],['seraf','Seraf','Internet'],['gael','Gael','Renda extra'],['conc','Concurso','UERJ/SES'],['leit','Leitura',''],['prog','Progressão','Atividades extra, aulas, programação']].map(([id,name,sub])=>({id,name,sub,meta:5})),tasks:[],pend:[],temas:{}});
+const defCfg=()=>({projects:[['a1','Estudos',''],['a2','Trabalho',''],['a3','Pessoal','']].map(([id,name,sub])=>({id,name,sub,meta:5})),tasks:[],pend:[],temas:{}});
 const emptyWeek=()=>({q:'',days:Array.from({length:7},()=>({obs:'',m:[],t:[],n:[]}))});
 const blank=()=>({id:uid(),p:'',t:'',done:false});
 const hoje0=()=>{const s=sunday(new Date());return s<INICIO?INICIO:s};
-let semModo='dia',aliView='hoje',aliDay=new Date().getDay(),capas={},cad=null,habEdit=false,aDay=new Date().getDay(),cfg=defCfg(),weeks={},view=hoje0(),tm=null,col=null,armed=null,actx=null,calOpen=false,calM=null,ag=null,tab='semana',selDay=key(sunday(new Date()))===key(view)?new Date().getDay():0,drag=null;
+let nomeConta='',semModo='dia',aliView='hoje',aliDay=new Date().getDay(),capas={},cad=null,habEdit=false,aDay=new Date().getDay(),cfg=defCfg(),weeks={},view=hoje0(),tm=null,col=null,armed=null,actx=null,calOpen=false,calM=null,ag=null,tab='semana',selDay=key(sunday(new Date()))===key(view)?new Date().getDay():0,drag=null;
 try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.cfg){cfg=s.cfg;weeks=s.weeks||{};capas=s.capas||{}}}catch(e){}
 try{tm=JSON.parse(localStorage.getItem(LT)||'null')}catch(e){}
 const mesHoje=()=>mk(mesW(sunday(new Date())));
 const fix=()=>{const antes=JSON.stringify(cfg);if(!cfg.plano||!Array.isArray(cfg.plano.refeicoes))cfg.plano={refeicoes:DEF_REF.map(([nome,hora])=>({id:uid(),nome,hora,itens:[]}))};cfg.compras=cfg.compras||{};cfg.temas=cfg.temas||{};cfg.pend=cfg.pend||[];cfg.tasks=cfg.tasks||[];cfg.temasC=cfg.temasC||{};cfg.fechados=cfg.fechados||[];cfg.aguaMeta=+cfg.aguaMeta||3;
-  if(!cfg.treino||!Array.isArray(cfg.treino.fichas))cfg.treino=defTreino();cfg.treino.exs=cfg.treino.exs||[];cfg.treino.desc=+cfg.treino.desc||90;if(cfg.treino.plano!=='upper-2026-12'){cfg.treino.fichas=defFichas();cfg.treino.plano='upper-2026-12'}
+  if(!cfg.treino||!Array.isArray(cfg.treino.fichas))cfg.treino=defTreino();cfg.treino.exs=cfg.treino.exs||[];cfg.treino.desc=+cfg.treino.desc||90;if(!cfg.treino.plano)cfg.treino.plano='upper-2026-12'
   if(!Array.isArray(cfg.habitos))cfg.habitos=DEF_HAB.map(([hora,nome,det])=>({id:uid(),hora,nome,det}));cfg.tasks.forEach(t=>{if(!t.mes)t.mes=mesHoje()});
   if(typeof pjFix==='function')pjFix();for(const k in cfg.temas)if(cfg.temas[k]==='caderno')cfg.temas[k]='natal';return antes!==JSON.stringify(cfg)};fix();
-/* plano base: Upper A–E do Lucas (blocos, abdominais e aeróbico) */
-function defFichas(){const B={
-  peito:['Peito',[['supino_reto','46'],['supino_incl','38'],['supino_decl','35']]],triceps:['Tríceps',[['triceps_polia'],['triceps_testa_unil']]],
-  quad:['Perna — Quadríceps',[['agach_smith'],['leg_press'],['extensora']]],ombros:['Ombros',[['elevacao_front'],['desenv_maquina'],['desenvolvimento']]],
-  biceps:['Bíceps',[['rosca_martelo_corda'],['rosca_halter_sup'],['rosca_inclinado']]],costas:['Costas',[['puxada'],['remada_cavalinho'],['remada_baixa_pron']]],
-  post:['Perna — Posterior + Glúteo',[['flexora'],['hip_thrust'],['adutora']]],abd:['Abdominais',[['abdominal'],['abd_infra'],['abd_obliquo'],['prancha']]]};
-  const bl=(k,n,extra)=>B[k][1].map(([e,o])=>({id:uid(),e,bloco:B[k][0]+(n?' '+n:''),obs:o||(extra&&extra[e])||'',series:3,reps:12,kg:null,inc:2.5,desc:null}));
-  return[['A','Peito, tríceps e quadríceps',[bl('peito',1),bl('triceps',1),bl('quad',1),bl('abd')],0],
-    ['B','Ombros, bíceps e costas',[bl('ombros',1),bl('biceps',1),bl('costas',1)],30],
-    ['C','Quadríceps, posterior e glúteo',[bl('quad',2),bl('post',1),bl('abd')],0],
-    ['D','Ombros, peito e tríceps',[bl('ombros',2,{desenvolvimento:'10:8:8 (5 kg)'}),bl('peito',2),bl('triceps',2)],30],
-    ['E','Bíceps, costas, posterior e glúteo',[bl('biceps',2),bl('costas',2),bl('post',2),bl('abd')],0]]
-   .map(([nome,titulo,ex,aer])=>({id:uid(),nome:'Upper '+nome,titulo,aerobico:aer||null,ex:ex.flat()}))}
+/* fichas de treino: ficam só nos seus dados (Firebase); o app começa sem fichas */
+function defFichas(){return[]}
 function defTreino(){return{desc:90,exs:[],plano:'upper-2026-12',fichas:defFichas()}}
 /* o Firestore não aceita lista dentro de lista: guarda [[a,b]] como [{_a:[a,b]}] e desfaz ao ler */
 function fsEnc(x){if(Array.isArray(x))return x.map(y=>Array.isArray(y)?{_a:fsEnc(y)}:fsEnc(y));if(x&&typeof x==='object'){const o={};for(const k in x)o[k]=fsEnc(x[k]);return o}return x}
@@ -783,6 +772,10 @@ async function flush(){
     falhas.delete(n);
     busy[n]=0}
   if(dirty.size)st=setTimeout(flush,1500);else say(falhas.size?'Algo não sincronizou · salvo neste aparelho':'Salvo ✓')}
+/* figuras do corpo: ficam nos seus dados (Firebase). Uma única vez, copia as imagens antigas do site, se ainda existirem */
+async function migraFig(){for(const[k,f]of[['corpo-f','capas/corpo-frente.webp'],['corpo-b','capas/corpo-costas.webp']]){if(capas[k])continue;
+  try{const r=await fetch(f,{cache:'no-store'});if(!r.ok)continue;const bl=await r.blob();const u=await new Promise((ok,er)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=er;fr.readAsDataURL(bl)});
+    if(String(u).startsWith('data:image/')){capas[k]=u;save('capa-'+k);if(typeof renderTreino==='function')renderTreino()}}catch(e){}}}
 const saveTm=()=>{try{localStorage.setItem(LT,JSON.stringify(tm))}catch(e){}};
 
 /* ---------- tema ---------- */
@@ -908,7 +901,7 @@ function renderCapa(){
   const frase=[tot?`${tot} pomodoros`:'',aguaT?`${lt(aguaT)} litros de água`:'',trs.length?`${trs.length} ${trs.length===1?'treino':'treinos'}`:''].filter(Boolean);
   if(habRO){habRO.disconnect();habRO=null}
   $('p-capa').innerHTML=`<div class="dash cpv">
-    <header class="cp-card cp-oi"><h2 class="dt">${sauda}, ${esc(cfg.nome||'Lucas')}</h2><p class="sub">${MESES[m.getMonth()]} de ${m.getFullYear()} · ${frase.length?'até agora, '+frase.join(', ').replace(/, ([^,]*)$/,' e $1')+'.':'um mês novo em folha.'}</p></header>
+    <header class="cp-card cp-oi"><h2 class="dt">${sauda}${(cfg.nome||nomeConta)?', '+esc(cfg.nome||nomeConta):''}</h2><p class="sub">${MESES[m.getMonth()]} de ${m.getFullYear()} · ${frase.length?'até agora, '+frase.join(', ').replace(/, ([^,]*)$/,' e $1')+'.':'um mês novo em folha.'}</p></header>
     <div class="cp-row r1"><section class="dbk cp-card cpb-dia"><h3 class="dh3">Calendário do mês</h3><p class="sub dsb">${MESES[m.getMonth()]} de ${m.getFullYear()}</p>${diario}</section><section class="dbk cp-card cpb-dest"><h3 class="dh3">Destaques</h3><p class="sub dsb">O mês em frases</p>${D.length?`<div class="cp-ds">${D.map(([ic,v,u,tx])=>`<div class="cp-dc"><i class="cp-ic ${ic}">${ICO[ic]}</i><b>${v}</b><span>${u}</span><p>${tx}</p></div>`).join('')}</div>`:'<p class="sub">Os destaques aparecem conforme o mês anda.</p>'}</section></div>
     <div class="cp-row r2"><section class="dbk cp-card cpb-alvo"><h3 class="dh3">Anéis do mês</h3><p class="sub dsb">Cada anel fecha quando você cumpre o combinado</p><div class="cp-av2">${anel(aneis)}<ul class="cp-ll">${aneis.map(x=>`<li><i style="background:${x.cor}"></i><b>${x.n}</b><em>${x.v==null?'—':x.v+'%'}</em><small>${x.d}</small></li>`).join('')}</ul></div></section><section class="dbk cp-card cpb-foco"><h3 class="dh3">Foco por atividade</h3><p class="sub dsb">Um quadradinho = um pomodoro</p>${foco}</section></div>
     <section class="dbk cp-card cpb-hab dhb">${blocoHab(semanasDoMes(mm))}</section><section class="dbk cp-card cpb-ha"><h3 class="dh3">Hidratação e alimentação</h3><p class="sub dsb">Cada quadradinho azul = 1 litro (enche de baixo para cima) · toque para registrar</p>${ha}</section>
@@ -1159,9 +1152,9 @@ const MUSC={peitoral:['Peitoral (inteiro)',['peitoral_sup','peitoral','peitoral_
   quadriceps:['Quadríceps',['reto_femoral','vasto_lat','vasto_med'],[]],gluteo:['Glúteo máximo',[],['gluteo']],gluteo_medio:['Glúteo médio',[],['gluteo_medio']],
   abdutores:['Abdutores (TFL)',[],['abdutores']],adutores:['Adutores',['adutores'],['adutores']],isquios:['Posteriores de coxa',[],['isquios']],
   panturrilha:['Panturrilha',['panturrilha'],['panturrilha']],tibial:['Tibial anterior',['tibial'],[]]};
-/* mesma ordem do livro de referência do Lucas: 1 Ombro, 2 Tórax, 3 Costas, 4 Braços, 5 Pernas, 6 Abdominais */
+/* mesma ordem do livro de referência: 1 Ombro, 2 Tórax, 3 Costas, 4 Braços, 5 Pernas, 6 Abdominais */
 const GRUPOS=[['1 · Ombro',['deltoide_ant','deltoide_lat','deltoide_post']],['2 · Tórax',['peitoral','peitoral_sup','peitoral_med','peitoral_inf','serratil']],['3 · Costas',['dorsal','trapezio','redondo','lombar']],['4 · Braços',['biceps','triceps','antebraco']],['5 · Pernas',['quadriceps','isquios','gluteo','gluteo_medio','abdutores','adutores','panturrilha','tibial']],['6 · Abdominais',['abdome','obliquo']]];
-/* livro de referência: seção e página de cada exercício (o Lucas completa aos poucos) */
+/* livro de referência: seção e página de cada exercício (completado aos poucos) */
 const LIVRO={supino_incl:['Tórax, parte superior',40],supino_incl_h:['Tórax, parte superior',42],crucifixo_incl:['Tórax, parte superior',44],crossover_baixo:['Tórax, parte superior',46],
   supino_reto:['Tórax, parte média',48],supino_halter:['Tórax, parte média',50],crucifixo:['Tórax, parte média',52],peck_deck:['Tórax, parte média',54],
   supino_decl:['Tórax, parte inferior',56],crucifixo_decl:['Tórax, parte inferior',58],crossover:['Tórax, parte inferior',60],paralelas:['Tórax, parte inferior',62]};
@@ -1228,8 +1221,8 @@ function muscSemana(w){const c={};Object.values(trW(w)).forEach(s=>{if(s.tipo!==
 /* mapa do corpo: lv = {músculo: intensidade de 0 a 1} */
 function corpo(lv,o={}){const reg={f:{},b:{}};for(const[m,v]of Object.entries(lv)){const M=MUSC[m];if(!M||!v)continue;M[1].forEach(r=>reg.f[r]=Math.max(reg.f[r]||0,v));M[2].forEach(r=>reg.b[r]=Math.max(reg.b[r]||0,v))}
   const sel=o.sel?MUSC[o.sel]:null;
-  const vista=(V,img,R,lab,lado)=>`<figure class="cv"><svg viewBox="0 0 ${V.w} ${V.h}" role="img" aria-label="${lab}"><image href="${img}" width="${V.w}" height="${V.h}" class="cimg"/>${Object.entries(V.p).map(([r,d])=>{const v=R[r]||0,ms=regMusc(r,lado);return `<path d="${d}" class="mreg${v?' on':''}" style="--v:${v.toFixed(2)}"${o.click?` data-act="trmus" data-m="${ms}"`:''}><title>${esc(mNome(ms))}</title></path>`}).join('')}</svg><figcaption>${lab}</figcaption></figure>`;
-  return `<div class="corpo${o.pq?' pq':''}${o.click?' mclk':''}">${vista(TFRENTE,'capas/corpo-frente.webp',reg.f,'Frente','f')}${vista(TCOSTAS,'capas/corpo-costas.webp',reg.b,'Costas','b')}</div>`}
+  const vista=(V,img,R,lab,lado)=>`<figure class="cv"><svg viewBox="0 0 ${V.w} ${V.h}" role="img" aria-label="${lab}">${img?`<image href="${img}" width="${V.w}" height="${V.h}" class="cimg"/>`:''}${Object.entries(V.p).map(([r,d])=>{const v=R[r]||0,ms=regMusc(r,lado);return `<path d="${d}" class="mreg${v?' on':''}" style="--v:${v.toFixed(2)}"${o.click?` data-act="trmus" data-m="${ms}"`:''}><title>${esc(mNome(ms))}</title></path>`}).join('')}</svg><figcaption>${lab}</figcaption></figure>`;
+  return `<div class="corpo${o.pq?' pq':''}${o.click?' mclk':''}${capas['corpo-f']?'':' semfig'}">${vista(TFRENTE,capas['corpo-f']||'',reg.f,'Frente','f')}${vista(TCOSTAS,capas['corpo-b']||'',reg.b,'Costas','b')}</div>`}
 function regMusc(r,lado){let best=null;for(const[m,M]of Object.entries(MUSC)){const L=lado==='f'?M[1]:M[2];if(L.includes(r)&&(!best||L.length<(lado==='f'?MUSC[best][1]:MUSC[best][2]).length))best=m}return best||r}
 const lvEx=e=>{const o={};e.s.forEach(m=>o[m]=.3);e.p.forEach(m=>o[m]=1);return o};
 const legCorpo='<p class="mlg"><span><i></i>principal</span><span><i class="s2"></i>secundário</span></p>';
@@ -1647,11 +1640,11 @@ function liveFrom(sn){let ch=false;
   lb.onclick=()=>{if(auth.currentUser){auth.signOut();return}const pr=new firebase.auth.GoogleAuthProvider();
     auth.signInWithPopup(pr).catch(err=>{if(err&&(err.code==='auth/popup-blocked'||err.code==='auth/operation-not-supported-in-this-environment'))auth.signInWithRedirect(pr);else if(!err||err.code!=='auth/popup-closed-by-user')toast('Não foi possível entrar: '+(err&&err.code||'erro'))})};
   let unsub=null;
-  auth.onAuthStateChanged(async u=>{
+  auth.onAuthStateChanged(async u=>{nomeConta=u&&u.displayName?String(u.displayName).trim().split(/\s+/)[0]:'';
     if(unsub){unsub();unsub=null}col=null;lb.textContent=u?'Sair':'Entrar com Google';
     if(!u){say('Salvo neste aparelho · entre para sincronizar');return}
     const c=fs.collection('users').doc(u.uid).collection('pomo');say('Conectando…');
-    try{const snap=await c.get();col=c;loadFrom(snap.docs);unsub=c.onSnapshot(liveFrom,()=>say('Sincronização pausada · salvo neste aparelho'))}
+    try{const snap=await c.get();col=c;loadFrom(snap.docs);migraFig();unsub=c.onSnapshot(liveFrom,()=>say('Sincronização pausada · salvo neste aparelho'))}
     catch(e){say('Sem sincronizar · salvo neste aparelho')}});
 })();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1662,21 +1655,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 const S=(nome,site)=>({nome,site});
 const C=(email,acesso,contato)=>({email,acesso,contato,senha:null});
 const OBRA=(id,emoji,titulo,status,disp)=>({id,emoji,titulo,url:'',campos:[['Status',status],['Disponível',disp],['Resumo','']]});
-const SEED={cofre:null,ids:[
- {id:'pessoal',nome:'Lucas Oliveira',papel:'Pessoal',cor:'#9a938a',contas:[C('lucas@gmail.com',true,true)],links:[],secoes:[],
-  notas:[{id:'n1',txt:'Comprar passagem',feito:false,pomo:false}],
-  servicos:[S('Gmail','mail.google.com'),S('Netflix','netflix.com'),S('Pinterest','pinterest.com'),S('Instagram','instagram.com'),S('ChatGPT','chatgpt.com'),S('YouTube','youtube.com'),S('Canva','canva.com')]},
- {id:'dev',nome:'Lucas Olizza',papel:'Desenvolvedor',cor:'#4f6d8a',contas:[C('Olizza@gmail.com',true,false)],links:[],secoes:[],notas:[],servicos:[]},
- {id:'creator',nome:'Lucas Seraf',papel:'Creator',cor:'#52b788',contas:[C('Olizza@gmail.com',true,false)],links:[],secoes:[],
-  notas:[{id:'n2',txt:'Comprar um tripé',feito:false,pomo:false}],servicos:[]},
- {id:'nutrisef',nome:'Nutrisef',papel:'Consultório',cor:'#032809',contas:[C('',true,false)],links:[],secoes:[],notas:[],servicos:[]},
- {id:'gael',nome:'Gael Castilho',papel:'Escritor',cor:'#7d9cc4',contas:[C('olizza@gmail.com',true,false),C('gael@gmail.com',false,true)],
-  links:[{nome:'Wattpad',url:'https://www.wattpad.com',emoji:''}],
-  secoes:[{id:'s1',titulo:'Obras',cards:[OBRA('o1','🇺🇸','O Idiota Americano','Em revisão','Wattpad'),OBRA('o2','🤖','Projeto Echo','Pré-produção',''),OBRA('o3','🧜','Conto de Y','Precisa de revisão','Wattpad'),OBRA('o4','🙅','O Despertar de Raoni','Pré-produção','')]}],
-  notas:[],servicos:[]},
- {id:'unisef',nome:'UNISEF',papel:'Estudos',cor:'#9a3b26',contas:[C('',true,false)],links:[],secoes:[],notas:[],servicos:[]},
- {id:'questuerj',nome:'QuestUERJ',papel:'Ensino',cor:'#e0b92e',contas:[C('',true,false)],links:[],secoes:[],notas:[],servicos:[]}
-]};
+const SEED={cofre:null,ids:[]};
 function pjFix(){const antes=JSON.stringify(cfg.hub||null);
   if(!cfg.hub||!Array.isArray(cfg.hub.ids))cfg.hub=JSON.parse(JSON.stringify(SEED));
   if(!cfg.hub.exVinco){cfg.hub.exVinco=1;let a=cfg.projects.find(p=>String(p.name).trim().toLowerCase()==='vinco');
