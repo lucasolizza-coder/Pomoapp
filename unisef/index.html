@@ -6,7 +6,7 @@
 <title>UNISEF</title>
 <link rel="icon" href="brasao-p.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Playfair+Display:wght@900&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F6F2EF,#191215);--card:light-dark(#fffdfb,#221a1d);--ink:light-dark(#30272B,#F3ECE8);--soft:light-dark(#76686c,#b4a6aa);--line:light-dark(#e4d9d3,#3a2d32);--acc:light-dark(#542536,#e3bccb);--acc2:light-dark(#783E50,#c98fa2);--gold:#D6BC86;--goldk:light-dark(#8a6d33,#D6BC86);--track:light-dark(#ebe2dc,#33272c);--tint:light-dark(#f0e7e1,#2a1f23)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -80,12 +80,42 @@ header.top .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;fl
 .dep .dcap{display:block;width:calc(100% + 40px);margin:0 -20px;height:120px;object-fit:cover;object-position:center 60%}
 .dep.cap .em{margin-top:-21px;background:var(--card);box-shadow:0 0 0 3px var(--card)}
 .dep.vz{background:transparent}.dep.vz h3{color:var(--soft)}.dep.vz .em{color:var(--soft)}
+/* ===== capa em estilo jornal ===== */
+.mast{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(16px,3vw,40px);align-items:center}
+.mcol{min-width:0}
+.mtop{display:flex;justify-content:space-between;align-items:baseline;gap:6px 18px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.mk{font:italic 400 clamp(16px,1.6vw,20px)/1.2 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.mc,.me{font:500 12px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.mtt{font:900 clamp(34px,calc((100vw - 360px) / 10),88px)/1 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:.01em;color:var(--acc);margin:10px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line);text-shadow:1px 1px 0 var(--bg),2.5px 2.5px 0 color-mix(in srgb,var(--acc) 35%,transparent);white-space:nowrap}
+.mast .brasao{width:clamp(76px,11vw,140px);grid-row:1;grid-column:2}
+.msub{grid-column:1/-1;margin:14px 0 0;font:italic 400 clamp(17px,1.7vw,21px)/1.35 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.mbar{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px clamp(4px,2vw,22px);margin-top:26px}
+.mbar .cont{border:0;background:none;padding:0;margin:0;max-width:none;border-radius:0;gap:10px;flex-wrap:wrap}
+.mbar .cont .k{text-transform:uppercase;letter-spacing:.05em;color:var(--ink);font-size:13px}
+.mbar .cont b{font-size:16px}.mbar .cont .seta{margin-left:6px;padding-left:12px;border-left:1px solid var(--gold)}
+.filt{display:flex;gap:4px 14px;flex-wrap:wrap}
+.filt button{border:0;background:none;font:400 16px Inter,sans-serif;color:var(--ink);padding:6px 2px;min-height:40px;cursor:pointer;white-space:nowrap}
+.filt button[aria-pressed=true]{color:var(--acc);font-weight:600}
+.filt button:hover{color:var(--acc)}
+.deps{margin-top:18px;gap:16px}
+.dep{padding:16px 16px 20px;border-radius:8px;gap:2px;background:var(--card);border:1px solid var(--line)}
+.dep.vz{background:var(--card)}.dep.vz h3{color:var(--ink)}
+.dep .dimg{height:112px;border-radius:6px;overflow:hidden;margin-bottom:14px;background:var(--tint);display:grid;place-items:center}
+.dep .dimg img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.dep .dimg .em{margin:0;width:52px;height:52px;background:var(--card)}
+.dep h3{font:700 clamp(22px,2vw,27px)/1.15 "Source Serif 4",Georgia,serif;color:var(--ink);letter-spacing:-.005em}
+.dep .s{color:var(--ink);font-size:14px;min-height:0}
+.dep .etq{align-self:flex-start;font-size:13px;background:color-mix(in srgb,var(--gold) 35%,transparent);color:var(--acc);border-radius:6px;padding:2px 10px;margin-top:4px}
+.dep .nn{margin-top:auto;padding-top:18px;text-align:center;color:var(--ink);font-size:14px}
+.dep .line{margin-top:10px}
+@media(max-width:600px){.mtop{justify-content:flex-start}.mtop .mc,.mtop .me{font-size:10.5px}.mtt{font-size:calc((100vw - 40px) / 10.6)}.mast{grid-template-columns:minmax(0,1fr)}.mast .brasao{display:none}.mtt{text-shadow:1px 1px 0 color-mix(in srgb,var(--acc) 30%,transparent)}.mbar .cont .seta{border-left:0;padding-left:0;margin-left:0}.mbar{padding:10px 0}.filt button{font-size:14px}}
 </style>
 <main id="vDeptos" class="wrap page">
-  <div class="intro"><div><div class="k">Seu banco de estudos</div>
-  <h1 class="ttl">Departamentos</h1>
-  <p class="meta" style="margin:0;max-width:58ch">Escolha um departamento para ver as disciplinas e os cursos dele.</p></div>
-  <img class="brasao" src="brasao.png" width="132" height="132" alt="Brasão da UNISEF: escudo vinho com tocha, livro aberto e louros dourados"></div>
+  <header class="mast"><div class="mcol">
+    <div class="mtop"><span class="mk">Seu banco de estudos</span><span class="mc">Suplemento acadêmico · Rio de Janeiro</span><span class="me">Edição especial</span></div>
+    <h1 class="mtt">Departamentos</h1></div>
+    <img class="brasao" src="brasao.png" width="140" height="140" alt="Brasão da UNISEF: escudo vinho com tocha, livro aberto e louros dourados">
+    <p class="msub">Escolha um departamento para ver as disciplinas e os cursos dele.</p></header>
   <div id="contD"></div>
   <div class="deps" id="deptos"></div>
 </main>
@@ -312,7 +342,7 @@ dialog label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
 const DEPTOS=["Introdução Básica","Nutrição","Computação","Comunicação","Administração","Biologia sintética"];
 const CAPA={"Nutrição":"capa-nutricao","Introdução Básica":"capa-basica"};
 const CAPA_ALT={"Nutrição":"Mesa com salmão, frutas vermelhas, folhas e aveia diante de um campus com pista de corrida","Introdução Básica":"Bancada de laboratório com tubos de ensaio e frascos, moléculas, células e hélices de DNA"};
-const SUBT={"Introdução Básica":"QuestUERJ · Biologia & Química","Biologia sintética":"Hobby"};
+const SUBT={"Introdução Básica":"QuestUERJ · Biologia & Química"},ETQ={"Biologia sintética":"Hobby"};let filtroDep="todos";
 const PREF={"Nutrição":"NUT","Computação":"CMP","Comunicação":"COM","Administração":"ADM","Introdução Básica":"BAS","Biologia sintética":"BIO"};
 const IC={
  "Nutrição":'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',
@@ -398,16 +428,17 @@ const cursoRow=c=>{const p=prog(c),d=discDe(c);return `<li><a class="rw" href="#
 
 /* ---------- telas ---------- */
 function vDeptos(){
-  $("contD").innerHTML=(vazioNuvem&&!Object.keys(S.disciplinas).length?`<div class="aviso"><span><b style="font-weight:500">Sua UNISEF na nuvem ainda está vazia.</b><br><span class="mut">Traga as disciplinas e cursos que você montou na versão do Claude.</span></span><button class="btn" data-x="trazer">Trazer meus dados</button></div>`:"")+continuar();
+  $("contD").innerHTML=(vazioNuvem&&!Object.keys(S.disciplinas).length?`<div class="aviso"><span><b style="font-weight:500">Sua UNISEF na nuvem ainda está vazia.</b><br><span class="mut">Traga as disciplinas e cursos que você montou na versão do Claude.</span></span><button class="btn" data-x="trazer">Trazer meus dados</button></div>`:"")+`<div class="mbar">${continuar()||'<span class="mut">Nada em andamento agora.</span>'}<div class="filt" role="group" aria-label="Filtrar departamentos">${[["todos","Todos"],["and","Em andamento"],["vz","Vazios"]].map(([v,l])=>`<button data-x="fdep" data-v="${v}" aria-pressed="${filtroDep===v}">[ ${l} ]</button>`).join("")}</div></div>`;
   $("deptos").innerHTML=deptos().map(d=>{
     const ds=discs().filter(x=>x.depto===d),cs=cursos().filter(c=>c.area===d),s=soma(cs),vz=!ds.length&&!cs.length;
-    return `<a class="dep${vz?" vz":""}${CAPA[d]?" cap":""}" href="#depto-${slug(d)}">${CAPA[d]?`<img class="dcap" src="${CAPA[d]}-p.jpg" alt="" loading="lazy">`:""}<span class="em">${icon(d)}</span><h3>${esc(d)}${PREF[d]?` <span class="sig">${PREF[d]}</span>`:""}</h3><span class="s">${esc(SUBT[d]||"")}</span><span class="nn">${vz?"Ainda vazio":`${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}`}</span>${s.t?line(s.pct):""}</a>`;
+    if(filtroDep==="vz"&&!vz||filtroDep==="and"&&vz)return "";
+    return `<a class="dep${vz?" vz":""}" href="#depto-${slug(d)}"><span class="dimg">${CAPA[d]?`<img src="${CAPA[d]}-p.jpg" alt="" loading="lazy">`:`<span class="em">${icon(d)}</span>`}</span><h3>${esc(d)}</h3>${SUBT[d]?`<span class="s">${esc(SUBT[d])}</span>`:""}${ETQ[d]?`<span class="etq">${esc(ETQ[d])}</span>`:""}<span class="nn">${vz?"Ainda vazio":`${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}`}</span>${s.t?line(s.pct):""}</a>`;
   }).join("");
 }
 function vDepto(d){
   const ds=discs().filter(x=>x.depto===d),cs=cursos().filter(c=>c.area===d),livres=cs.filter(c=>!discDe(c)),s=soma(cs);
   $("vDepto").innerHTML=`<div class="crumb"><a href="#inicio">Departamentos</a></div>
-  ${CAPA[d]?`<div class="hcap"><img src="${CAPA[d]}.jpg" alt="${esc(CAPA_ALT[d]||"")}"><div><span class="em">${icon(d)}</span><h1 class="ttl">${esc(d)}${PREF[d]?`<span class="sig">${PREF[d]}</span>`:""}</h1></div></div>`:`<div style="display:flex;align-items:center;gap:14px;margin-top:10px"><span class="dep" style="padding:0;border:0;background:none"><span class="em" style="margin:0">${icon(d)}</span></span><h1 class="ttl" style="margin:0">${esc(d)}${PREF[d]?`<span class="sig">${PREF[d]}</span>`:""}</h1></div>`}
+  ${CAPA[d]?`<div class="hcap"><img src="${CAPA[d]}.jpg" alt="${esc(CAPA_ALT[d]||"")}"><div><span class="em">${icon(d)}</span><h1 class="ttl">${esc(d)}</h1></div></div>`:`<div style="display:flex;align-items:center;gap:14px;margin-top:10px"><span class="dep" style="padding:0;border:0;background:none"><span class="em" style="margin:0">${icon(d)}</span></span><h1 class="ttl" style="margin:0">${esc(d)}</h1></div>`}
   <div class="meta" style="margin-top:8px">${SUBT[d]?esc(SUBT[d])+" · ":""}${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}${s.t?` · ${s.pct}% concluído`:""}</div>
   <div class="acts"><button class="lk" data-novo="disc">+ Nova disciplina</button><button class="lk" data-novo="curso">+ Curso livre</button></div>
   <div class="sh"><h2>Grade de disciplinas</h2><span class="resumo">${pl(ds.length,"disciplina")}</span></div>
@@ -673,6 +704,7 @@ async function trazer(dados){
 }
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-x]");if(!b)return;
   if(b.dataset.x==="baixar")baixar();
+  if(b.dataset.x==="fdep"){filtroDep=b.dataset.v;render();return}
   if(b.dataset.x==="trazer"){b.disabled=true;try{const r=await fetch("dados-iniciais.json",{cache:"no-store"});await trazer(await r.json())}catch(err){toast("Não consegui trazer os dados",null);b.disabled=false}}
   if(b.dataset.x==="login"){const pr=new firebase.auth.GoogleAuthProvider();firebase.auth().signInWithPopup(pr).catch(er=>{if(er&&(er.code==="auth/popup-blocked"||er.code==="auth/operation-not-supported-in-this-environment"))firebase.auth().signInWithRedirect(pr)})}
 });
