@@ -140,6 +140,10 @@ header.top .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;fl
 .gr .ring{margin-bottom:6px}.gr .ring text{font-size:19px}
 .gr .cod{font-size:12px;color:var(--goldk);font-weight:600;letter-spacing:.06em}
 .gr h3{font-size:19px;line-height:1.2}
+.gr .appic{width:104px;height:104px;margin-bottom:6px;display:grid;place-items:center;border-radius:50%;background:var(--tint);color:var(--acc)}
+.gr .appic svg{width:46px;height:46px}
+.gr .sub{font-size:13px;color:var(--soft);line-height:1.3}
+@media(max-width:520px){.gr .appic{width:84px;height:84px}}
 @media(max-width:520px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gr{padding:16px 8px}.gr h3{font-size:16px}.gr .ring{width:84px;height:84px}}
 .cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .cs a{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
@@ -458,16 +462,20 @@ function formDep(d,usado){const x=dc(d),L=S.cfg.deptos||[],i=L.findIndex(y=>y.no
     <div class="fbot"><button class="btn" data-x="okDep" data-d="${esc(d)}">Salvar</button>
     ${i>0?`<button class="lk" data-x="movDep" data-d="${esc(d)}" data-v="-1">↑ Subir</button>`:""}${i>=0&&i<L.length-1?`<button class="lk" data-x="movDep" data-d="${esc(d)}" data-v="1">↓ Descer</button>`:""}
     ${usado?`<span class="mut sm">Para apagar, o departamento precisa estar vazio.</span>`:`<button class="lk" data-x="delDep" data-d="${esc(d)}" style="color:var(--soft)">Apagar departamento</button>`}</div></div>`}
+/* ATALHOS: apps independentes guardados em subpastas da UNISEF (cada um funciona sozinho). */
+const ATALHOS=[{depto:"introducao-basica",nome:"QUESTUERJ",sub:"Questões discursivas da UERJ",href:"questuerj/",cod:"APP"}];
+const appIc=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6v2H9z"/><path d="M8.5 11l1.5 1.5 3-3"/><path d="M8.5 16.5h7"/></svg>`;
+const atalhosDe=d=>ATALHOS.filter(a=>a.depto===slug(d));
 function vDepto(d){
-  const ds=discs().filter(x=>x.depto===d),cs=cursos().filter(c=>c.area===d),livres=cs.filter(c=>!discDe(c)),s=soma(cs);
+  const ds=discs().filter(x=>x.depto===d),cs=cursos().filter(c=>c.area===d),livres=cs.filter(c=>!discDe(c)),s=soma(cs),at=atalhosDe(d);
   $("vDepto").innerHTML=`<div class="crumb"><a href="#inicio">Departamentos</a></div>
   ${dc(d).capa?`<div class="hcap"><img src="${esc(dc(d).capa)}.jpg" alt="${esc(dc(d).alt||"")}"><div><span class="em">${icon(d)}</span><h1 class="ttl">${esc(d)}</h1></div></div>`:`<div style="display:flex;align-items:center;gap:14px;margin-top:10px"><span class="dep" style="padding:0;border:0;background:none"><span class="em" style="margin:0">${icon(d)}</span></span><h1 class="ttl" style="margin:0">${esc(d)}</h1></div>`}
   <div class="meta" style="margin-top:8px">${dc(d).sub?esc(dc(d).sub)+" · ":""}${pl(ds.length,"disciplina")} · ${pl(cs.length,"curso")}${s.t?` · ${s.pct}% concluído`:""}</div>
   <div class="acts"><button class="lk" data-novo="disc">+ Nova disciplina</button><button class="lk" data-novo="curso">+ Curso livre</button><button class="lk" data-x="edDep" data-d="${esc(d)}">${edDep===d?"Fechar edição":"Editar departamento"}</button></div>
   ${edDep===d?formDep(d,ds.length+cs.length):""}
   <div class="sh"><h2>Grade de disciplinas</h2><span class="resumo">${pl(ds.length,"disciplina")}</span></div>
-  ${ds.length?`<ol class="grade">${ds.map(x=>{const xs=soma(cursosDaDisc(x)),p=xs.t?xs.pct:0;
-    return `<li><a class="gr${p>=100?" ok":""}" href="#disc-${esc(x.id)}">${ring(p,104)}<span class="cod">${esc(codigo(x))}</span><h3>${esc(x.nome)}</h3></a></li>`}).join("")}</ol>`:`<div class="vazio">Nenhuma disciplina aqui ainda. Use “+ Nova disciplina”.</div>`}
+  ${ds.length||at.length?`<ol class="grade">${ds.map(x=>{const xs=soma(cursosDaDisc(x)),p=xs.t?xs.pct:0;
+    return `<li><a class="gr${p>=100?" ok":""}" href="#disc-${esc(x.id)}">${ring(p,104)}<span class="cod">${esc(codigo(x))}</span><h3>${esc(x.nome)}</h3></a></li>`}).join("")}${at.map(a=>`<li><a class="gr" href="${esc(a.href)}"${window.top!==window?' target="_blank" rel="noopener"':""}><span class="appic">${appIc}</span><span class="cod">${esc(a.cod)}</span><h3>${esc(a.nome)}</h3><span class="sub">${esc(a.sub)}</span></a></li>`).join("")}</ol>`:`<div class="vazio">Nenhuma disciplina aqui ainda. Use “+ Nova disciplina”.</div>`}
   ${livres.length?`<div class="sh"><h2>Cursos livres</h2><span class="resumo">fora de uma disciplina</span></div><ul class="rows">${livres.map(cursoRow).join("")}</ul>`:""}`;
 }
 function vDisc(x){
