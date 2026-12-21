@@ -55,15 +55,30 @@ header.top .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;fl
 <header class="top"><div class="wrap">
   <a class="logo" href="#inicio"><img src="brasao-p.png" width="34" height="34" alt="">UNISEF</a>
   <nav class="tabs"><a href="#inicio" id="tD">Departamentos</a><a href="#cursos" id="tC">Meus cursos</a></nav>
-  <span class="save" id="save">carregando…</span><button class="lk" id="entrar" data-x="login" hidden>Entrar com Google</button>
+  <span class="save" id="save">carregando…</span><button class="edbt" id="edbt" data-x="modoEd" aria-pressed="false" title="Modo edição"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Editar</span></button><button class="lk" id="entrar" data-x="login" hidden>Entrar com Google</button>
 </div></header>
 
+<style>
+/* ===== modo edição: os controles de edição só aparecem quando ligado ===== */
+.edbt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;color:var(--soft);cursor:pointer}
+.edbt:hover{color:var(--acc);border-color:var(--acc2)}
+html.ed .edbt{background:var(--gold);border-color:var(--gold);color:#30272B;font-weight:600}
+html.ed header.top{box-shadow:inset 0 -3px 0 var(--gold)}
+html:not(.ed) :is([data-novo],[data-x="novoDep"],[data-x="edDep"],[data-x="delDep"],[data-act="editD"],[data-act="delD"],[data-act="em"],[data-act="bib"],[data-act="editC"],[data-act="delC"],[data-act="delaula"],[data-act="addex"],[data-act="delex"],[data-act="trocaS"],[data-act="tiraS"],[data-act="edM"],[data-act="delM"],[data-act="novoM"],[data-act="delA"],[data-act="orient"],[data-f="link"],.add,.addS,.slots,.dact:empty){display:none!important}
+html:not(.ed) :is(.tit,.ttlin){pointer-events:none;border-color:transparent!important}
+</style>
 <style>
 .intro{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .brasao{flex:none;width:132px;height:auto}
 @media(max-width:600px){.brasao{width:84px}}
 .cont{display:flex;align-items:center;gap:14px;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 18px;margin-top:28px;max-width:640px}
 .cont:hover{border-color:var(--acc2)}
+/* "Continuar" pintado: faixa vinho com dourado */
+.cont,.mbar .cont{background:linear-gradient(100deg,#542536,#783E50);color:#F6F2EF;border:0;border-radius:12px;padding:12px 18px;box-shadow:0 8px 22px -14px rgba(84,37,54,.8);transition:transform .15s,box-shadow .15s}
+.cont:hover,.mbar .cont:hover{transform:translateY(-1px);box-shadow:0 12px 26px -14px rgba(84,37,54,.9)}
+.cont .k,.mbar .cont .k{color:#D6BC86;font-weight:600}
+.cont .mut{color:#e6d3d9}
+.cont .seta,.mbar .cont .seta{color:#D6BC86;font-weight:600}
 .cont b{font-weight:500}
 .cont .seta{margin-left:auto;color:var(--goldk);white-space:nowrap}
 .deps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
@@ -91,15 +106,15 @@ header.top .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;fl
 .mast{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(16px,3vw,40px);align-items:center}
 .mcol{min-width:0}
 .mtop{display:flex;justify-content:space-between;align-items:baseline;gap:6px 18px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.mk{font:italic 400 clamp(16px,1.6vw,20px)/1.2 "Source Serif 4",Georgia,serif;color:var(--ink)}
-.mc,.me{font:500 12px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.mk{font:italic 400 clamp(16px,1.6vw,20px)/1.2 "Source Serif 4",Georgia,serif;color:light-dark(#a8a09c,#7f7378)}
+.mc,.me{font:500 12px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#a8a09c,#7f7378)}
 .mtt{font:900 clamp(34px,calc((100vw - 360px) / 10),88px)/1 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:.01em;color:var(--acc);margin:10px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line);text-shadow:1px 1px 0 var(--bg),2.5px 2.5px 0 color-mix(in srgb,var(--acc) 35%,transparent);white-space:nowrap}
 .mast .brasao{width:clamp(76px,11vw,140px);grid-row:1;grid-column:2}
 .msub{grid-column:1/-1;margin:14px 0 0;font:italic 400 clamp(17px,1.7vw,21px)/1.35 "Source Serif 4",Georgia,serif;color:var(--ink)}
 .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px clamp(4px,2vw,22px);margin-top:26px}
-.mbar .cont{border:0;background:none;padding:0;margin:0;max-width:none;border-radius:0;gap:10px;flex-wrap:wrap}
-.mbar .cont .k{text-transform:uppercase;letter-spacing:.05em;color:var(--ink);font-size:13px}
-.mbar .cont b{font-size:16px}.mbar .cont .seta{margin-left:6px;padding-left:12px;border-left:1px solid var(--gold)}
+.mbar .cont{border:0;margin:0;max-width:none;gap:10px;flex-wrap:wrap}
+.mbar .cont .k{text-transform:uppercase;letter-spacing:.05em;font-size:13px}
+.mbar .cont b{font-size:16px}.mbar .cont .seta{margin-left:auto;padding-left:12px;border-left:1px solid color-mix(in srgb,var(--gold) 60%,transparent)}
 .filt{display:flex;gap:4px 14px;flex-wrap:wrap}
 .filt button{border:0;background:none;font:400 16px Inter,sans-serif;color:var(--ink);padding:6px 2px;min-height:40px;cursor:pointer;white-space:nowrap}
 .filt button[aria-pressed=true]{color:var(--acc);font-weight:600}
@@ -614,6 +629,7 @@ const rota=()=>{const h=location.hash.slice(1);let m;
 const editando=()=>{const f=document.activeElement;return !!(f&&f.closest&&f.closest("main")&&(f.dataset.f||f.dataset.bib!==undefined||f.id==="emTxt"||f.id==="novaRef"||(f.id||"").startsWith("slUrl")||f.id==="mTit"||f.id==="mLink"))};
 function render(){
   if(editando())return;
+  queueMicrotask(aplicaEd);
   const r=rota();
   ["Deptos","Depto","Disc","Cursos","Curso","Aula"].forEach(n=>$("v"+n).hidden=n!==r.v);
   const emC=r.v==="Cursos"||r.v==="Curso"||r.v==="Aula";
@@ -758,6 +774,13 @@ const visivel=()=>{try{const f=parent.document.querySelector("#unisefFrame"),r=f
 if(EMB){const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const v=visivel();this.style.margin="0 auto";this.style.top=(v.top+Math.max(16,v.h*.08))+"px";this.style.maxHeight=(v.h*.84)+"px";return sm.call(this)}}
 addEventListener("hashchange",()=>{if(EMB){try{const f=parent.document.querySelector("#unisefFrame");parent.scrollTo({top:f.getBoundingClientRect().top+parent.scrollY-60})}catch(e){}}});
 
+
+/* ---------- modo edição ---------- */
+let modoEd=false;try{modoEd=localStorage.getItem("unisef-ed")==="1"}catch(e){}
+function aplicaEd(){document.documentElement.classList.toggle("ed",modoEd);const b=$("edbt");if(b){b.setAttribute("aria-pressed",modoEd);b.lastChild.textContent=modoEd?"Concluir edição":"Editar"}
+  document.querySelectorAll(".tit,.ttlin").forEach(i=>{i.readOnly=!modoEd;if(!modoEd)i.tabIndex=-1;else i.removeAttribute("tabindex")})}
+document.addEventListener("click",e=>{if(!e.target.closest('[data-x="modoEd"]'))return;modoEd=!modoEd;try{localStorage.setItem("unisef-ed",modoEd?"1":"0")}catch(er){}
+  if(!modoEd){emEdit=bibEdit=false;novoMat=null;edDep=null}render();aplicaEd();toast(modoEd?"Modo edição ligado":"Modo edição desligado",null)});
 /* ---------- início ---------- */
 lsLoad();renomeia();render();
 (function(){
