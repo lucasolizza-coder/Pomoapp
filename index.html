@@ -81,7 +81,7 @@ button{cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:
 </div></header>
 <aside id="pdraw" aria-label="Pomodoro"><button id="pdh" type="button" aria-expanded="false" aria-controls="pdraw" title="Mostrar o pomodoro"><span class="pdic" aria-hidden="true">◷</span><span class="pdtx">Pomodoro</span><span class="pdt" id="pdt"></span></button><div class="pdin" id="pdin"></div></aside>
 <button id="recolhe" type="button" aria-expanded="true" aria-label="Recolher abas" title="Recolher abas"><span class="ric">«</span><span class="rtx">Recolher</span></button><nav class="tabs" aria-label="Seções"><div class="wrap" id="tabs">
-  <button class="tab tvolta" data-tab="voltar" aria-label="Voltar para o Vinco">← Vinco</button><button class="tab" data-tab="capa">Capa</button><button class="tab" data-tab="pomodoro">Pomodoro</button><button class="tab" data-tab="semana">Semana</button><button class="tab" data-tab="habitos">Hábitos</button><button class="tab" data-tab="hidratacao">Hidratação</button><button class="tab" data-tab="alimentacao">Alimentação</button><button class="tab" data-tab="treino">Treino</button><button class="tab" data-tab="horas">Horas</button><button class="tab" data-tab="projetos">Projetos</button><button class="tab" data-tab="unisef">UNISEF</button>
+  <button class="tab tvolta" data-tab="voltar" aria-label="Voltar para o Vinco">← Vinco</button><button class="tab" data-tab="capa">Dashboard</button><button class="tab" data-tab="pomodoro">Pomodoro</button><button class="tab" data-tab="semana">Semana</button><button class="tab" data-tab="habitos">Hábitos</button><button class="tab" data-tab="hidratacao">Hidratação</button><button class="tab" data-tab="alimentacao">Alimentação</button><button class="tab" data-tab="treino">Treino</button><button class="tab" data-tab="horas">Horas</button><button class="tab" data-tab="projetos">Projetos</button><button class="tab" data-tab="unisef">UNISEF</button>
   <button class="pill" id="pill" data-tab="pomodoro" hidden></button>
 </div></nav>
 
@@ -1922,8 +1922,8 @@ pjFix();window.renderProjetos=render;render();
   #pdraw .pomo h2{font-size:17px}
   .tab[data-tab=pomodoro]{display:none!important}
   #pill{display:none!important}
-  #pdh{position:absolute;left:-40px;bottom:24px;width:40px;min-height:150px;padding:12px 0;border:1.5px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;box-shadow:-4px 0 14px -10px rgb(0 0 0/.45)}
-  #pdh .pdtx,#pdh .pdt{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  #pdh{position:absolute;right:100%;bottom:24px;height:44px;padding:0 16px 0 14px;border:1.5px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--paper);color:var(--ink);display:flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap;cursor:pointer;box-shadow:-4px 0 14px -10px rgb(0 0 0/.45)}
+  #pdh .pdtx,#pdh .pdt{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
   #pdh .pdic{font-size:17px;line-height:1}
   #pdh .pdt{font-variant-numeric:tabular-nums;color:var(--acc);letter-spacing:.02em;text-transform:none}
   #pdh .pdt:empty{display:none}
