@@ -149,6 +149,8 @@ html:not(.ed) :is(.tit,.ttlin){pointer-events:none;border-color:transparent!impo
 .hcap .ttl{color:#F6F2EF;margin:0}
 .hcap .em{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(246,242,239,.92);color:#542536;flex:none}
 @media(max-width:600px){.hcap{aspect-ratio:4/3}.hcap>div{padding:40px 18px 16px}}
+.grli{position:relative}.grmv{display:none;position:absolute;top:8px;left:8px;right:8px;justify-content:space-between;pointer-events:none}
+html.ed .grmv{display:flex}.grmv button{pointer-events:auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:15px;cursor:pointer}.grmv button:disabled{opacity:.25;cursor:default}
 .grade{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:16px}
 .gr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 14px 20px;height:100%;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
 .gr:hover{border-color:var(--gold);transform:translateY(-2px)}
@@ -490,7 +492,7 @@ function vDepto(d){
   ${edDep===d?formDep(d,ds.length+cs.length):""}
   <div class="sh"><h2>Grade de disciplinas</h2><span class="resumo">${pl(ds.length,"disciplina")}</span></div>
   ${ds.length||at.length?`<ol class="grade">${ds.map(x=>{const xs=soma(cursosDaDisc(x)),p=xs.t?xs.pct:0;
-    return `<li><a class="gr${p>=100?" ok":""}" href="#disc-${esc(x.id)}">${ring(p,104)}<span class="cod">${esc(codigo(x))}</span><h3>${esc(x.nome)}</h3></a></li>`}).join("")}${at.map(a=>`<li><a class="gr" href="${esc(a.href)}"${window.top!==window?' target="_blank" rel="noopener"':""}><span class="appic">${appIc}</span><span class="cod">${esc(a.cod)}</span><h3>${esc(a.nome)}</h3><span class="sub">${esc(a.sub)}</span></a></li>`).join("")}</ol>`:`<div class="vazio">Nenhuma disciplina aqui ainda. Use “+ Nova disciplina”.</div>`}
+    const ix=ds.indexOf(x);return `<li class="grli"><a class="gr${p>=100?" ok":""}" href="#disc-${esc(x.id)}">${ring(p,104)}<span class="cod">${esc(codigo(x))}</span><h3>${esc(x.nome)}</h3></a><span class="grmv"><button data-x="mvDisc" data-id="${esc(x.id)}" data-v="-1" aria-label="Mover ${esc(x.nome)} para antes"${ix?"":" disabled"}>←</button><button data-x="mvDisc" data-id="${esc(x.id)}" data-v="1" aria-label="Mover ${esc(x.nome)} para depois"${ix<ds.length-1?"":" disabled"}>→</button></span></li>`}).join("")}${at.map(a=>`<li><a class="gr" href="${esc(a.href)}"${window.top!==window?' target="_blank" rel="noopener"':""}><span class="appic">${appIc}</span><span class="cod">${esc(a.cod)}</span><h3>${esc(a.nome)}</h3><span class="sub">${esc(a.sub)}</span></a></li>`).join("")}</ol>`:`<div class="vazio">Nenhuma disciplina aqui ainda. Use “+ Nova disciplina”.</div>`}
   ${livres.length?`<div class="sh"><h2>Cursos livres</h2><span class="resumo">fora de uma disciplina</span></div><ul class="rows">${livres.map(cursoRow).join("")}</ul>`:""}`;
 }
 function vDisc(x){
@@ -754,6 +756,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-x]")
   if(b.dataset.x==="baixar")baixar();
   if(b.dataset.x==="fdep"){filtroDep=b.dataset.v;render();return}
   if(b.dataset.x==="edDep"){edDep=edDep===b.dataset.d?null:b.dataset.d;render();return}
+  if(b.dataset.x==="mvDisc"){const x=S.disciplinas[b.dataset.id];if(!x)return;const L=discs().filter(d=>d.depto===x.depto),i=L.indexOf(x),j=i+ +b.dataset.v;if(j<0||j>=L.length)return;
+    [L[i],L[j]]=[L[j],L[i]];L.forEach((d,k)=>{if(d.ordem!==(k+1)*10)salvar("disciplinas",{...clone(d),ordem:(k+1)*10})});return}
   if(b.dataset.x==="novoDep"){S.cfg.deptos=S.cfg.deptos||[];let n="Novo departamento",k=2;while(deptos().includes(n))n="Novo departamento "+k++;S.cfg.deptos.push({nome:n,ic:"_"});edDep=n;salvarCfg();location.hash="#depto-"+slug(n);return}
   if(b.dataset.x==="okDep"){const d=b.dataset.d,nome=$("fdNome").value.trim();if(!nome){toast("O departamento precisa de um nome",null);return}
     if(nome!==d&&deptos().includes(nome)){toast("Já existe um departamento com esse nome",null);return}
