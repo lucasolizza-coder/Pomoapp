@@ -1130,15 +1130,26 @@ function renderSemana(){
     return `<div class="per" data-p="${p}"><h3>${lab}</h3>${h}<button class="add" data-act="more" data-p="${p}">+ bloco</button></div>`}).join('');
   const modo=`<div class="seg"><button class="${semModo==='dia'?'on':''}" data-act="semmodo" data-v="dia">Dia</button><button class="${semModo==='geral'?'on':''}" data-act="semmodo" data-v="geral">Semana inteira</button></div>`;
   if(semModo==='geral'){
-    $('semwk').innerHTML=`<textarea class="q" id="quote" rows="2" placeholder="Frase da semana…" aria-label="Frase da semana">${esc(w.q)}</textarea>${modo}<div class="wov">${w.days.map((dd,d)=>{const dt=addD(view,d);let n=0,f=0;PER.forEach(([p])=>dd[p].forEach(x=>{if(x.p){n++;if(x.done)f++}}));
+    $('semwk').innerHTML=`<textarea class="q" id="quote" rows="2" placeholder="Frase da semana…" aria-label="Frase da semana">${esc(w.q)}</textarea>${modo}<p class="hint">Arraste pela alça ⠿ uma atividade ou tarefa lá de baixo até o período do dia que quiser.</p><div class="wov">${w.days.map((dd,d)=>{const dt=addD(view,d);let n=0,f=0;PER.forEach(([p])=>dd[p].forEach(x=>{if(x.p){n++;if(x.done)f++}}));
       return `<section class="wd${key(dt)===today?' td':''}"><button class="wdh" data-act="semdia" data-d="${d}"><span>${DA[d]}</span><b>${dt.getDate()}</b><small>${n?f+'/'+n:'·'}</small></button>${PER.map(([p,lab])=>{const s=dd[p].filter(x=>x.p);
-        return `<div class="wp"><span class="wpl">${lab}</span>${s.map(x=>{const c=proj(x.p);return `<div class="wb${x.done?' ok':''}" style="--c:${cor(x.p)}"><b>${esc(c?c.name:'')}</b>${x.t?`<span>${esc(x.t)}</span>`:''}${x.done?'<i>✓</i>':''}</div>`}).join('')||'<span class="wv">—</span>'}</div>`}).join('')}${dd.obs?`<p class="wo">${esc(dd.obs)}</p>`:''}</section>`}).join('')}</div>`;
+        return `<div class="wp" data-d="${d}" data-wp="${p}"><span class="wpl">${lab}</span>${s.map(x=>{const c=proj(x.p);return `<div class="wb${x.done?' ok':''}" style="--c:${cor(x.p)}"><b>${esc(c?c.name:'')}</b>${x.t?`<span>${esc(x.t)}</span>`:''}${x.done?'<i>✓</i>':''}</div>`}).join('')||'<span class="wv">—</span>'}</div>`}).join('')}${dd.obs?`<p class="wo">${esc(dd.obs)}</p>`:''}</section>`}).join('')}</div>`;
   }else
   $('semwk').innerHTML=`<textarea class="q" id="quote" rows="2" placeholder="Frase da semana…" aria-label="Frase da semana">${esc(w.q)}</textarea>${modo}<div class="dchips">${chips}</div><h2>${DIAS[selDay]}, ${addD(view,selDay).getDate()}</h2><p class="hint">Arraste pela alça ⠿ para mudar a ordem ou o período, solte sobre outro dia para mudar de dia, ou solte em Atividades para tirar da semana.</p><div class="pers">${pers}</div><textarea class="ob" placeholder="Observações do dia" aria-label="Observações de ${DIAS[selDay]}">${esc(day.obs)}</textarea>`;
   $('dls').innerHTML=cfg.projects.map(p=>`<datalist id="dl-${esc(p.id)}">${cfg.tasks.filter(t=>t.p===p.id&&!t.done).map(t=>`<option value="${esc(t.txt)}">`).join('')}</datalist>`).join('')}
 
 /* ---------- atividades (brainstorm → semana) ---------- */
-function taskInfo(){const m={};for(const[k,w]of Object.entries(weeks))w.days.forEach((dd,d)=>PER.forEach(([p,lab])=>dd[p].forEach(x=>{if(x.task&&x.p)(m[x.task]=m[x.task]||[]).push({k,d,lab,done:x.done})})));return m}
+function taskInfo(){const m={},ix={};cfg.tasks.forEach(t=>{const c=t.p+'|'+lvNorm(t.txt);if(t.txt&&!ix[c])ix[c]=t.id});
+  for(const[k,w]of Object.entries(weeks))w.days.forEach((dd,d)=>PER.forEach(([p,lab])=>(dd[p]||[]).forEach(x=>{if(!x.p)return;
+    const id=x.task||(x.t?ix[x.p+'|'+lvNorm(x.t)]:null);if(id)(m[id]=m[id]||[]).push({k,d,lab,done:x.done})})));return m}
+/* uma tarefa escrita direto na semana também vira tarefa da atividade, já riscada */
+const ligaTarefa=x=>{if(!x||!x.p||!x.t){delete x.task;return}
+  const m=cfg.tasks.find(y=>y.p===x.p&&lvNorm(y.txt)===lvNorm(x.t));
+  if(m){x.task=m.id;return}
+  const n={id:uid(),p:x.p,txt:x.t,done:false,mes:mk(mesW(view)),auto:true};cfg.tasks.push(n);x.task=n.id;save('config')};
+const soltaTarefa=(velho,novo)=>{if(!velho||velho===novo)return;const t=cfg.tasks.find(y=>y.id===velho);
+  if(!t||!t.auto||t.done)return;
+  for(const w of Object.values(weeks))for(const dd of w.days)for(const[p]of PER)if((dd[p]||[]).some(y=>y.task===velho))return;
+  cfg.tasks=cfg.tasks.filter(y=>y.id!==velho);save('config')};
 function renderAtiv(){
   const info=taskInfo(),vk=key(view);
   const card=p=>`<section class="tc"><header style="border-top-color:${cor(p.id)}"><span class="hdl thd atd" data-atd="${esc(p.id)}" aria-label="Arrastar ${esc(p.name)} para a semana" title="Arraste a atividade para um dia ou período">⠿</span><h4 class="tcn">${esc(p.name)}${p.sub?`<small>${esc(p.sub)}</small>`:''}</h4></header>
@@ -1972,8 +1983,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const t=e.target,k=key(view),r=t.closest('.slot');
   if(r&&t.dataset.f){const s=wk(k).days[selDay][r.dataset.p],i=+r.dataset.i;
-    if(t.dataset.f==='p'){if(!t.value){if(s[i])s.splice(i,1)}else{while(s.length<=i)s.push(blank());if(s[i].p!==t.value){s[i].p=t.value;delete s[i].task}}}
-    else if(s[i]){s[i].t=t.value.trim();const m=cfg.tasks.find(x=>x.p===s[i].p&&x.txt===s[i].t);if(m)s[i].task=m.id;else delete s[i].task}
+    if(t.dataset.f==='p'){if(!t.value){if(s[i])s.splice(i,1)}else{while(s.length<=i)s.push(blank());if(s[i].p!==t.value){const v=s[i].task;s[i].p=t.value;ligaTarefa(s[i]);soltaTarefa(v,s[i].task)}}}
+    else if(s[i]){const v=s[i].task;s[i].t=t.value.trim();ligaTarefa(s[i]);soltaTarefa(v,s[i].task)}
     saveW(k);renderSemana();renderHoras();renderAtiv();
     if(t.dataset.f==='p'&&t.value)document.querySelector(`.slot[data-p="${r.dataset.p}"][data-i="${i}"] [data-f=t]`)?.focus();return}
   if(t.dataset.alif){const x=aliRef(aliDay,t.dataset.r),f=t.dataset.alif;x[f]=f==='obs'?t.value.trim():(t.value===''?null:+t.value);saveW(key(view));const bx=$('alibars');if(bx)bx.innerHTML=aliBars(weeks[key(view)]);return}
@@ -2020,6 +2031,7 @@ document.addEventListener('pointermove',e=>{if(!drag)return;
   clearOver();drag.to=null;const el=document.elementFromPoint(e.clientX,e.clientY);if(!el)return;
   const chip=el.closest('.dc');if(chip){const d=+chip.dataset.d;if(d!==selDay||drag.task||drag.ativ){chip.classList.add('over');drag.to={d,p:drag.from.p,i:null}}return}
   if(!drag.task&&!drag.ativ){const az=el.closest('#ativ');if(az){az.classList.add('over');drag.to={volta:true};return}}
+  const wp=el.closest('.wp');if(wp){wp.classList.add('over');drag.to={d:+wp.dataset.d,p:wp.dataset.wp,i:null};return}
   const per=el.closest('.per');if(!per)return;const sl=el.closest('.slot');
   if(sl&&sl!==drag.el){sl.classList.add('before');drag.to={d:selDay,p:per.dataset.p,i:+sl.dataset.i}}else if(!sl){per.classList.add('over');drag.to={d:selDay,p:per.dataset.p,i:null}}});
 function endDrag(){if(!drag)return;const{from,to,ghost,el,task,ativ}=drag;drag=null;clearOver();if(ghost)ghost.remove();el.classList.remove('dragging');if(!ghost||!to)return;
