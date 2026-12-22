@@ -202,7 +202,8 @@ button{cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:
 .ativ{margin-top:40px;padding-top:26px;border-top:1px dashed color-mix(in srgb,var(--line) 45%,transparent)}
 .thd{align-self:stretch;display:grid;place-items:center;width:22px;margin:-8px 0 -4px -10px;border-right:1px solid var(--soft);border-radius:0;cursor:grab;color:var(--mute);font-size:16px;touch-action:none;user-select:none}
 .ti input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:none;margin-top:3px}
-.ti .tx{flex:1;overflow-wrap:anywhere}.ti.ok .tx>span{text-decoration:line-through;color:var(--mute)}
+.ti .tx{flex:1;overflow-wrap:anywhere}.ti.ok .tx>span,.ti.marc .tx>span{text-decoration:line-through;color:var(--mute)}
+#ativ.over{outline-offset:4px;border-radius:12px}
 .ti small{display:block;font-size:12px;color:var(--mute)}.ti small.ag{color:var(--acc)}
 .ti .mini{min-height:32px;padding:0 6px}.ag-b{color:var(--acc)!important;font-weight:700}.ti .ag-b{padding:0;text-align:left;min-height:30px}
 .newt{width:100%;border:0;padding:11px 10px;background:transparent;font-size:16px}
@@ -1133,7 +1134,7 @@ function renderSemana(){
       return `<section class="wd${key(dt)===today?' td':''}"><button class="wdh" data-act="semdia" data-d="${d}"><span>${DA[d]}</span><b>${dt.getDate()}</b><small>${n?f+'/'+n:'·'}</small></button>${PER.map(([p,lab])=>{const s=dd[p].filter(x=>x.p);
         return `<div class="wp"><span class="wpl">${lab}</span>${s.map(x=>{const c=proj(x.p);return `<div class="wb${x.done?' ok':''}" style="--c:${cor(x.p)}"><b>${esc(c?c.name:'')}</b>${x.t?`<span>${esc(x.t)}</span>`:''}${x.done?'<i>✓</i>':''}</div>`}).join('')||'<span class="wv">—</span>'}</div>`}).join('')}${dd.obs?`<p class="wo">${esc(dd.obs)}</p>`:''}</section>`}).join('')}</div>`;
   }else
-  $('semwk').innerHTML=`<textarea class="q" id="quote" rows="2" placeholder="Frase da semana…" aria-label="Frase da semana">${esc(w.q)}</textarea>${modo}<div class="dchips">${chips}</div><h2>${DIAS[selDay]}, ${addD(view,selDay).getDate()}</h2><p class="hint">Arraste pela alça ⠿ para mudar a ordem ou o período, ou solte sobre outro dia para mudar de dia.</p><div class="pers">${pers}</div><textarea class="ob" placeholder="Observações do dia" aria-label="Observações de ${DIAS[selDay]}">${esc(day.obs)}</textarea>`;
+  $('semwk').innerHTML=`<textarea class="q" id="quote" rows="2" placeholder="Frase da semana…" aria-label="Frase da semana">${esc(w.q)}</textarea>${modo}<div class="dchips">${chips}</div><h2>${DIAS[selDay]}, ${addD(view,selDay).getDate()}</h2><p class="hint">Arraste pela alça ⠿ para mudar a ordem ou o período, solte sobre outro dia para mudar de dia, ou solte em Atividades para tirar da semana.</p><div class="pers">${pers}</div><textarea class="ob" placeholder="Observações do dia" aria-label="Observações de ${DIAS[selDay]}">${esc(day.obs)}</textarea>`;
   $('dls').innerHTML=cfg.projects.map(p=>`<datalist id="dl-${esc(p.id)}">${cfg.tasks.filter(t=>t.p===p.id&&!t.done).map(t=>`<option value="${esc(t.txt)}">`).join('')}</datalist>`).join('')}
 
 /* ---------- atividades (brainstorm → semana) ---------- */
@@ -1142,13 +1143,13 @@ function renderAtiv(){
   const info=taskInfo(),vk=key(view);
   const card=p=>`<section class="tc"><header style="border-top-color:${cor(p.id)}"><span class="hdl thd atd" data-atd="${esc(p.id)}" aria-label="Arrastar ${esc(p.name)} para a semana" title="Arraste a atividade para um dia ou período">⠿</span><h4 class="tcn">${esc(p.name)}${p.sub?`<small>${esc(p.sub)}</small>`:''}</h4></header>
     ${cfg.tasks.filter(t=>t.p===p.id&&!t.desc).map(t=>{const s=info[t.id]||[],here=s.filter(x=>x.k===vk),f=s.filter(x=>x.done).length;
-      const st=here.length?`<small class="ag">Nesta semana: ${here.map(x=>DA[x.d]+' '+x.lab.toLowerCase()).join(', ')}</small>`:'';
-      return `<div class="ti${t.done?' ok':''}"><span class="hdl thd" data-tkd="${t.id}" aria-label="Arrastar para a semana" title="Arraste para a semana">⠿</span><input type="checkbox" data-tk="${t.id}"${t.done?' checked':''} aria-label="Concluída"><div class="tx"><span>${esc(t.txt)}</span>${st}${f?`<small>${f} pomodoro${f>1?'s':''} feito${f>1?'s':''}</small>`:''}<button class="mini ag-b" data-act="agendar" data-id="${t.id}">→ Agendar</button></div><button class="mini" data-act="delt" data-id="${t.id}" aria-label="Apagar tarefa">×</button></div>`}).join('')}
+      const st=here.length?`<small class="ag">Nesta semana: ${here.map(x=>DA[x.d]+' '+x.lab.toLowerCase()).join(', ')}</small>`:(s.length?`<small class="ag">Agendada em ${s.map(x=>DA[x.d]).filter((v,i,a)=>a.indexOf(v)===i).join(', ')} (outra semana)</small>`:'');
+      return `<div class="ti${t.done?' ok':''}${s.length?' marc':''}"><span class="hdl thd" data-tkd="${t.id}" aria-label="Arrastar para a semana" title="Arraste para a semana">⠿</span><input type="checkbox" data-tk="${t.id}"${t.done?' checked':''} aria-label="Concluída"><div class="tx"><span>${esc(t.txt)}</span>${st}${f?`<small>${f} pomodoro${f>1?'s':''} feito${f>1?'s':''}</small>`:''}<button class="mini ag-b" data-act="agendar" data-id="${t.id}">→ Agendar</button></div><button class="mini" data-act="delt" data-id="${t.id}" aria-label="Apagar tarefa">×</button></div>`}).join('')}
     <input class="newt" data-newt="${esc(p.id)}" placeholder="+ ideia ou tarefa" aria-label="Nova tarefa em ${esc(p.name)}"></section>`;
   const ar=cfg.projects.filter(p=>p.arch);
   const topo=`<div class="est-top"><h2>Atividades</h2><button class="mini est-bt${atEd?' on':''}" data-at="modo">${atEd?'✓ Concluir edição':'✎ Editar atividades'}</button></div>`;
   if(atEd){$('ativ').innerHTML=topo+organizar()+(ar.length?`<div class="arch"><h2>Arquivadas</h2><div class="list">${ar.map(p=>`<div class="li"><div>${esc(rot(p))}</div><button class="mini" data-act="unarch" data-id="${esc(p.id)}">Restaurar</button><button class="mini" data-act="delp" data-id="${esc(p.id)}">${armed===p.id?'Apagar de vez?':'Apagar'}</button></div>`).join('')}</div></div>`:'');renderModal();return}
-  $('ativ').innerHTML=topo+`<p class="sub" style="margin:-6px 0 16px">Para montar a semana, arraste pela alça ⠿ a atividade inteira ou uma tarefa dela até um período ou um dia acima, ou toque em → Agendar.</p>${quadroLimpo(card)}`;
+  $('ativ').innerHTML=topo+`<p class="sub" style="margin:-6px 0 16px">Para montar a semana, arraste pela alça ⠿ a atividade inteira ou uma tarefa dela até um período ou um dia acima, ou toque em → Agendar. Uma tarefa agendada fica riscada; para desfazer, arraste o bloco da semana de volta para cá.</p>${quadroLimpo(card)}`;
   renderModal()}
 /* ===== Atividades: modo leitura limpo e modo edição para organizar ===== */
 let atEd=false,atArr=null;const atCol=new Set((()=>{try{return JSON.parse(localStorage.getItem('vinco-colap')||'[]')}catch(e){return[]}})());
@@ -2018,6 +2019,7 @@ document.addEventListener('pointermove',e=>{if(!drag)return;
   if(e.clientY<70)scrollBy(0,-18);else if(e.clientY>innerHeight-70)scrollBy(0,18);
   clearOver();drag.to=null;const el=document.elementFromPoint(e.clientX,e.clientY);if(!el)return;
   const chip=el.closest('.dc');if(chip){const d=+chip.dataset.d;if(d!==selDay||drag.task||drag.ativ){chip.classList.add('over');drag.to={d,p:drag.from.p,i:null}}return}
+  if(!drag.task&&!drag.ativ){const az=el.closest('#ativ');if(az){az.classList.add('over');drag.to={volta:true};return}}
   const per=el.closest('.per');if(!per)return;const sl=el.closest('.slot');
   if(sl&&sl!==drag.el){sl.classList.add('before');drag.to={d:selDay,p:per.dataset.p,i:+sl.dataset.i}}else if(!sl){per.classList.add('over');drag.to={d:selDay,p:per.dataset.p,i:null}}});
 function endDrag(){if(!drag)return;const{from,to,ghost,el,task,ativ}=drag;drag=null;clearOver();if(ghost)ghost.remove();el.classList.remove('dragging');if(!ghost||!to)return;
@@ -2027,6 +2029,10 @@ function endDrag(){if(!drag)return;const{from,to,ghost,el,task,ativ}=drag;drag=n
   if(task){const t=cfg.tasks.find(y=>y.id===task);if(!t)return;const k=key(view),arr=wk(k).days[to.d][to.p],x={id:uid(),p:t.p,t:t.txt,done:false,task:t.id};let i=to.i;
     if(i!==null&&arr[i]&&!arr[i].p)arr[i]=x;else if(i!==null)arr.splice(Math.min(i,arr.length),0,x);else{const j=arr.findIndex(y=>!y.p);if(j>=0)arr[j]=x;else arr.push(x)}
     saveW(k);render();toast(`Na semana: ${DIAS[to.d]} · ${PER.find(q=>q[0]===to.p)[1]}`);return}
+  if(to.volta){const k=key(view),W=wk(k),src=W.days[from.d][from.p],x=src[from.i];if(!x||!x.p)return;
+    if(x.done){toast('Esse bloco já foi feito. Desmarque antes de tirar da semana.');return}
+    src.splice(from.i,1);if(tm&&tm.ref&&tm.ref.id===x.id){tm.ref=null;saveTm()}
+    saveW(k);render();toast(x.task?'De volta para a atividade':'Tirado da semana');return}
   const k=key(view),W=wk(k),src=W.days[from.d][from.p],x=src[from.i];if(!x)return;src.splice(from.i,1);
   const arr=W.days[to.d][to.p];let i=to.i;if(i!==null&&arr===src&&i>from.i)i--;
   if(i!==null&&arr[i]&&!arr[i].p)arr[i]=x;else if(i!==null)arr.splice(Math.min(i,arr.length),0,x);else{const j=arr.findIndex(y=>!y.p);if(j>=0)arr[j]=x;else arr.push(x)}
