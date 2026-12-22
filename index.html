@@ -287,6 +287,9 @@ tfoot td{background:var(--soft);font-weight:700}
 <style>
 .habs{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
 @media(max-width:960px){.habs{grid-template-columns:minmax(0,1fr)}}
+.htd{display:flex;align-items:center;gap:4px}
+.hdrag{cursor:grab;color:var(--line);touch-action:none;user-select:none;font-size:13px;line-height:1}
+.hdrag:hover{color:var(--acc)}tr.hrarr{opacity:.45}tr.hralvo td{box-shadow:inset 0 2px 0 var(--acc)}
 .hh2{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.hh2 .add{width:auto}
 .tb{width:100%;border-collapse:collapse;background:var(--paper);font-size:14px}
 .tb th,.tb th:first-child{background:var(--soft);color:var(--ink);font-weight:600;padding:6px 4px;text-align:center;font-size:13px;border:1px solid var(--line)}
@@ -1487,13 +1490,28 @@ function renderHab(){
   const dh=d=>`${DA[d][0]}<small>${addD(view,d).getDate()}</small>`,tdc=d=>key(addD(view,d))===today?' td':'';
   const rows=cfg.habitos.map(h=>{const v=H[h.id]||[];
     const cells=DA.map((_,d)=>{const on=!!v[d];if(on)feitos++;return `<td><button class="ck${on?' on':''}" data-act="hab" data-h="${h.id}" data-d="${d}" aria-pressed="${on}" aria-label="${esc(h.nome)}, ${DIAS[d]}">${on?'✓':''}</button></td>`}).join('');
-    const lab=habEdit?`<td><input type="time" value="${esc(h.hora)}" data-hf="hora" data-h="${h.id}" aria-label="Horário"></td><td class="hn"><input value="${esc(h.nome)}" data-hf="nome" data-h="${h.id}" aria-label="Hábito"><input class="det" value="${esc(h.det)}" data-hf="det" data-h="${h.id}" placeholder="detalhe (opcional)" aria-label="Detalhe"></td>`
-      :`<td class="ht">${esc(h.hora)}</td><td class="hn">${esc(h.nome)}${h.det?` <span class="sub">(${esc(h.det)})</span>`:''}</td>`;
-    return `<tr>${lab}${cells}${habEdit?`<td><button class="mini" data-act="habdel" data-h="${h.id}">${armed==='h'+h.id?'Apagar?':'×'}</button></td>`:''}</tr>`}).join('');
+    const al=`<span class="hdrag" data-hdrag="${h.id}" title="Arraste para mudar a ordem" aria-hidden="true">⠿</span>`;
+    const lab=habEdit?`<td class="ht"><div class="htd">${al}<input type="time" value="${esc(h.hora)}" data-hf="hora" data-h="${h.id}" aria-label="Horário"></div></td><td class="hn"><input value="${esc(h.nome)}" data-hf="nome" data-h="${h.id}" aria-label="Hábito"><input class="det" value="${esc(h.det)}" data-hf="det" data-h="${h.id}" placeholder="detalhe (opcional)" aria-label="Detalhe"></td>`
+      :`<td class="ht"><div class="htd">${al}<span>${esc(h.hora)}</span></div></td><td class="hn">${esc(h.nome)}${h.det?` <span class="sub">(${esc(h.det)})</span>`:''}</td>`;
+    return `<tr data-hrow="${h.id}">${lab}${cells}${habEdit?`<td><button class="mini" data-act="habdel" data-h="${h.id}">${armed==='h'+h.id?'Apagar?':'×'}</button></td>`:''}</tr>`}).join('');
   $('p-habitos').innerHTML=`<div class="hh2"><h2>Hábitos</h2><button class="add" data-act="habedit">${habEdit?'Concluir edição':'Editar hábitos'}</button></div>
     <div class="scroll"><table class="tb"><thead><tr><th>Horário</th><th>Rotina</th>${DA.map((_,d)=>`<th class="${tdc(d)}">${dh(d)}</th>`).join('')}${habEdit?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div>
-    ${habEdit?'<button class="add" data-act="habadd">+ Novo hábito</button>':''}<p class="sub">${feitos} de ${tot} marcados nesta semana · ${tot?Math.round(feitos/tot*100):0}%</p>`}
+    ${habEdit?'<button class="add" data-act="habadd">+ Novo hábito</button><button class="mini" data-act="habhora">Ordenar por horário</button>':''}<p class="sub">Arraste pela alça ⠿ para mudar a ordem.</p><p class="sub">${feitos} de ${tot} marcados nesta semana · ${tot?Math.round(feitos/tot*100):0}%</p>`}
 
+/* arrastar hábitos para mudar a ordem */
+let habArr=null;
+document.addEventListener('pointerdown',e=>{const h=e.target.closest?.('[data-hdrag]');if(!h)return;
+  const tr=h.closest('tr');if(!tr)return;e.preventDefault();habArr={id:h.dataset.hdrag,alvo:null};tr.classList.add('hrarr');
+  try{h.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointermove',e=>{if(!habArr)return;
+  document.querySelectorAll('tr.hralvo').forEach(x=>x.classList.remove('hralvo'));habArr.alvo=null;
+  const el=document.elementFromPoint(e.clientX,e.clientY),tr=el&&el.closest?.('tr[data-hrow]');
+  if(tr&&tr.dataset.hrow!==habArr.id){tr.classList.add('hralvo');habArr.alvo=tr.dataset.hrow}});
+document.addEventListener('pointerup',()=>{if(!habArr)return;const{id,alvo}=habArr;habArr=null;
+  document.querySelectorAll('tr.hrarr,tr.hralvo').forEach(x=>x.classList.remove('hrarr','hralvo'));
+  if(!alvo)return;const L=cfg.habitos,i=L.findIndex(h=>h.id===id),j0=L.findIndex(h=>h.id===alvo);
+  if(i<0||j0<0)return;const[h]=L.splice(i,1),j=L.findIndex(x=>x.id===alvo);
+  L.splice(i<j0?j+1:j,0,h);save('config');renderHab()});
 /* ---------- hidratação: a gota ---------- */
 const COPO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-2 16H7z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const GARRAFA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v3l2 3v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-3z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
@@ -1974,6 +1992,7 @@ document.addEventListener('click',e=>{
   else if(a==='aday'){aDay=+b.dataset.d;renderAgua()}
   else if(a==='agua'){const w=wk(k),d=+b.dataset.d,v=+b.dataset.v;w.agua=w.agua||[0,0,0,0,0,0,0];w.agua[d]=Math.abs((+w.agua[d]||0)-v)<1e-9?v-.5:v;saveW(k);renderHab()}
   else if(a==='habedit'){habEdit=!habEdit;renderHab()}
+  else if(a==='habhora'){cfg.habitos.sort((x,y)=>(x.hora||'99').localeCompare(y.hora||'99'));save('config');renderHab()}
   else if(a==='habadd'){cfg.habitos.push({id:uid(),hora:'',nome:'Novo hábito',det:''});save('config');renderHab();const ins=document.querySelectorAll('[data-hf="nome"]');ins[ins.length-1]?.select()}
   else if(a==='habdel'){if(armed!=='h'+b.dataset.h){armed='h'+b.dataset.h;renderHab();return}armed=null;cfg.habitos=cfg.habitos.filter(h=>h.id!==b.dataset.h);save('config');renderHab()}
   else if(a==='semmodo'){semModo=b.dataset.v;renderSemana()}
@@ -2013,7 +2032,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='clado'){cad.lado=t.value}
   else if(t.id==='cfont'){cad.fonte=t.value}
   else if(t.id==='cmes'||t.id==='cnome'){}
-  else if(t.dataset.hf){const h=cfg.habitos.find(x=>x.id===t.dataset.h);if(h){h[t.dataset.hf]=t.value.trim();if(t.dataset.hf==='hora')cfg.habitos.sort((x,y)=>(x.hora||'99').localeCompare(y.hora||'99'));save('config');renderHab()}}
+  else if(t.dataset.hf){const h=cfg.habitos.find(x=>x.id===t.dataset.h);if(h){h[t.dataset.hf]=t.value.trim();save('config');renderHab()}}
   else if(t.dataset.agmeta!==undefined){cfg.aguaMeta=Math.min(6,Math.max(.5,Math.round((+t.value||3)*2)/2));save('config');renderAgua()}
   else if(t.id==='temasel'){cfg.temas[mk(mesW(view))]=t.value;save('config');render()}
   else if(t.dataset.meta){proj(t.dataset.meta).meta=Math.max(0,+t.value||0);save('config');renderHoras()}
