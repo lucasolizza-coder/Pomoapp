@@ -466,6 +466,92 @@ tfoot td{background:var(--soft);font-weight:700}
 .lv-rfav{width:70px;height:100px;border-radius:3px;box-shadow:inset -5px 0 0 rgb(0 0 0/.25),0 10px 30px rgb(0 0 0/.4);margin:8px 0}
 .lv-rsel{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.lv-rsel span{border:1.5px solid #e2c27a;color:#e2c27a;border-radius:999px;padding:3px 10px;font-size:13px}
 .lv-ret .lv-fim button{background:transparent;color:#f3ead7;border-color:rgb(255 255 255/.4)}.lv-ret .lv-fim .go{background:#e2c27a;color:#2a1c12;border-color:#e2c27a}
+/* ---- estante de capas (livros de frente) ---- */
+.lv-vw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lv-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:24px 18px;padding:22px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+@media(max-width:600px){.lv-grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;padding:14px 12px}}
+.lv-gi{display:grid;gap:6px;min-width:0}
+.lv-cv{display:block;width:100%;aspect-ratio:2/3;padding:0;border:1.5px solid var(--ink);border-radius:2px;overflow:hidden;background:var(--bg);cursor:pointer;transition:transform .15s,box-shadow .15s;min-height:0}
+.lv-cv:hover,.lv-cv:focus-visible{transform:translateY(-4px);box-shadow:0 10px 20px rgb(0 0 0/.2)}
+.lv-cv img{width:100%;height:100%;object-fit:cover;display:block}
+.lv-gc{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16% 12%;gap:8px;box-shadow:inset 7px 0 0 rgb(0 0 0/.16)}
+.lv-gc::before{content:'';position:absolute;inset:7% 8% 7% 11%;border:1px solid currentColor;opacity:.45}
+.lv-gc b{font:700 clamp(13px,1.5vw,16px)/1.18 var(--fT);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.lv-gc small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lv-st{display:flex;justify-content:center}
+.lv-st button{border:0;background:none;padding:0;min-height:30px;width:22px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.lv-st svg{width:19px;height:19px}
+@media(max-width:600px){.lv-st button{width:19px}.lv-st svg{width:16px;height:16px}}
+.lv-s0{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.lv-s1{fill:#d4a72c;stroke:#a7801c;stroke-width:1.4;stroke-linejoin:round}
+.lv-gst{font-size:12px;color:var(--mute);text-align:center;margin-top:-4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---- página do livro (ficha de leitura) ---- */
+.lv-pag{max-width:880px;margin:0 auto}
+.lv-pnav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.lv-fp{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;padding:38px 42px 34px;color:var(--ink)}
+@media(max-width:600px){.lv-fp{padding:30px 18px 26px}}
+.lv-cn{position:absolute;width:26px;height:26px;border:0 solid var(--ink)}
+.lv-cn.a{top:10px;left:10px;border-top-width:3px;border-left-width:3px}.lv-cn.b{top:10px;right:10px;border-top-width:3px;border-right-width:3px}
+.lv-cn.c{bottom:10px;left:10px;border-bottom-width:3px;border-left-width:3px}.lv-cn.d{bottom:10px;right:10px;border-bottom-width:3px;border-right-width:3px}
+.lv-ttl{display:flex;align-items:center;gap:16px;margin:0 0 26px}.lv-ttl::before,.lv-ttl::after{content:'';flex:1;border-top:1.5px solid var(--ink)}
+.lv-ttl h2{margin:0;font:700 clamp(18px,2.6vw,26px) var(--fT);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.lv-lb{font:600 12px var(--fB);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.lv-fhd{display:grid;grid-template-columns:190px minmax(0,1fr);gap:30px;align-items:start}
+@media(max-width:600px){.lv-fhd{grid-template-columns:minmax(0,1fr);gap:18px}.lv-fcap{width:150px;justify-self:center}}
+.lv-fcap{display:grid;gap:6px}
+.lv-fcap label{display:block;aspect-ratio:2/3;border:1.5px solid var(--ink);cursor:pointer;overflow:hidden;position:relative;background:var(--bg)}
+.lv-fcap label img{width:100%;height:100%;object-fit:cover;display:block}
+.lv-fcap label .lv-gc{height:100%}
+.lv-fcap .lv-cvz{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mute);padding:14px}
+.lv-fcap input{position:absolute;opacity:0;width:1px;height:1px}
+.lv-fcap .lv-cvt{position:absolute;left:0;right:0;bottom:0;background:rgb(0 0 0/.55);color:#fff;font-size:12px;text-align:center;padding:5px;opacity:0;transition:opacity .15s}
+.lv-fcap label:hover .lv-cvt,.lv-fcap label:focus-within .lv-cvt{opacity:1}
+.lv-fcap .mini{justify-self:center}
+@media(max-width:600px){.lv-r.ckr{grid-template-columns:minmax(0,1fr);gap:2px}}
+.lv-flds{display:grid;gap:8px}
+.lv-r{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:10px;min-height:38px}
+.lv-r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+@media(max-width:600px){.lv-r2{grid-template-columns:minmax(0,1fr)}}
+.lv-ln{border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:4px 2px;width:100%;min-height:32px;min-width:0}
+.lv-ln:focus{outline:none;border-bottom-color:var(--acc);border-bottom-width:2.5px}
+.lv-ln.tt{font:700 19px var(--fT)}
+.lv-ln[type=date]{font-size:15px}
+.lv-cks{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center}
+.lv-ck{display:inline-flex;gap:7px;align-items:center;border:0;background:none;color:var(--ink);font:600 12px var(--fB);letter-spacing:.1em;text-transform:uppercase;min-height:34px;padding:0 4px;cursor:pointer}
+.lv-ck i{width:15px;height:15px;border:1.5px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:11px;line-height:1}
+.lv-ck.on i{background:var(--ink);color:var(--paper)}
+.lv-ck.on i::after{content:'✓'}
+.lv-tl{font-size:15px}.lv-tl b{font-size:18px}
+.lv-cls{text-align:center;margin:30px 0 26px;display:grid;gap:6px;justify-items:center}
+.lv-cls .lv-st button{width:44px;min-height:44px}.lv-cls .lv-st svg{width:34px;height:34px}
+.lv-mid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;border-top:1.5px solid var(--ink);padding-top:18px}
+.lv-mid>div{padding:0 24px}.lv-mid>div:first-child{padding-left:0;border-right:1.5px solid var(--ink)}.lv-mid>div:last-child{padding-right:0}
+@media(max-width:700px){.lv-mid{grid-template-columns:minmax(0,1fr)}.lv-mid>div{padding:0!important;border:0!important}.lv-mid>div+div{margin-top:22px}}
+.lv-tms{display:grid;gap:2px;margin-top:10px}
+.lv-tm{display:grid;grid-template-columns:96px auto;align-items:center;gap:8px}
+.lv-tm>span{font:600 12px var(--fB);letter-spacing:.1em;text-transform:uppercase}
+.lv-ics{display:flex}
+.lv-ics button{border:0;background:none;padding:0;width:34px;min-height:34px;display:grid;place-items:center;cursor:pointer}
+.lv-ics svg{width:22px;height:22px}
+.lv-i0{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.lv-pers{display:grid;gap:16px;margin-top:10px}.lv-pers .lv-r{grid-template-columns:minmax(0,1fr)}
+.lv-blk{margin-top:26px;display:grid;gap:6px}
+.lv-rw{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.lv-ta{width:100%;border:0;border-radius:0;color:var(--ink);font:inherit;font-size:16px;line-height:32px;padding:0 2px;resize:vertical;min-height:64px;
+  background:repeating-linear-gradient(to bottom,transparent 0 31px,color-mix(in srgb,var(--ink) 70%,transparent) 31px 32.5px);background-attachment:local}
+.lv-ta:focus{outline:none;background-color:color-mix(in srgb,var(--acc) 6%,transparent)}
+.lv-ta.q{font-style:italic}
+.lv-ft{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr);gap:26px;margin-top:28px;align-items:start}
+@media(max-width:700px){.lv-ft{grid-template-columns:minmax(0,1fr)}}
+.lv-ft .lv-cks{flex-direction:column;align-items:flex-start;gap:0}
+.lv-num{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.lv-num b{font:700 26px var(--fT);border-bottom:1.5px solid var(--ink);min-width:54px;text-align:center}
+.lv-mood{border:1.5px solid var(--ink);padding:8px 12px}.lv-mood textarea{width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;min-height:60px;resize:vertical;padding:0}
+.lv-mood textarea:focus{outline:none}
+.lv-orn{display:flex;align-items:center;gap:12px;margin-top:26px}.lv-orn::before,.lv-orn::after{content:'';flex:1;border-top:1.5px solid var(--ink)}.lv-orn i{width:10px;height:10px;border:1.5px solid var(--ink);transform:rotate(45deg)}
+.lv-vx{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.lv-vx>div{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper)}
+.lv-vx b.n{font:700 24px var(--fT)}
 </style>
 <section class="panel" id="p-leitura"></section><dialog id="lvdlg" aria-label="Livro"></dialog>
 <!-- ===== ABA UNISEF: a UNISEF mora na pasta unisef/ e só é aberta aqui. Para separar, apague esta seção, o botão da aba e 'unisef' em TABS. ===== -->
@@ -1343,7 +1429,7 @@ function lvMeses(lidos){const hoje=new Date(),M=[];for(let i=11;i>=0;i--){const 
 
 /* ---------- tela ---------- */
 function renderLivros(){
-  const P=$('p-leitura');if(!P)return;const L=livros(),lidos=L.filter(l=>l.status==='lido').sort((a,b)=>(a.fim||'').localeCompare(b.fim||'')),lend=L.filter(l=>l.status==='lendo'),quero=L.filter(l=>l.status==='quero');
+  const P=$('p-leitura');if(!P)return;if(lvPg){const lp=livros().find(x=>x.id===lvPg);if(lp){lvPagina(P,lp);return}lvPg=null}const L=livros(),lidos=L.filter(l=>l.status==='lido').sort((a,b)=>(a.fim||'').localeCompare(b.fim||'')),lend=L.filter(l=>l.status==='lendo'),quero=L.filter(l=>l.status==='quero');
   const ano=String(new Date().getFullYear()),doAno=lidos.filter(l=>(l.fim||'').startsWith(ano)),meta=+cfg.livMeta||12,pgs=lidos.reduce((t,l)=>t+(+l.paginas||0),0),ult=lidos[lidos.length-1];
   const anos=[...new Set(lidos.map(l=>(l.fim||'').slice(0,4)).filter(Boolean))].sort().reverse(),vis=lvAno==='todos'?lidos:lidos.filter(l=>(l.fim||'').startsWith(lvAno));
   const R=lvRitmo(),S=lvSelos(),nS=S.filter(x=>x[3]).length,PM=lvPomos(),cm=lvAltura(pgs);
@@ -1363,14 +1449,14 @@ function renderLivros(){
     <div class="lv-k"><b>${nS}<small style="font-size:.5em;color:var(--mute)"> / ${S.length}</small></b><span>selos conquistados</span></div>
   </div>
   <div class="lv-dest">
-    <div class="lv-c">${ult?`<div class="lv-mini" style="background:${lvCorDe(ult)}"></div><div><h3>Último livro lido</h3><div class="tt">${esc(ult.titulo)}</div><div class="au">${esc(ult.autor||'')}${ult.fim?' · terminado em '+lvData(ult.fim):''}</div>${ult.nota?`<div style="color:#d4a72c;margin-top:4px">${'★'.repeat(ult.nota)}<span style="color:var(--line)">${'★'.repeat(5-ult.nota)}</span></div>`:''}</div>`:`<div><h3>Último livro lido</h3><div class="au">Quando terminar um livro, ele aparece aqui.</div></div>`}</div>
+    <div class="lv-c">${ult?`${capas['lv-'+ult.id]?`<img src="${esc(capas['lv-'+ult.id])}" alt="" style="flex:none;width:70px;height:104px;object-fit:cover;border:1.5px solid var(--ink);cursor:pointer" data-lv="ver" data-id="${esc(ult.id)}">`:`<div class="lv-mini" style="background:${lvCorDe(ult)}"></div>`}<div><h3>Último livro lido</h3><div class="tt">${esc(ult.titulo)}</div><div class="au">${esc(ult.autor||'')}${ult.fim?' · terminado em '+lvData(ult.fim):''}</div>${ult.nota?`<div style="color:#d4a72c;margin-top:4px">${'★'.repeat(ult.nota)}<span style="color:var(--line)">${'★'.repeat(5-ult.nota)}</span></div>`:''}</div>`:`<div><h3>Último livro lido</h3><div class="au">Quando terminar um livro, ele aparece aqui.</div></div>`}</div>
     <div class="lv-c" style="align-items:flex-start"><div class="lv-lend"><h3>Lendo agora</h3>${lend.length?lend.map(l=>{const pg=+l.paginas||0,at=Math.min(+l.pagAtual||0,pg||Infinity),pc=pg?Math.round(at/pg*100):0,pv=lvPrevisao(l,R.ppd),po=PM.livro[l.id];return `<div class="lv-lr"><div class="row1"><b style="cursor:pointer" data-lv="ver" data-id="${esc(l.id)}">${esc(l.titulo)}</b><span>${cfg.livAtiv?`<button class="mini" data-lv="pomo" data-id="${esc(l.id)}">▶ Ler no pomodoro</button>`:''}<button class="mini" data-lv="terminei" data-id="${esc(l.id)}">Terminei ✓</button></span></div><div class="bar"><i style="width:${pc}%;background:var(--acc)"></i></div><span class="sub">página <input type="number" min="0" value="${at||0}" data-lvpg="${esc(l.id)}" aria-label="Página atual de ${esc(l.titulo)}"> de ${pg||'?'} · ${pc}%${pv?' · '+pv:''}${po?` · ${hm(po)} de leitura`:''}</span></div>`}).join(''):'<span class="au">Nenhum livro em andamento.</span>'}</div></div>
   </div>
-  <div class="lv-top" style="margin-bottom:10px"><h2 style="font-size:20px">Estante</h2>${anos.length>1?`<div class="lv-fil">${['todos',...anos].map(a=>`<button class="${lvAno===a?'on':''}" data-lv="ano" data-a="${a}">${a==='todos'?'Todos':a}</button>`).join('')}</div>`:''}</div>
-  <div class="lv-est">${folhas}<div class="lv-pr">${vis.map(l=>`<div class="lv-sl">${lvSpine(l)}</div>`).join('')}</div>
+  <div class="lv-top" style="margin-bottom:10px"><h2 style="font-size:20px">Estante</h2><div class="lv-vw">${anos.length>1?`<div class="lv-fil">${['todos',...anos].map(a=>`<button class="${lvAno===a?'on':''}" data-lv="ano" data-a="${a}">${a==='todos'?'Todos':a}</button>`).join('')}</div>`:''}<div class="lv-fil" role="group" aria-label="Ver a estante">${[['lomb','Lombadas'],['capas','Capas']].map(([v,t])=>`<button class="${lvVista===v?'on':''}" data-lv="vista" data-v="${v}" aria-pressed="${lvVista===v}">${t}</button>`).join('')}</div></div></div>
+  ${lvVista==='capas'?lvGrade(vis):`<div class="lv-est">${folhas}<div class="lv-pr">${vis.map(l=>`<div class="lv-sl">${lvSpine(l)}</div>`).join('')}</div>
     <div class="lv-enf">${[0,1,2].map(i=>`<div class="lv-enfs">${enf.filter((e,j)=>j%3===i).map(e=>`<span title="Enfeite: ${e[1]}">${e[2]}</span>`).join('')}</div>`).join('')}</div>
-    ${vis.length?'':'<div class="lv-vz">A estante está esperando o primeiro livro.<br>Use “+ Livro” e marque como lido.</div>'}</div>
-  ${LV_ENF.length>enf.length?`<p class="sub" style="margin:8px 0 0">Próximo enfeite da estante com ${LV_ENF[enf.length][0]} selo${LV_ENF[enf.length][0]>1?'s':''}.</p>`:''}
+    ${vis.length?'':'<div class="lv-vz">A estante está esperando o primeiro livro.<br>Use “+ Livro” e marque como lido.</div>'}</div>`}
+  ${lvVista!=='capas'&&LV_ENF.length>enf.length?`<p class="sub" style="margin:8px 0 0">Próximo enfeite da estante com ${LV_ENF[enf.length][0]} selo${LV_ENF[enf.length][0]>1?'s':''}.</p>`:''}
 
   <div class="lv-2c">
     <section class="lv-bx"><h3>Ritmo</h3>${R.ppd?`<div class="lv-big"><b>${R.ppd>=10?Math.round(R.ppd):R.ppd.toFixed(1).replace('.',',')}</b> páginas por dia</div><span class="sub">média dos ${esc(R.base)}</span>
@@ -1397,6 +1483,70 @@ function renderLivros(){
   <div class="lv-ql"><h2 style="font-size:20px">Quero ler</h2><div class="list">${quero.length?quero.map(l=>`<div class="li"><div><b>${esc(l.titulo)}</b><small>${esc(l.autor||'')}${l.paginas?' · '+l.paginas+' páginas':''}</small></div><button class="mini" data-lv="comecar" data-id="${esc(l.id)}">Começar</button><button class="mini" data-lv="ver" data-id="${esc(l.id)}">Ficha</button></div>`).join(''):'<div class="empty">Sua fila de leitura está vazia.</div>'}</div></div>`;
   lvNovo=null}
 
+/* ---------- capas (livros de frente) e página do livro ---------- */
+let lvPg=null,lvVista=(()=>{try{return localStorage.getItem('vinco-lvvista')||'lomb'}catch(e){return 'lomb'}})();
+const LV_STAR='M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z';
+const lvStars=(n,attr,lab)=>`<div class="lv-st" role="group" aria-label="${lab}">${[1,2,3,4,5].map(i=>`<button type="button" ${attr(i)} aria-label="${i} estrela${i>1?'s':''}${i<=n?' (marcada)':''}"><svg viewBox="0 0 24 24"><path class="${i<=n?'lv-s1':'lv-s0'}" d="${LV_STAR}"/></svg></button>`).join('')}</div>`;
+const LV_TEMAS=[['romance','Romance','#c2415b','M12 20.5s-7.6-4.6-9.4-9.1C1.3 8.2 3.4 4.8 6.9 4.8c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.5 0 5.6 3.4 4.3 6.6-1.8 4.5-9.4 9.1-9.4 9.1z'],
+  ['plot','Enredo','#d4a72c',LV_STAR],
+  ['tristeza','Tristeza','#3d7fb0','M12 2.8c3.6 4.6 6.2 8.1 6.2 11.2a6.2 6.2 0 0 1-12.4 0c0-3.1 2.6-6.6 6.2-11.2z'],
+  ['humor','Humor','#d08a12','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',`<circle cx="9" cy="10" r="1.1"/><circle cx="15" cy="10" r="1.1"/><path d="M8.3 13.8c1 1.6 2.3 2.3 3.7 2.3s2.7-.7 3.7-2.3" fill="none"/>`],
+  ['spicy','Spicy','#c0392b','M4.8 19.6c4.2.9 9.8-1.4 12.6-6.4 1.3-2.3 1.3-4.8-.1-5.8-1.5-1-3.5-.1-4.4 1.8C11.3 13 8.2 16.3 4.9 17.4c-1 .3-1 2 0 2.2z','<path d="M15.8 7.4c.1-1.8 1.2-3.3 3-4 M15.8 7.4l2.4 1.2" fill="none"/>']];
+function lvIc(t,on){const[, ,cor,d,x]=t;return `<svg viewBox="0 0 24 24"><path d="${d}" ${on?`fill="${cor}" stroke="${cor}" stroke-width="1.5" stroke-linejoin="round"`:'class="lv-i0"'}/>${x?`<g ${on?'fill="#fff" stroke="#fff"':'class="lv-i0" fill="var(--ink)"'} stroke-width="1.5" stroke-linecap="round">${x}</g>`:''}</svg>`}
+function lvCapa(l){const c=capas['lv-'+l.id];if(c)return `<img src="${esc(c)}" alt="">`;const cor=lvCorDe(l),tx=lvClaro(cor)?'#3a2c22':'#fbf4e6';
+  return `<div class="lv-gc" style="background:${cor};color:${tx}"><b>${esc(l.titulo)}</b>${l.autor?`<small>${esc(l.autor)}</small>`:''}</div>`}
+function lvGrade(vis){
+  if(!vis.length)return `<div class="lv-grade"><div class="sub" style="grid-column:1/-1;text-align:center;padding:30px 0">A estante está esperando o primeiro livro.<br>Use “+ Livro” e marque como lido.</div></div>`;
+  return `<div class="lv-grade">${vis.map(l=>`<div class="lv-gi"><button class="lv-cv" data-lv="ver" data-id="${esc(l.id)}" aria-label="${esc(l.titulo)}${l.autor?' — '+esc(l.autor):''}">${lvCapa(l)}</button>${lvStars(+l.nota||0,i=>`data-lvq="${esc(l.id)}" data-n="${i}"`,'Nota de '+esc(l.titulo))}</div>`).join('')}</div>`}
+/* livro nº tal do ano: ordem entre os lidos daquele ano */
+const lvNumAno=l=>{const a=(l.fim||'').slice(0,4);if(l.status!=='lido'||!a)return 0;return livros().filter(x=>x.status==='lido'&&(x.fim||'').startsWith(a)).sort((x,y)=>(x.fim||'').localeCompare(y.fim||'')||(x.criado||0)-(y.criado||0)).indexOf(l)+1};
+const lvTempo=l=>l.inicio&&(l.fim||l.status==='lendo')?Math.max(1,lvDias(l.inicio,l.fim||key(new Date()))+1):0;
+function lvPagina(P,l){
+  const T=l.temas||{},n=lvNumAno(l),dias=lvTempo(l),cap=capas['lv-'+l.id],pm=lvPomos().livro[l.id],pg=+l.paginas||0,at=Math.min(+l.pagAtual||0,pg||Infinity);
+  const ln=(f,ph,t='text',cls='')=>`<input class="lv-ln ${cls}" type="${t}" data-lvf="${f}" value="${esc(l[f]??'')}" ${t==='number'?'min="1" inputmode="numeric"':''} aria-label="${ph}">`;
+  const ck=(f,v,txt)=>`<button type="button" class="lv-ck${l[f]===v?' on':''}" data-lvset="${f}" data-v="${v}" aria-pressed="${l[f]===v}"><i></i>${txt}</button>`;
+  const ta=(f,lab,rows=2,cls='')=>`<textarea class="lv-ta ${cls}" data-lvf="${f}" rows="${rows}" aria-label="${lab}">${esc(l[f]||'')}</textarea>`;
+  P.innerHTML=`<div class="lv-pag">
+  <div class="lv-pnav"><button data-lv="volta">← Estante</button><div class="lv-cks" role="group" aria-label="Situação">${ck('status','quero','Quero ler')}${ck('status','lendo','Lendo')}${ck('status','lido','Lido')}</div></div>
+  <article class="lv-fp"><span class="lv-cn a"></span><span class="lv-cn b"></span><span class="lv-cn c"></span><span class="lv-cn d"></span>
+    <div class="lv-ttl"><h2>Ficha de leitura</h2></div>
+    <div class="lv-fhd">
+      <div class="lv-fcap"><label title="Trocar a capa">${cap?`<img src="${esc(cap)}" alt="Capa de ${esc(l.titulo)}">`:lvCapa(l)}<input type="file" accept="image/*" data-lvcap="${esc(l.id)}" aria-label="Escolher imagem da capa"><span class="lv-cvt">${cap?'Trocar capa':'Pôr a capa'}</span></label>
+        ${cap?`<button class="mini" data-lv="semcapa" data-id="${esc(l.id)}">Tirar capa</button>`:`<span class="sub" style="text-align:center;font-size:12px">Toque para pôr a foto da capa</span>`}</div>
+      <div class="lv-flds">
+        <div class="lv-r"><span class="lv-lb">Título:</span>${ln('titulo','Título','text','tt')}</div>
+        <div class="lv-r"><span class="lv-lb">Autor:</span>${ln('autor','Autor')}</div>
+        <div class="lv-r2"><div class="lv-r"><span class="lv-lb">Gênero:</span><input class="lv-ln" list="lvgens2" data-lvf="genero" value="${esc(l.genero||'')}" aria-label="Gênero"></div><div class="lv-r"><span class="lv-lb">Páginas:</span>${ln('paginas','Páginas','number')}</div></div>
+        <datalist id="lvgens2">${[...new Set(livros().map(b=>(b.genero||'').trim()).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
+        <div class="lv-r ckr"><span class="lv-lb">Formato:</span><div class="lv-cks">${ck('formato','fisico','Físico')}${ck('formato','digital','Digital')}${ck('formato','audio','Audiolivro')}</div></div>
+        <div class="lv-r2"><div class="lv-r"><span class="lv-lb">Início:</span>${ln('inicio','Data de início','date')}</div><div class="lv-r"><span class="lv-lb">Fim:</span>${ln('fim','Data de fim','date')}</div></div>
+        <div class="lv-r"><span class="lv-lb">Tempo de leitura:</span><span class="lv-tl" id="lvtl">${dias?`<b>${dias}</b> dia${dias>1?'s':''}${l.status==='lendo'?' até agora':''}`:'<span class="sub">aparece com as datas</span>'}</span></div>
+      </div>
+    </div>
+    <div class="lv-cls"><span class="lv-lb">Classificação</span>${lvStars(+l.nota||0,i=>`data-lvq="${esc(l.id)}" data-n="${i}"`,'Classificação')}</div>
+    <div class="lv-mid">
+      <div><span class="lv-lb">Temas</span><div class="lv-tms">${LV_TEMAS.map(t=>`<div class="lv-tm"><span>${t[1]}:</span><div class="lv-ics" role="group" aria-label="${t[1]}">${[1,2,3,4,5].map(i=>`<button type="button" data-lvtm="${t[0]}" data-n="${i}" aria-label="${t[1]} ${i} de 5">${lvIc(t,i<=(+T[t[0]]||0))}</button>`).join('')}</div></div>`).join('')}</div></div>
+      <div><span class="lv-lb">Personagens</span><div class="lv-pers">
+        <div class="lv-r"><span class="lv-lb" style="font-size:11px">Favorito:</span>${ln('persFav','Personagem favorito')}</div>
+        <div class="lv-r"><span class="lv-lb" style="font-size:11px">O que menos gostei:</span>${ln('persMenos','Personagem de que menos gostou')}</div></div></div>
+    </div>
+    <div class="lv-blk"><div class="lv-rw"><span class="lv-lb">Frase favorita</span><span style="display:flex;align-items:center;gap:6px"><span class="lv-lb">Chorei?</span>${ck('chorei','sim','Sim')}${ck('chorei','nao','Não')}</span></div>${ta('frase','Frase favorita',2,'q')}</div>
+    <div class="lv-blk"><span class="lv-lb">Notas</span>${ta('notas','Notas',3)}</div>
+    <div class="lv-blk"><span class="lv-lb">Minha opinião</span>${ta('opiniao','Minha opinião',3)}</div>
+    <div class="lv-ft">
+      <div><span class="lv-lb">Recomendo</span><div class="lv-cks">${ck('recomendo','sim','Sim')}${ck('recomendo','talvez','Talvez')}${ck('recomendo','nao','Não')}</div></div>
+      <div class="lv-num"><span class="lv-lb">Livro #</span><b>${n||'—'}</b><span class="lv-lb">do ano${n?' '+(l.fim||'').slice(0,4):''}</span></div>
+      <div class="lv-mood"><span class="lv-lb">Mood:</span><textarea data-lvf="mood" rows="2" aria-label="Mood">${esc(l.mood||'')}</textarea></div>
+    </div>
+    <div class="lv-orn"><i></i></div>
+  </article>
+  <div class="lv-vx">
+    ${l.status==='lendo'?`<div><span class="lv-lb">Progresso</span><div class="bar" style="margin:8px 0 6px"><i style="width:${pg?Math.round(at/pg*100):0}%;background:var(--acc)"></i></div><span class="sub">página <input type="number" min="0" value="${at||0}" data-lvpg="${esc(l.id)}" style="width:70px" aria-label="Página atual"> de ${pg||'?'}</span></div>`:''}
+    <div><span class="lv-lb">Tempo no pomodoro</span><div><b class="n">${pm?hm(pm):'—'}</b></div><span class="sub">${cfg.livAtiv?'tarefas com o título do livro':'escolha a atividade de leitura na estante'}</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="sub">Nº ${String(livros().indexOf(l)+1).padStart(3,'0')} da sua estante</span><button class="mini" data-lv="apagarp" data-id="${esc(l.id)}">Apagar livro</button></div>
+  </div></div>`}
+/* reduz a foto da capa para caber na nuvem (~25 KB) */
+function lvFoto(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const H=420,s=Math.min(1,H/im.height),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)}
 /* ---------- ficha de biblioteca (ver) e formulário (editar) ---------- */
 function lvFicha(l){
   const st={quero:'Na fila',lendo:'Emprestado a você',lido:'Devolvido à estante'}[l.status]||'';
@@ -1446,9 +1596,16 @@ const lvLog=(l,p)=>{const d=key(new Date());l.log=(l.log||[]).filter(r=>r.d!==d)
 document.addEventListener('click',e=>{
   const n=e.target.closest('[data-lvn]');if(n){lvNota=+n.dataset.lvn===lvNota?0:+n.dataset.lvn;document.querySelectorAll('[data-lvn]').forEach(b=>b.classList.toggle('off',+b.dataset.lvn>lvNota));return}
   const c=e.target.closest('[data-lvc]');if(c){lvCor=c.dataset.lvc===lvCor?null:c.dataset.lvc;document.querySelectorAll('[data-lvc]').forEach(b=>b.classList.toggle('on',b.dataset.lvc===lvCor));return}
+  const q=e.target.closest('[data-lvq]');if(q){const lq=livros().find(x=>x.id===q.dataset.lvq);if(lq){const v=+q.dataset.n;lq.nota=lq.nota===v?0:v;save('config');renderLivros()}return}
+  const tm=e.target.closest('[data-lvtm]');if(tm){const lt=livros().find(x=>x.id===lvPg);if(lt){const v=+tm.dataset.n,k=tm.dataset.lvtm;lt.temas=lt.temas||{};lt.temas[k]=lt.temas[k]===v?0:v;save('config');renderLivros()}return}
+  const sv=e.target.closest('[data-lvset]');if(sv){const ls=livros().find(x=>x.id===lvPg);if(ls){const f=sv.dataset.lvset,v=sv.dataset.v;if(f==='status'){if(ls.status!==v){ls.status=v;const hj=key(new Date());if(v==='lendo')ls.inicio=ls.inicio||hj;if(v==='lido'){ls.fim=ls.fim||hj;if(+ls.paginas){ls.pagAtual=+ls.paginas;lvLog(ls,ls.pagAtual)}lvNovo=ls.id}}}else ls[f]=ls[f]===v?'':v;save('config');renderLivros()}return}
   const b=e.target.closest('[data-lv]');if(!b)return;const a=b.dataset.lv,l=livros().find(x=>x.id===b.dataset.id);
   if(a==='novo')lvForm(null);
-  else if(a==='ver'&&l)lvFicha(l);
+  else if(a==='ver'&&l){lvPg=l.id;renderLivros();$('p-leitura').scrollIntoView({block:'start'})}
+  else if(a==='volta'){lvPg=null;renderLivros();$('p-leitura').scrollIntoView({block:'start'})}
+  else if(a==='vista'){lvVista=b.dataset.v;try{localStorage.setItem('vinco-lvvista',lvVista)}catch(er){}renderLivros()}
+  else if(a==='semcapa'&&l){delete capas['lv-'+l.id];capas['lv-'+l.id]='';save('capa-lv-'+l.id);delete capas['lv-'+l.id];lsSave();renderLivros()}
+  else if(a==='apagarp'&&l){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Apagar mesmo?';return}cfg.livros=livros().filter(x=>x.id!==l.id);if(capas['lv-'+l.id]){capas['lv-'+l.id]='';save('capa-lv-'+l.id);delete capas['lv-'+l.id]}lvPg=null;save('config');render();toast('Livro apagado')}
   else if(a==='editar'&&l)lvForm(l);
   else if(a==='fecha')$('lvdlg').close();
   else if(a==='ano'){lvAno=b.dataset.a;renderLivros()}
@@ -1467,9 +1624,12 @@ document.addEventListener('submit',e=>{
   const st=$('lvS').value,d={titulo:$('lvT').value.trim(),autor:$('lvA').value.trim(),paginas:+$('lvP').value||0,status:st,genero:$('lvG').value.trim(),inicio:$('lvI').value,fim:st==='lido'?($('lvF').value||key(new Date())):$('lvF').value,nota:lvNota,cor:lvCor||'',notas:$('lvO').value.trim()};
   if(!d.titulo)return;
   if(lvEd){const l=livros().find(x=>x.id===lvEd);const virou=l.status!=='lido'&&st==='lido';Object.assign(l,d);if(virou){lvNovo=l.id;if(+l.paginas){l.pagAtual=+l.paginas;lvLog(l,l.pagAtual)}}}
-  else{const id=uid();livros().push({id,...d,pagAtual:st==='lido'?d.paginas:0,criado:Date.now()});if(st==='lido')lvNovo=id}
+  else{const id=uid();livros().push({id,...d,pagAtual:st==='lido'?d.paginas:0,criado:Date.now()});if(st==='lido')lvNovo=id;lvPg=id}
   $('lvdlg').close();save('config');render();if(lvNovo)toast('Mais um na estante!')});
 document.addEventListener('change',e=>{
+  const fl=e.target.dataset.lvf;if(fl){const l=livros().find(x=>x.id===lvPg);if(!l)return;let v=e.target.value;if(fl==='paginas')v=Math.max(0,+v||0);if(fl==='titulo'&&!v.trim()){e.target.value=l.titulo;return}l[fl]=typeof v==='string'?v.trim():v;save('config');
+    if(['inicio','fim'].includes(fl)){const d=lvTempo(l),el=$('lvtl');if(el)el.innerHTML=d?`<b>${d}</b> dia${d>1?'s':''}${l.status==='lendo'?' até agora':''}`:'<span class="sub">aparece com as datas</span>'}return}
+  const cp=e.target.dataset.lvcap;if(cp&&e.target.files&&e.target.files[0]){lvFoto(e.target.files[0],u=>{capas['lv-'+cp]=u;save('capa-lv-'+cp);renderLivros();toast('Capa salva')});return}
   if(e.target.dataset.lvat!==undefined){cfg.livAtiv=e.target.value;save('config');render();return}
   const id=e.target.dataset.lvpg;if(!id)return;const l=livros().find(x=>x.id===id);if(!l)return;l.pagAtual=Math.max(0,+e.target.value||0);lvLog(l,l.pagAtual);save('config');render()});
 const slotRef=r=>{const w=weeks[r.k];return w?(w.days[r.d][r.p]||[]).find(y=>y.id===r.id):null};
